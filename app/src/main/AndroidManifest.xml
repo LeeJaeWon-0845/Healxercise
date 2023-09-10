@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" package="com.example.healxercise">
+    <uses-feature
+        android:required="true"
+        android:glEsVersion="0x00020000" />
+    <permission
+        android:name="com.example.healxercise.permission.MAPS_RECEIVE"
+        android:label="signiture" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES"/>
+    <meta-data
+        android:name="com.google.android.gms.version"
+        android:value="@integer/google_play_services_version" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:name=".kakaoApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Healxercise"
+        tools:targetApi="31">
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyALeyGlUSuMatuR5dHoI2Dom_kJHEgeIeE"/>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name="com.kakao.sdk.auth.AuthCodeHandlerActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data
+                    android:host="oauth"
+                    android:scheme="kakao27ec2281dcaaf7dbe8b3909e244b3498" />
+
+            </intent-filter>
+        </activity>
+
+
+        <activity
+            android:name=".Post"
+            android:label="게시글" />
+        <activity
+            android:name=".PostScreen"
+            android:label="게시글작성" />
+        <activity
+            android:name=".mymatching"
+            android:label="내 매칭 보기" />
+        <activity
+            android:name=".mypost"
+            android:label="내 게시물 보기" />
+        <activity
+            android:name=".mychange"
+            android:label="내 정보 수정" />
+        <activity
+            android:name=".imgchange"
+            android:label="내 이미지 수정" />
+        <activity
+            android:name=".passwdchange"
+            android:label="내 비밀번호 변경" />
+        <activity
+            android:name=".RecipeList"
+            android:label="레시피" />
+        <activity
+            android:name=".RestaurantLocation"
+            android:label="주변 음식점 위치" />
+        <activity
+            android:name=".RecipeDetail"
+            android:label="레시피 정보" />
+        <activity
+            android:name=".GymDetail"
+            android:label="헬스장 정보" />
+
+        <activity
+            android:name=".WeightChart"
+            android:label="체중차트" />
+        <activity
+            android:name=".SignUp"
+            android:label="회원가입" />
+        <activity
+            android:name=".FindPw"
+            android:label="비밀번호찾기" />
+        <activity
+            android:name=".FatChart"
+            android:label="체지방률차트" />
+        <activity
+            android:name=".MainPage"
+            android:label="홈" />
+        <activity
+            android:name=".MuscleChart"
+            android:label="근육량차트" />
+        <activity
+            android:name=".MyChallenge"
+            android:label="나의챌린지" />
+        <activity
+            android:name=".foodrecode"
+            android:label="식단 기록" />
+        <activity
+            android:name=".exercise_recode"
+            android:label="운동 기록" />
+        <activity
+            android:name=".Recode"
+            android:label="기록보기" />
+        <activity android:name=".timerset" />
+        <activity
+            android:name=".add_exercise"
+            android:label="운동 항목" />
+        <activity
+            android:name=".MatchingDetail"
+            android:exported="true" />
+        <activity
+            android:name=".MatchingCreate"
+            android:exported="true" />
+        <activity
+            android:name=".MatchingCreateDetail"
+            android:exported="true" />
+        <activity android:name=".Googlemap_matching"
+            android:label="매칭 장소 선택" />
+        <activity android:name=".gym_location"
+            android:label="주변 헬스장 위치"/>
+    </application>
+
+</manifest>

@@ -1,0 +1,120 @@
+package com.example.healxercise;
+
+import static com.example.healxercise.MatchingFragment.adapter;
+import static com.example.healxercise.MatchingFragment.listView;
+
+import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.DatePicker;
+import android.widget.EditText;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
+import android.widget.Spinner;
+import android.widget.TextView;
+import android.widget.TimePicker;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.Calendar;
+
+public class MatchingCreate extends AppCompatActivity {
+    private static final int REQUEST_ADDRESS = 1;
+
+    TextView dateText,inputLoc;
+    TimePicker inputTime;
+    Button create, cancel;
+    EditText inputWork, inputTitle;
+    Spinner inputNumber;
+    RadioGroup level;
+    RadioButton lvlVal;
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.matching_create);
+
+        final String[] matchingnumber = {"3","4","5","6","7","8","9","10"};
+
+        create = findViewById(R.id.createMeetBtn);
+        cancel = findViewById(R.id.cancelMeetBtn);
+        inputLoc = findViewById(R.id.inputLocation);
+        inputTime = findViewById(R.id.timepicker);
+        dateText = findViewById(R.id.dateText);
+        inputWork = findViewById(R.id.inputWorkout);
+        inputTitle = findViewById(R.id.inputTitle);
+        inputNumber = findViewById(R.id.inputNumber);
+        level = findViewById(R.id.lvlButtonGroup);
+
+        ArrayAdapter<String> s_adapter = new ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, matchingnumber);
+        inputNumber.setAdapter(s_adapter);
+
+        inputLoc.setText("주소 입력");
+
+        dateText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Calendar calendar = Calendar.getInstance();
+                calendar.add(Calendar.DATE, 7);
+                long minDate = calendar.getTimeInMillis();
+
+                DatePickerDialog datePickerDialog = new DatePickerDialog(MatchingCreate.this,
+                        new DatePickerDialog.OnDateSetListener() {
+                            @Override
+                            public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
+                                String selectedDate = year + "년 " + (month + 1) + "월 " + dayOfMonth + "일";
+                                dateText.setText(selectedDate);
+                            }
+                        },
+                        Calendar.getInstance().get(Calendar.YEAR),
+                        Calendar.getInstance().get(Calendar.MONTH),
+                        Calendar.getInstance().get(Calendar.DAY_OF_MONTH)
+                );
+                datePickerDialog.getDatePicker().setMinDate(minDate);
+                datePickerDialog.show();
+            }
+        });
+
+        create.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                lvlVal = findViewById(level.getCheckedRadioButtonId());
+                adapter.addItem(new MatchingListItem(inputTitle.getText().toString(), inputLoc.getText().toString(),
+                        dateText.getText().toString(), "18:00", inputNumber.getSelectedItem().toString(),
+                        inputWork.getText().toString(), lvlVal.getText().toString()));
+                listView.setAdapter(adapter);
+                finish();
+            }
+        });
+
+        inputLoc.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent (MatchingCreate.this,Googlemap_matching.class);
+                startActivityForResult(intent, REQUEST_ADDRESS);
+            }
+        });
+
+        cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
+    }
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == REQUEST_ADDRESS) {
+            if (resultCode == RESULT_OK) {
+                String selectedAddress = data.getStringExtra("selected_address");
+
+                inputLoc.setText(selectedAddress);
+            }
+        }
+    }
+}

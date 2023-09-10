@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+
+    <item
+        android:id="@+id/gym"
+        android:title="헬스장"
+        app:showAsAction="always"
+        android:iconTint="@color/black"
+        android:icon="@drawable/gym"
+        />
+
+
+    <item
+        android:id="@+id/matching"
+        android:title="매칭"
+        app:showAsAction="always"
+        android:iconTint="@color/black"
+        android:icon="@drawable/matching"
+        />
+
+    <item
+        android:id="@+id/home"
+        android:title="홈"
+        app:showAsAction="always"
+        android:iconTint="@color/black"
+        android:icon="@drawable/home"
+        />
+
+    <item
+        android:id="@+id/food"
+        android:title="오늘 뭐먹지"
+        app:showAsAction="always"
+        android:iconTint="@color/black"
+        android:icon="@drawable/food"
+        />
+
+    <item
+        android:id="@+id/community"
+        android:title="커뮤니티"
+        android:iconTint="@color/black"
+        app:showAsAction="always"
+        android:icon="@drawable/community"
+        />
+
+
+</menu>

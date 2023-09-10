@@ -1,0 +1,90 @@
+package com.example.healxercise;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.AdapterView;
+import android.widget.ImageButton;
+import android.widget.ListView;
+
+import androidx.fragment.app.Fragment;
+
+public class MatchingFragment extends Fragment {
+
+    // TODO: Rename parameter arguments, choose names that match
+    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
+    private static final String ARG_PARAM1 = "param1";
+    private static final String ARG_PARAM2 = "param2";
+
+    // TODO: Rename and change types of parameters
+    private String mParam1;
+    private String mParam2;
+
+    public static MatchingListItemAdapter adapter;
+
+    ImageButton meetCreate;
+    public static ListView listView;
+    public static MatchingFragment fragment;
+
+    public MatchingFragment() {
+        // Required empty public constructor
+    }
+
+    public static MatchingFragment newInstance(String param1, String param2) {
+        fragment = new MatchingFragment();
+        Bundle args = new Bundle();
+        args.putString(ARG_PARAM1, param1);
+        args.putString(ARG_PARAM2, param2);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        if (getArguments() != null) {
+            mParam1 = getArguments().getString(ARG_PARAM1);
+            mParam2 = getArguments().getString(ARG_PARAM2);
+        }
+
+        adapter =new MatchingListItemAdapter();
+        adapter.addItem(new MatchingListItem("같이 러닝할 사람 구해요", "서울틀별시 영등포구 양화동 1-43",
+                "2023년 5월 10일", "18:00", "20", "러닝", "중"));
+    }
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        View view = inflater.inflate(R.layout.fragment_matching, container, false);
+        meetCreate = view.findViewById(R.id.addButton);
+
+        listView = view.findViewById(R.id.listviewPlogging);
+        listView.setAdapter(adapter);
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            @Override
+            //아이템 클릭 시 발생하는 이벤트
+            public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
+                Intent intent1 = new Intent(getActivity(), MatchingDetail.class);
+                Intent intent2 = new Intent(getActivity(), MatchingCreateDetail.class);;
+
+                //아이템 클릭 시 plogging_detail.xml로 이동
+                //아이템을 생성했다면 plogging_create_detail.xml로 이동
+                if(adapter.getCount() > 1) {
+                    startActivity(intent2);
+                } else {
+                    startActivity(intent1);
+                }
+            }
+        });
+
+        meetCreate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getActivity(), MatchingCreate.class);
+                startActivity(intent);
+            }
+        });
+
+        return view;
+    }
+}

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="60dp"
+        android:layout_marginLeft="40dp"
+        android:layout_marginRight="40dp"
+        android:background="@drawable/radius"
+        android:hint="제목"
+        android:textColorHint="@color/black"
+        android:id="@+id/postTitle"
+        android:padding="13dp"
+        android:privateImeOptions="defaultInputmode=korean"
+        />
+
+    <EditText
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginLeft="40dp"
+        android:layout_marginRight="40dp"
+        android:background="@drawable/radius"
+        android:hint="내용을 입력하세요"
+        android:textColorHint="@color/black"
+        android:id="@+id/postDetail"
+        android:padding="13dp"
+        android:privateImeOptions="defaultInputmode=korean"
+        />
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="right">
+
+        <ImageView
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:id="@+id/uploadImage"
+            android:layout_gravity="center"/>
+
+        <android.widget.Button
+            android:layout_width="150dp"
+            android:layout_height="wrap_content"
+            android:text="사진 찾기"
+            android:padding="10dp"
+            android:layout_gravity="center"
+            android:id="@+id/galleryBtn"
+            android:layout_marginLeft="30dp"
+            android:layout_marginRight="30dp"
+            android:layout_marginTop="20dp"
+            android:textSize="20dp"
+            android:background="#9AE0FF"/>
+
+    </LinearLayout>
+
+    <android.widget.Button
+        android:layout_width="150dp"
+        android:layout_height="wrap_content"
+        android:padding="10dp"
+        android:text="업로드"
+        android:textSize="20dp"
+        android:layout_gravity="right"
+        android:layout_marginRight="30dp"
+        android:layout_marginTop="15dp"
+        android:background="#9AE0FF"
+        android:id="@+id/uploadBtn"/>
+
+</LinearLayout>
