@@ -19,11 +19,13 @@ import com.google.android.material.navigation.NavigationBarView;
 public class MainPage extends AppCompatActivity {
     private DrawerLayout drawerLayout;
     private ActionBarDrawerToggle drawerToggle;
-    FoodFragment foodFragment;
-    GymFragment gymFragment;
+
+    ChallengeFragment challengeFragment;
     CommunityFragment communityFragment;
     HomeFragment homeFragment;
     MatchingFragment matchingFragment;
+
+    MypageFragment mypageFragment;
     FrameLayout container;
 
     @Override
@@ -36,11 +38,13 @@ public class MainPage extends AppCompatActivity {
         TextView myinfo = (TextView) findViewById(R.id.myinfo);
         Button btnlogout = (Button) findViewById(R.id.btnlogout);
 
-        foodFragment = new FoodFragment();
-        gymFragment = new GymFragment();
-        communityFragment = new CommunityFragment();
-        homeFragment = new HomeFragment();
+
+        challengeFragment = new ChallengeFragment();
         matchingFragment = new MatchingFragment();
+        homeFragment = new HomeFragment();
+        communityFragment = new CommunityFragment();
+        mypageFragment = new MypageFragment();
+
         container = findViewById(R.id.container);
 
         drawerLayout = findViewById(R.id.drawer_layout);
@@ -61,8 +65,8 @@ public class MainPage extends AppCompatActivity {
             public boolean onNavigationItemSelected(@NonNull MenuItem item) {
 
                 switch(item.getItemId()){
-                    case R.id.gym:
-                        getSupportFragmentManager().beginTransaction().replace(container.getId(), gymFragment).commit();
+                    case R.id.challenge:
+                        getSupportFragmentManager().beginTransaction().replace(container.getId(), challengeFragment).commit();
                         return true;
                     case R.id.matching:
                         getSupportFragmentManager().beginTransaction().replace(container.getId(), matchingFragment).commit();
@@ -70,11 +74,11 @@ public class MainPage extends AppCompatActivity {
                     case R.id.home:
                         getSupportFragmentManager().beginTransaction().replace(container.getId(), homeFragment).commit();
                         return true;
-                    case R.id.food:
-                        getSupportFragmentManager().beginTransaction().replace(container.getId(), foodFragment).commit();
-                        return true;
                     case R.id.community:
                         getSupportFragmentManager().beginTransaction().replace(container.getId(), communityFragment).commit();
+                        return true;
+                    case R.id.mypage:
+                        getSupportFragmentManager().beginTransaction().replace(container.getId(), mypageFragment).commit();
                         return true;
                 }
                 return false;
