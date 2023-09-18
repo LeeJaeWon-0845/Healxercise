@@ -29,7 +29,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
 public class MainActivity extends AppCompatActivity {
-    public ImageView login_kakao; //합병테스트_황현아123
+    public ImageView login_kakao;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
