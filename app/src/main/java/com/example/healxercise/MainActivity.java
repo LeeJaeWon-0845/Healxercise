@@ -29,7 +29,7 @@ import kotlin.Unit;
 import kotlin.jvm.functions.Function2;
 
 public class MainActivity extends AppCompatActivity {
-    public ImageView login_kakao;
+    public ImageView login_kakao; //합병테스트_황현아123
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,8 +39,6 @@ public class MainActivity extends AppCompatActivity {
         Button btnSignUp = (Button)findViewById(R.id.btnSignUp);
         Button btnFindPw = (Button)findViewById(R.id.btnFindPw);
         Button btnLogin = (Button)findViewById(R.id.btnLogin);
-
-
 
         btnSignUp.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -64,8 +62,6 @@ public class MainActivity extends AppCompatActivity {
 
             }
         });
-
-
 
 
 
