@@ -79,18 +79,18 @@
         <activity
             android:name=".passwdchange"
             android:label="내 비밀번호 변경" />
-        <activity
-            android:name=".RecipeList"
-            android:label="레시피" />
-        <activity
-            android:name=".RestaurantLocation"
-            android:label="주변 음식점 위치" />
-        <activity
-            android:name=".RecipeDetail"
-            android:label="레시피 정보" />
-        <activity
-            android:name=".GymDetail"
-            android:label="헬스장 정보" />
+<!--        <activity-->
+<!--            android:name=".RecipeList"-->
+<!--            android:label="레시피" />-->
+<!--        <activity-->
+<!--            android:name=".RestaurantLocation"-->
+<!--            android:label="주변 음식점 위치" />-->
+<!--        <activity-->
+<!--            android:name=".RecipeDetail"-->
+<!--            android:label="레시피 정보" />-->
+<!--        <activity-->
+<!--            android:name=".GymDetail"-->
+<!--            android:label="헬스장 정보" />-->
 
         <activity
             android:name=".WeightChart"
@@ -137,8 +137,8 @@
             android:exported="true" />
         <activity android:name=".Googlemap_matching"
             android:label="매칭 장소 선택" />
-        <activity android:name=".gym_location"
-            android:label="주변 헬스장 위치"/>
+<!--        <activity android:name=".gym_location"-->
+<!--            android:label="주변 헬스장 위치"/>-->
     </application>
 
 </manifest>

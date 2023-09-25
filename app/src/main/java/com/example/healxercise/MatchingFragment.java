@@ -1,5 +1,6 @@
 package com.example.healxercise;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -9,9 +10,21 @@ import android.widget.AdapterView;
 import android.widget.ImageButton;
 import android.widget.ListView;
 
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
 public class MatchingFragment extends Fragment {
+
+    private AppCompatActivity mat;
+
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        mat = (AppCompatActivity) context;
+    }
+    public void onResume() {
+        super.onResume();
+        mat.setTitle("매칭");
+    }
 
     // TODO: Rename parameter arguments, choose names that match
     // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER

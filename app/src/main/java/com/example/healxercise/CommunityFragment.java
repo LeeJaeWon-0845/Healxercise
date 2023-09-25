@@ -19,6 +19,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 
@@ -26,6 +27,16 @@ import java.util.ArrayList;
 
 public class CommunityFragment extends Fragment {
 
+    private AppCompatActivity cm;
+
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        cm = (AppCompatActivity) context;
+    }
+    public void onResume() {
+        super.onResume();
+        cm.setTitle("커뮤니티");
+    }
     public PostingListAdapter adapter;
     Button postingBtn;
     @Override

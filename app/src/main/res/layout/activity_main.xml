@@ -16,8 +16,6 @@
         android:layout_marginBottom="30dp"
         android:src="@drawable/logo_healxercise" />
 
-    <!-- 황현아 왔다감
-    -->
 
     <EditText
         android:layout_width="310dp"

@@ -17,6 +17,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -25,7 +26,16 @@ import java.util.List;
 
 public class HomeFragment extends Fragment {
 
+    private AppCompatActivity hm;
 
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        hm = (AppCompatActivity) context;
+    }
+    public void onResume() {
+        super.onResume();
+        hm.setTitle("홈");
+    }
     ViewPager2 viewPager2;
     ItemAdapter itemAdapter;
 
