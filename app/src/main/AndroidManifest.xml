@@ -114,7 +114,7 @@
             android:name=".foodrecode"
             android:label="식단 기록" />
         <activity
-            android:name=".exercise_recode"
+            android:name=".ExerciseRecodeActivity"
             android:label="운동 기록" />
         <activity
             android:name=".Recode"

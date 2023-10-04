@@ -40,7 +40,7 @@ public class Recode extends AppCompatActivity {
                 if ( selectdate.getText().equals("날짜를 선택하세요")){
                     Toast.makeText(getApplicationContext(), "날짜를 선택하세요", Toast.LENGTH_LONG).show();
                 } else {
-                    Intent intent = new Intent(getApplicationContext(), exercise_recode.class);
+                    Intent intent = new Intent(getApplicationContext(), ExerciseRecodeActivity.class);
                     startActivity(intent);
                 }
             }

@@ -23,7 +23,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
 
-public class exercise_recode extends AppCompatActivity {
+public class ExerciseRecodeActivity extends AppCompatActivity {
     private Button timer;
     private ListView listView;
     private CustomAdapter adapter;
@@ -33,12 +33,12 @@ public class exercise_recode extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.exercise_recode);
 
-        TextView todaydate = (TextView) findViewById(R.id.today);
+        TextView todaydate = findViewById(R.id.today);
         TextView addbtn = findViewById(R.id.addbtn);
-        timer = (Button) findViewById(R.id.timer);
-        Button exercise_done = (Button) findViewById(R.id.exercise_done);
+        timer = findViewById(R.id.timer);
+        Button exercise_done = findViewById(R.id.exercise_done);
 
-        todaydate.setText(Integer.toString(selectyear) + "." + Integer.toString(selectmonth) + "." + Integer.toString(selectday));
+        todaydate.setText(selectyear + "." + selectmonth + "." + selectday);
 
         listView = findViewById(R.id.list1);
         data = new ArrayList<>();
@@ -51,7 +51,7 @@ public class exercise_recode extends AppCompatActivity {
         addbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent (exercise_recode.this,add_exercise.class);
+                Intent intent = new Intent (ExerciseRecodeActivity.this,add_exercise.class);
                 startActivity(intent);
             }
         });
@@ -59,14 +59,14 @@ public class exercise_recode extends AppCompatActivity {
         timer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Dialog timerDialog = new timerset(exercise_recode.this);
+                Dialog timerDialog = new timerset(ExerciseRecodeActivity.this);
                 timerDialog.show();
             }
         });
         exercise_done.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                AlertDialog.Builder dlg = new AlertDialog.Builder(exercise_recode.this);
+                AlertDialog.Builder dlg = new AlertDialog.Builder(ExerciseRecodeActivity.this);
                 dlg.setTitle("운동 등록");
                 dlg.setMessage("운동을 등록하시겠습니까?");
                 dlg.setPositiveButton("확인", new DialogInterface.OnClickListener() {
