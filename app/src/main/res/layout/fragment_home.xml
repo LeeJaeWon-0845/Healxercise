@@ -6,9 +6,6 @@
     android:background="?attr/colorPrimary"
     android:orientation="vertical">
 
-    <!--    <include-->
-    <!--        layout="@layout/toolbar"-->
-    <!--        android:id="@+id/toolbar"/>-->
 
     <ScrollView
         android:layout_width="match_parent"
