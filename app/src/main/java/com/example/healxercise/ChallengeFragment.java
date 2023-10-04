@@ -15,7 +15,7 @@ import androidx.fragment.app.Fragment;
 public class ChallengeFragment extends Fragment {
 
     private AppCompatActivity ch;
-
+    private Context context;
     public void onAttach(Context context) {
         super.onAttach(context);
         ch = (AppCompatActivity) context;
@@ -27,7 +27,6 @@ public class ChallengeFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_challenge, container, false);
-
 
         return view;
     }
