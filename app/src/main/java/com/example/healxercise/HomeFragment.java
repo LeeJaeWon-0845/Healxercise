@@ -3,11 +3,14 @@ package com.example.healxercise;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
+import android.widget.Button;
 import android.widget.GridView;
 import android.widget.ImageButton;
 import android.widget.ImageView;
@@ -21,12 +24,22 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.github.mikephil.charting.animation.Easing;
+import com.github.mikephil.charting.charts.LineChart;
+import com.github.mikephil.charting.components.Description;
+import com.github.mikephil.charting.components.XAxis;
+import com.github.mikephil.charting.components.YAxis;
+import com.github.mikephil.charting.data.Entry;
+import com.github.mikephil.charting.data.LineData;
+import com.github.mikephil.charting.data.LineDataSet;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class HomeFragment extends Fragment {
 
     private AppCompatActivity hm;
+    private LineChart lineChart;
 
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -47,33 +60,76 @@ public class HomeFragment extends Fragment {
         LinearLayout weigthCircle = (LinearLayout)view.findViewById(R.id.weight_circle);
         LinearLayout muscleCircle = (LinearLayout)view.findViewById(R.id.muscle_circle);
         LinearLayout fatCircle = (LinearLayout)view.findViewById(R.id.fat_circle);
-        LinearLayout mychall = (LinearLayout)view.findViewById(R.id.mychall);
-        TextView recordbtn = (TextView) view.findViewById(R.id.recodebtn);
+        Button recordbtn = (Button) view.findViewById(R.id.recodebtn);
 
         viewPager2 = view.findViewById(R.id.viewPager2);
         itemAdapter = new ItemAdapter(images);
 
         viewPager2.setAdapter(itemAdapter);
+        lineChart = (LineChart) view.findViewById(R.id.test_chart);
 
-        mychall.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getContext(),MyChallenge.class);
-                startActivity(intent);
-            }
-        });
+        MyMarkerView marker = new MyMarkerView(view.getContext(),R.layout.markerviewtext);
+        marker.setChartView(lineChart);
+        lineChart.setMarker(marker);
+
+        List<Entry> entries = new ArrayList<>();
+        entries.add(new Entry(1, 81.4f));
+        entries.add(new Entry(2, 79.4f));
+        entries.add(new Entry(3, 77.5f));
+        entries.add(new Entry(4, 77.3f));
+        entries.add(new Entry(5, 76.7f));
+        entries.add(new Entry(6, 76.7f));
+        //값
+
+        LineDataSet lineDataSet = new LineDataSet(entries, "속성명1");
+        lineDataSet.setLineWidth(2);
+        lineDataSet.setCircleRadius(6);
+        lineDataSet.setCircleColor(Color.parseColor("#FFA1B4DC"));
+        lineDataSet.setCircleColorHole(Color.BLUE);
+        lineDataSet.setColor(Color.parseColor("#FFA1B4DC"));
+        lineDataSet.setDrawCircleHole(true);
+        lineDataSet.setDrawCircles(true);
+        lineDataSet.setDrawHorizontalHighlightIndicator(false);
+        lineDataSet.setDrawHighlightIndicators(false);
+        lineDataSet.setDrawValues(false);
+
+        LineData lineData = new LineData(lineDataSet);
+        lineChart.setData(lineData);
+
+        XAxis xAxis = lineChart.getXAxis();
+        xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
+        xAxis.setTextColor(Color.BLACK);
+        xAxis.mAxisRange = 6F;
+        xAxis.enableGridDashedLine(8, 24, 0);
+        xAxis.setGranularityEnabled(true);
+        xAxis.setGranularity(1F);
+
+        YAxis yLAxis = lineChart.getAxisLeft();
+        yLAxis.setTextColor(Color.BLACK);
+
+        YAxis yRAxis = lineChart.getAxisRight();
+        yRAxis.setDrawLabels(false);
+        yRAxis.setDrawAxisLine(false);
+        yRAxis.setDrawGridLines(false);
+
+        Description description = new Description();
+        description.setText("");
+
+        lineChart.setDoubleTapToZoomEnabled(false);
+        lineChart.setDrawGridBackground(false);
+        lineChart.setDescription(description);
+        lineChart.animateY(2000, Easing.EasingOption.EaseInCubic);
+        lineChart.invalidate();
+
         weigthCircle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getContext(),WeightChart.class);
-                startActivity(intent);
+
             }
         });
         muscleCircle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getContext(),MuscleChart.class);
-                startActivity(intent);
             }
         });
         fatCircle.setOnClickListener(new View.OnClickListener() {

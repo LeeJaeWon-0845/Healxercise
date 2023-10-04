@@ -39,8 +39,6 @@ public class MainPage extends AppCompatActivity {
         container = findViewById(R.id.container);
 
 
-//        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
         getSupportFragmentManager().beginTransaction().replace(container.getId(), homeFragment).commit();
 
         NavigationBarView navigationBarView = findViewById(R.id.bMenu);

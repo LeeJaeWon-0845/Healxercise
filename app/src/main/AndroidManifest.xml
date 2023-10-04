@@ -111,9 +111,6 @@
             android:name=".MuscleChart"
             android:label="근육량차트" />
         <activity
-            android:name=".MyChallenge"
-            android:label="나의챌린지" />
-        <activity
             android:name=".foodrecode"
             android:label="식단 기록" />
         <activity

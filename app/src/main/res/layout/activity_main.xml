@@ -8,6 +8,10 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
+<!--    <include-->
+<!--        layout="@layout/toolbar"-->
+<!--        android:id="@+id/toolbar"/>-->
+
     <ImageView
         android:id="@+id/logo_healxercise"
         android:layout_width="match_parent"

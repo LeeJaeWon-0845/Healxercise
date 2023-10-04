@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#ffffff"
+    android:background="?attr/colorPrimary"
     android:orientation="vertical">
+
+    <!--    <include-->
+    <!--        layout="@layout/toolbar"-->
+    <!--        android:id="@+id/toolbar"/>-->
 
     <ScrollView
         android:layout_width="match_parent"
@@ -12,23 +17,42 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:background="@drawable/backwhite"
+            android:layout_marginTop="10dp"
             android:orientation="vertical">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginLeft="30dp"
+                    android:layout_marginTop="15dp"
+                    android:text="체성분 요약"
+                    android:textColor="@color/black"
+                    android:textSize="17dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="+"
+                    android:textColor="@color/black"
+                    android:textSize="15dp"
+                    android:gravity="end"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="40dp"/>
+
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="#ffffff"
                 android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginTop="15dp"
-                    android:text="체성분"
-                    android:textColor="@color/black"
-                    android:textSize="17dp"
-                    android:textStyle="bold" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -43,32 +67,33 @@
                         android:layout_width="110dp"
                         android:layout_height="110dp"
                         android:layout_marginHorizontal="5dp"
-                        android:background="@drawable/circle"
+                        android:background="@drawable/chart_btn"
                         android:gravity="center"
                         android:orientation="vertical">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textStyle="bold"
-                            android:textSize="17dp"
                             android:text="체중"
-                            android:textColor="@color/black"/>
+                            android:textSize="15dp"
+                            android:textStyle="bold" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textStyle="bold"
-                            android:textSize="20dp"
-                            android:text="80.4kg"/>
+                            android:text="80.4kg"
+                            android:textColor="@color/black"
+                            android:textSize="25dp"
+                            android:textStyle="bold" />
+
                         <TextView
-                            android:gravity="center"
                             android:layout_width="65dp"
                             android:layout_height="wrap_content"
-                            android:textStyle="bold"
-                            android:text="표준"
-                            android:textColor="#ffffff"
+                            android:layout_marginTop="8dp"
                             android:background="@drawable/stand"
-                            />
+                            android:gravity="center"
+                            android:text="표준"
+                            android:textStyle="bold" />
 
                     </LinearLayout>
 
@@ -77,30 +102,34 @@
                         android:layout_width="110dp"
                         android:layout_height="110dp"
                         android:layout_marginHorizontal="5dp"
-                        android:background="@drawable/circle"
+                        android:background="@drawable/chart_btn2"
                         android:gravity="center"
                         android:orientation="vertical">
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textStyle="bold"
-                            android:textSize="17dp"
                             android:text="골격근량"
-                            android:textColor="@color/black"/>
+                            android:textSize="15dp"
+                            android:textStyle="bold" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textStyle="bold"
-                            android:textSize="20dp"
-                            android:text="40.4kg"/>
+                            android:text="40.4kg"
+                            android:textColor="@color/black"
+                            android:textSize="25dp"
+                            android:textStyle="bold" />
+
                         <TextView
                             android:layout_width="65dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/stand_u"
                             android:gravity="center"
-                            android:textStyle="bold"
                             android:text="표준이상"
                             android:textColor="#ffffff"
-                            android:background="@drawable/stand_u"/>
+                            android:textStyle="bold" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -108,138 +137,116 @@
                         android:layout_width="110dp"
                         android:layout_height="110dp"
                         android:layout_marginHorizontal="5dp"
-                        android:background="@drawable/circle"
+                        android:background="@drawable/chart_btn2"
                         android:gravity="center"
                         android:orientation="vertical">
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textStyle="bold"
-                            android:textSize="17dp"
                             android:text="체지방률"
-                            android:textColor="@color/black"/>
+                            android:textSize="15dp"
+                            android:textStyle="bold" />
+
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:textStyle="bold"
-                            android:textSize="20dp"
-                            android:text="12.4%"/>
+                            android:text="12.4%"
+                            android:textColor="@color/black"
+                            android:textSize="25dp"
+                            android:textStyle="bold" />
+
                         <TextView
                             android:layout_width="65dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/stand_d"
                             android:gravity="center"
-                            android:textStyle="bold"
                             android:text="표준이하"
                             android:textColor="#ffffff"
-                            android:background="@drawable/stand_d"/>
-                    </LinearLayout>
-
-
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="#fff"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/today_text"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dp"
-                    android:layout_marginTop="15dp"
-                    android:text="2023.04.14 금요일"
-                    android:textColor="@color/black"
-                    android:textSize="17dp"
-                    android:textStyle="bold" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="10dp"
-                    android:background="@drawable/radius"
-                    android:orientation="vertical"
-                    android:padding="10dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp"
-                        android:gravity="center"
-                        android:orientation="vertical"
-                        android:layout_marginVertical="3dp">
-
-                        <TextView
-                            android:id="@+id/recodebtn"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="오늘의 식단 / 운동 기록하기"
-                            android:textColor="@color/black"
-                            android:textAlignment="center"
-                            android:textSize="17dp"
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="20dp"
+                    android:layout_marginBottom="20dp"
+                    android:background="@drawable/radius_white"
+                    android:elevation="10dp"
+                    android:orientation="vertical"
+                    android:padding="10dp">
+
+                    <com.github.mikephil.charting.charts.LineChart
+                        android:id="@+id/test_chart"
+                        android:layout_width="match_parent"
+                        android:layout_height="280dp" />
+
+                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginLeft="10dp"
-                    android:text="나만의 챌린지"
-                    android:textColor="@color/black"
-                    android:textStyle="bold"
-                    android:textSize="17dp"/>
+                android:background="#F8F8F8"
+                android:orientation="horizontal">
 
                 <LinearLayout
-                    android:id="@+id/mychall"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_margin="10dp"
-                    android:background="@drawable/radius"
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_marginStart="40dp"
+                    android:layout_marginEnd="40dp"
+                    android:background="@drawable/white"
                     android:gravity="center"
+                    android:layout_marginBottom="10dp"
+                    android:elevation="5dp"
                     android:orientation="vertical">
-
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp"
+                        android:src="@drawable/salad"/>
                     <TextView
                         android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="center"
-                        android:padding="20dp"
-                        android:text="Push-up 100개"
+                        android:layout_height="wrap_content"
+                        android:text="식단 기록"
                         android:textColor="@color/black"
-                        android:textSize="25dp"
-                        android:textStyle="bold" />
-
-
-                    <LinearLayout
-                        android:id="@+id/chl_circle"
-                        android:layout_width="180dp"
-                        android:layout_height="180dp"
-                        android:layout_marginHorizontal="5dp"
-                        android:layout_marginBottom="20dp"
-                        android:background="@drawable/circle_gray"
                         android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center"
-                            android:text="83%"
-                            android:textColor="@color/black"
-                            android:textSize="50dp"/>
-                    </LinearLayout>
+                        android:textSize="15dp"
+                        android:layout_marginTop="10dp"/>
+                </LinearLayout>
+                <LinearLayout
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_marginEnd="30dp"
+                    android:background="@drawable/white"
+                    android:gravity="center"
+                    android:layout_marginBottom="10dp"
+                    android:elevation="5dp"
+                    android:orientation="vertical">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="80dp"
+                        android:src="@drawable/exercise"/>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="운동 기록"
+                        android:textColor="@color/black"
+                        android:gravity="center"
+                        android:layout_marginTop="10dp"
+                        android:textSize="15dp"/>
                 </LinearLayout>
             </LinearLayout>
-
-
+            <Button
+                android:id="@+id/recodebtn"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:text="오늘의 식단"
+                android:textAlignment="center"
+                android:textColor="@color/black"
+                android:textSize="17dp"
+                android:textStyle="bold" />
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -265,6 +272,5 @@
                 android:layout_marginBottom="30dp"
                 android:src="@drawable/logo_healxercise" />
         </LinearLayout>
-
     </ScrollView>
 </LinearLayout>
