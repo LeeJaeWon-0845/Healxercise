@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 public class ChallengeFragment extends Fragment {
 
     private AppCompatActivity ch;
+    asdkadwodkawop;
 
     public void onAttach(Context context) {
         super.onAttach(context);
