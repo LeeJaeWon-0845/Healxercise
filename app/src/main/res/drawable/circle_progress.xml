@@ -3,9 +3,9 @@
     <item>
         <shape
             android:shape="ring"
-            android:thicknessRatio="16"
+            android:thicknessRatio="6"
             android:useLevel="false">
-            <solid android:color="#00f" />
+            <solid android:color="?colorPrimary" />
         </shape>
     </item>
     <item>
@@ -16,7 +16,7 @@
                 android:shape="ring"
                 android:thicknessRatio="16"
                 android:useLevel="true">
-                <solid android:color="#f00" />
+<!--                <solid android:color="#f00" />-->
             </shape>
         </rotate>
     </item>
