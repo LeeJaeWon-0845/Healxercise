@@ -10,19 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_margin="5dp"
-        android:padding="5dp">
-
-        <TextView
-            android:id="@+id/monthView"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:text="5월"
-            android:textSize="30dp"
-            android:textStyle="bold"
-            android:textAlignment="center"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintLeft_toLeftOf="parent"
-            app:layout_constraintRight_toLeftOf="@+id/addButton" />
+        android:padding="15dp">
 
         <ImageButton
             android:id="@+id/addButton"
@@ -39,7 +27,7 @@
             android:layout_height="0dp"
             android:dividerHeight="5dp"
             android:divider="@color/white"
-            app:layout_constraintTop_toBottomOf="@id/monthView"
+            app:layout_constraintTop_toBottomOf="@id/addButton"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent" />

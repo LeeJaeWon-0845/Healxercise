@@ -116,9 +116,6 @@
         <activity
             android:name=".ExerciseRecodeActivity"
             android:label="운동 기록" />
-        <activity
-            android:name=".Recode"
-            android:label="기록보기" />
         <activity android:name=".timerset" />
         <activity
             android:name=".add_exercise"

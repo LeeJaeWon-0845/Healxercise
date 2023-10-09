@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/backwhite"
     android:orientation="vertical">
-<!--    android:background="?attr/colorPrimary"-->
+    <!--    android:background="?attr/colorPrimary"-->
 
     <ScrollView
         android:layout_width="match_parent"
@@ -14,41 +14,94 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_margin="10dp"
-            android:padding="20dp"
             android:layout_gravity="center"
+            android:layout_margin="10dp"
             android:background="@color/white"
             android:elevation="5dp"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="20dp">
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="챌린지에 도전하세요!"
+                android:textColor="@color/black"
+                android:textSize="20dp"
+                android:layout_marginBottom="10dp"
+                android:padding="5dp"/>
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_margin="10dp"
-                android:background="@drawable/white_nostr"
+                android:layout_height="wrap_content"
+                android:layout_margin="5dp"
+                android:background="@drawable/radius_white"
                 android:elevation="5dp"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="100dp"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
+                    android:layout_margin="10dp"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="50dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/situps" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_margin="40dp"
-                        android:text="스쿼트"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="5dp"
+                        android:text="윗몸일으키기"
                         android:textColor="@color/black"
-                        android:textSize="20dp"/>
-                    <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="60dp"
-                        android:layout_weight="1"
-                        android:layout_margin="20dp"
-                        android:src="@drawable/squats"/>
+                        android:textSize="14dp" />
                 </LinearLayout>
 
+                <LinearLayout
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="50dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/squats" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="5dp"
+                        android:text="스쿼트"
+                        android:textColor="@color/black"
+                        android:textSize="15dp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="80dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="10dp"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="40dp"
+                        android:layout_height="50dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/pushups" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginTop="5dp"
+                        android:text="팔굽혀펴기"
+                        android:textColor="@color/black"
+                        android:textSize="15dp" />
+                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout
@@ -57,58 +110,45 @@
                 android:layout_margin="10dp"
                 android:background="@drawable/white_nostr"
                 android:elevation="5dp"
-                android:orientation="vertical">
+                android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_margin="40dp"
-                        android:text="스쿼트"
-                        android:textColor="@color/black"
-                        android:textSize="20dp"/>
-                    <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="60dp"
-                        android:layout_weight="1"
-                        android:layout_margin="20dp"
-                        android:src="@drawable/squats"/>
-                </LinearLayout>
+                    android:layout_gravity="center"
+                    android:layout_marginVertical="10dp"
+                    android:layout_marginHorizontal="40dp"
+                    android:text="7일"
+                    android:textColor="@color/black"
+                    android:textSize="15dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginVertical="10dp"
+                    android:layout_marginHorizontal="40dp"
+                    android:text="30일"
+                    android:textColor="@color/black"
+                    android:textSize="15dp" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginVertical="10dp"
+                    android:layout_marginHorizontal="30dp"
+                    android:text="100일"
+                    android:textColor="@color/black"
+                    android:textSize="15dp" />
 
             </LinearLayout>
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_margin="10dp"
-                android:background="@drawable/white_nostr"
-                android:elevation="5dp"
-                android:orientation="vertical">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_margin="40dp"
-                        android:text="스쿼트"
-                        android:textColor="@color/black"
-                        android:textSize="20dp"/>
-                    <ImageView
-                        android:layout_width="50dp"
-                        android:layout_height="60dp"
-                        android:layout_weight="1"
-                        android:layout_margin="20dp"
-                        android:src="@drawable/squats"/>
-                </LinearLayout>
-
-            </LinearLayout>
+            <Button
+                android:id="@+id/startchall"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="10dp"
+                android:text="챌린지시작"/>
         </LinearLayout>
     </ScrollView>
 </LinearLayout>
