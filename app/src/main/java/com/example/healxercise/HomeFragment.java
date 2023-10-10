@@ -60,7 +60,8 @@ public class HomeFragment extends Fragment {
         LinearLayout weigthCircle = (LinearLayout)view.findViewById(R.id.weight_circle);
         LinearLayout muscleCircle = (LinearLayout)view.findViewById(R.id.muscle_circle);
         LinearLayout fatCircle = (LinearLayout)view.findViewById(R.id.fat_circle);
-        Button recordbtn = (Button) view.findViewById(R.id.recodebtn);
+        LinearLayout foodbtn = view.findViewById(R.id.foodbtn);
+        LinearLayout exercisebtn = view.findViewById(R.id.exercisebtn);
 
         viewPager2 = view.findViewById(R.id.viewPager2);
         itemAdapter = new ItemAdapter(images);
@@ -140,14 +141,21 @@ public class HomeFragment extends Fragment {
 
             }
         });
-        recordbtn.setOnClickListener(new View.OnClickListener() {
+        foodbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent (getContext(),Recode.class);
+                Intent intent = new Intent(getContext(),foodrecode.class);
                 startActivity(intent);
             }
         });
 
+        exercisebtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent(getContext(),ExerciseRecodeActivity.class);
+                startActivity(intent);
+            }
+        });
         return view;
     }
 }

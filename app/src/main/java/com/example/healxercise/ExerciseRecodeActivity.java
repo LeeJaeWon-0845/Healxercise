@@ -1,9 +1,5 @@
 package com.example.healxercise;
 
-import static com.example.healxercise.Recode.selectday;
-import static com.example.healxercise.Recode.selectmonth;
-import static com.example.healxercise.Recode.selectyear;
-
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
@@ -11,6 +7,7 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
@@ -22,23 +19,27 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 
-public class exercise_recode extends AppCompatActivity {
+import devs.mulham.horizontalcalendar.HorizontalCalendar;
+import devs.mulham.horizontalcalendar.utils.HorizontalCalendarListener;
+
+public class ExerciseRecodeActivity extends AppCompatActivity {
     private Button timer;
     private ListView listView;
     private CustomAdapter adapter;
     private ArrayList<String> data;
 
+    TextView calendarTextView;
+    int year, month, day;
+
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.exercise_recode);
 
-        TextView todaydate = (TextView) findViewById(R.id.today);
         TextView addbtn = findViewById(R.id.addbtn);
-        timer = (Button) findViewById(R.id.timer);
-        Button exercise_done = (Button) findViewById(R.id.exercise_done);
-
-        todaydate.setText(Integer.toString(selectyear) + "." + Integer.toString(selectmonth) + "." + Integer.toString(selectday));
+        timer = findViewById(R.id.timer);
+        Button exercise_done = findViewById(R.id.exercise_done);
 
         listView = findViewById(R.id.list1);
         data = new ArrayList<>();
@@ -48,10 +49,43 @@ public class exercise_recode extends AppCompatActivity {
         adapter = new CustomAdapter(this, R.layout.listview, data);
         listView.setAdapter(adapter);
 
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+
+        calendarTextView = findViewById(R.id.cal_textview);
+
+        Calendar startDate = Calendar.getInstance();
+        startDate.add(Calendar.MONTH,-1);
+
+        Calendar endDate = Calendar.getInstance();
+        endDate.add(Calendar.MONTH,1);
+
+        HorizontalCalendar horizontalCalendar = new HorizontalCalendar.Builder(this,R.id.calview)
+                .range(startDate, endDate)
+                .datesNumberOnScreen(7)
+                .build();
+
+        year = startDate.get(Calendar.YEAR);
+        month = startDate.get(Calendar.MONTH)+2;
+        day = startDate.get(Calendar.DAY_OF_MONTH);
+
+        calendarTextView.setText(year + "년" + month +"월" + day +"일");
+
+        horizontalCalendar.setCalendarListener(new HorizontalCalendarListener() {
+            @Override
+            public void onDateSelected(Calendar date, int position) {
+
+                year = date.get(Calendar.YEAR);
+                month = date.get(Calendar.MONTH)+1;
+                day = date.get(Calendar.DAY_OF_MONTH);
+
+                calendarTextView.setText(year + "년" + month +"월" + day +"일");
+            }
+        });
+
         addbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent (exercise_recode.this,add_exercise.class);
+                Intent intent = new Intent (ExerciseRecodeActivity.this,add_exercise.class);
                 startActivity(intent);
             }
         });
@@ -59,14 +93,14 @@ public class exercise_recode extends AppCompatActivity {
         timer.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Dialog timerDialog = new timerset(exercise_recode.this);
+                Dialog timerDialog = new timerset(ExerciseRecodeActivity.this);
                 timerDialog.show();
             }
         });
         exercise_done.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                AlertDialog.Builder dlg = new AlertDialog.Builder(exercise_recode.this);
+                AlertDialog.Builder dlg = new AlertDialog.Builder(ExerciseRecodeActivity.this);
                 dlg.setTitle("운동 등록");
                 dlg.setMessage("운동을 등록하시겠습니까?");
                 dlg.setPositiveButton("확인", new DialogInterface.OnClickListener() {
@@ -118,5 +152,12 @@ public class exercise_recode extends AppCompatActivity {
         class ViewHolder {
             TextView textView;
         }
+    }
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case android.R.id.home :
+                finish();
+        }
+        return super.onOptionsItemSelected(item);
     }
 }

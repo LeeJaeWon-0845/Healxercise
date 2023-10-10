@@ -114,11 +114,8 @@
             android:name=".foodrecode"
             android:label="식단 기록" />
         <activity
-            android:name=".exercise_recode"
+            android:name=".ExerciseRecodeActivity"
             android:label="운동 기록" />
-        <activity
-            android:name=".Recode"
-            android:label="기록보기" />
         <activity android:name=".timerset" />
         <activity
             android:name=".add_exercise"
@@ -134,6 +131,10 @@
             android:exported="true" />
         <activity android:name=".Googlemap_matching"
             android:label="매칭 장소 선택" />
+        <activity android:name=".Challenging"
+            android:label="진행중인 챌린지" />
+        <activity android:name=".Sensorchall"
+            android:label="진행중인 챌린지" />
 <!--        <activity android:name=".gym_location"-->
 <!--            android:label="주변 헬스장 위치"/>-->
     </application>
