@@ -7,11 +7,13 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
-import android.widget.ImageButton;
+import android.widget.Button;
 import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class MatchingFragment extends Fragment {
 
@@ -37,16 +39,24 @@ public class MatchingFragment extends Fragment {
 
     public static MatchingListItemAdapter adapter;
 
-    ImageButton meetCreate;
-    public static ListView listView;
+    public static MypageFragment mypageFragment;
+
+    Button selectMatchButton, randomMatchButton; //매치 선택 버튼
+    Fragment matchMap; //랜덤매치 지도 프래그먼트
+
+    LayoutInflater matchingView, randomMatchingView;
+
+    FloatingActionButton meetCreate; //매치 생성 버튼
+    public static ListView listView; //매치 리스트
     public static MatchingFragment fragment;
 
-    public MatchingFragment() {
+    public MatchingFragment(MypageFragment mypageFragment) {
         // Required empty public constructor
+        this.mypageFragment = mypageFragment;
     }
 
     public static MatchingFragment newInstance(String param1, String param2) {
-        fragment = new MatchingFragment();
+        fragment = new MatchingFragment(mypageFragment);
         Bundle args = new Bundle();
         args.putString(ARG_PARAM1, param1);
         args.putString(ARG_PARAM2, param2);
@@ -62,6 +72,11 @@ public class MatchingFragment extends Fragment {
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
 
+        //지도 프래그먼트를 바인딩
+        matchMap = getChildFragmentManager().findFragmentById(R.id.matchMap);
+        //this.mypageFragment.getChildFragmentManager().beginTransaction().hide(matchMap).commit();
+
+        //어댑터에 아이템 적용
         adapter =new MatchingListItemAdapter();
         adapter.addItem(new MatchingListItem("같이 러닝할 사람 구해요", "서울틀별시 영등포구 양화동 1-43",
                 "2023년 5월 10일", "18:00", "20", "러닝", "중"));
@@ -69,7 +84,11 @@ public class MatchingFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_matching, container, false);
+
+        //바인딩 선언
         meetCreate = view.findViewById(R.id.addButton);
+        selectMatchButton = view.findViewById(R.id.selectMatchButton);
+        randomMatchButton = view.findViewById(R.id.randomMatchButton);
 
         listView = view.findViewById(R.id.listviewPlogging);
         listView.setAdapter(adapter);
