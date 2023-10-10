@@ -23,6 +23,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
 import java.util.ArrayList;
 
 public class CommunityFragment extends Fragment {
@@ -38,7 +40,7 @@ public class CommunityFragment extends Fragment {
         cm.setTitle("커뮤니티");
     }
     public PostingListAdapter adapter;
-    Button postingBtn;
+    FloatingActionButton postingBtn;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_community, container, false);

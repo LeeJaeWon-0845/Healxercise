@@ -11,22 +11,16 @@
         app:layout_constraintRight_toRightOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         android:id="@+id/listView" />
-
-    <android.widget.Button
-        android:layout_width="150dp"
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:padding="10dp"
         android:id="@+id/postingBtn"
-        android:text="글쓰기"
-        android:textSize="20dp"
-        android:layout_gravity="bottom"
-        android:gravity="center"
+        android:backgroundTint="?colorPrimary"
+        android:src="@drawable/puls"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         android:layout_marginBottom="15dp"
-        android:background="#9AE0FF"
-        />
-
+        android:layout_marginStart="280dp"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
