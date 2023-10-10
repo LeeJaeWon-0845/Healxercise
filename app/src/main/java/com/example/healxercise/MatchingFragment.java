@@ -1,5 +1,6 @@
 package com.example.healxercise;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
@@ -15,6 +16,11 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+
+import java.util.Calendar;
+
+import devs.mulham.horizontalcalendar.HorizontalCalendar;
+import devs.mulham.horizontalcalendar.utils.HorizontalCalendarListener;
 
 public class MatchingFragment extends Fragment {
 
@@ -50,6 +56,7 @@ public class MatchingFragment extends Fragment {
     FloatingActionButton meetCreate; //매치 생성 버튼
     public static ListView listView; //매치 리스트
     public static MatchingFragment fragment;
+    int year, month, day;
 
     public MatchingFragment(MypageFragment mypageFragment) {
         // Required empty public constructor
@@ -81,10 +88,13 @@ public class MatchingFragment extends Fragment {
         adapter =new MatchingListItemAdapter();
         adapter.addItem(new MatchingListItem("같이 러닝할 사람 구해요", "서울틀별시 영등포구 양화동 1-43",
                 "2023년 5월 10일", "18:00", "20", "러닝", "중"));
+
     }
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_matching, container, false);
+
+        View v = inflater.inflate(R.layout.fragment_matching, container, false);
 
         //바인딩 선언
         meetCreate = view.findViewById(R.id.addButton);
@@ -118,6 +128,31 @@ public class MatchingFragment extends Fragment {
                 } else {
                     startActivity(intent1);
                 }
+            }
+        });
+
+        Calendar startDate = Calendar.getInstance();
+        startDate.add(Calendar.MONTH,-1);
+
+        Calendar endDate = Calendar.getInstance();
+        endDate.add(Calendar.MONTH,1);
+
+        HorizontalCalendar horizontalCalendar = new HorizontalCalendar.Builder( v.getRootView(), R.id.matchCalView)
+                .range(startDate, endDate)
+                .datesNumberOnScreen(7)
+                .build();
+
+        year = startDate.get(Calendar.YEAR);
+        month = startDate.get(Calendar.MONTH)+2;
+        day = startDate.get(Calendar.DAY_OF_MONTH);
+
+        horizontalCalendar.setCalendarListener(new HorizontalCalendarListener() {
+            @Override
+            public void onDateSelected(Calendar date, int position) {
+
+                year = date.get(Calendar.YEAR);
+                month = date.get(Calendar.MONTH)+1;
+                day = date.get(Calendar.DAY_OF_MONTH);
             }
         });
 
