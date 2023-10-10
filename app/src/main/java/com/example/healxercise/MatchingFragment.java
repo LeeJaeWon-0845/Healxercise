@@ -11,6 +11,7 @@ import android.widget.Button;
 import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
@@ -44,7 +45,7 @@ public class MatchingFragment extends Fragment {
     Button selectMatchButton, randomMatchButton; //매치 선택 버튼
     Fragment matchMap; //랜덤매치 지도 프래그먼트
 
-    LayoutInflater matchingView, randomMatchingView;
+    ConstraintLayout matchingView, randomMatchingView;
 
     FloatingActionButton meetCreate; //매치 생성 버튼
     public static ListView listView; //매치 리스트
@@ -73,7 +74,7 @@ public class MatchingFragment extends Fragment {
         }
 
         //지도 프래그먼트를 바인딩
-        matchMap = getChildFragmentManager().findFragmentById(R.id.matchMap);
+//        matchMap = getChildFragmentManager().findFragmentById(R.id.matchMap);
         //this.mypageFragment.getChildFragmentManager().beginTransaction().hide(matchMap).commit();
 
         //어댑터에 아이템 적용
@@ -89,7 +90,18 @@ public class MatchingFragment extends Fragment {
         meetCreate = view.findViewById(R.id.addButton);
         selectMatchButton = view.findViewById(R.id.selectMatchButton);
         randomMatchButton = view.findViewById(R.id.randomMatchButton);
+        matchingView = view.findViewById(R.id.matchingView);
+        randomMatchingView = view.findViewById(R.id.randomMatchingView);
 
+        selectMatchButton.setOnClickListener(button -> {
+            matchingView.setVisibility(View.VISIBLE);
+            randomMatchingView.setVisibility(View.GONE);
+        });
+
+        randomMatchButton.setOnClickListener(view1 -> {
+            matchingView.setVisibility(View.GONE);
+            randomMatchingView.setVisibility(View.VISIBLE);
+        });
         listView = view.findViewById(R.id.listviewPlogging);
         listView.setAdapter(adapter);
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
