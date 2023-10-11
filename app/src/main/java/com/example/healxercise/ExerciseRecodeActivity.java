@@ -49,8 +49,6 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
         adapter = new CustomAdapter(this, R.layout.listview, data);
         listView.setAdapter(adapter);
 
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
-
         calendarTextView = findViewById(R.id.cal_textview);
 
         Calendar startDate = Calendar.getInstance();
@@ -152,12 +150,5 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
         class ViewHolder {
             TextView textView;
         }
-    }
-    public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case android.R.id.home :
-                finish();
-        }
-        return super.onOptionsItemSelected(item);
     }
 }

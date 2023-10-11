@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:id="@+id/bMenu"
         android:layout_gravity="bottom"
-        android:backgroundTint="@color/black"
+        android:background="@color/white"
         app:menu="@menu/bottom_menu"
         app:labelVisibilityMode="labeled"
         />
