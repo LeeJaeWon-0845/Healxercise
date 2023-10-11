@@ -8,16 +8,13 @@
     android:orientation="vertical"
     tools:context=".MainActivity">
 
-<!--    <include-->
-<!--        layout="@layout/toolbar"-->
-<!--        android:id="@+id/toolbar"/>-->
 
     <ImageView
         android:id="@+id/logo_healxercise"
-        android:layout_width="match_parent"
+        android:layout_width="280dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="150dp"
-        android:layout_marginBottom="30dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="80dp"
         android:src="@drawable/logo_healxercise" />
 
 
@@ -37,11 +34,11 @@
         android:minHeight="48dp" />
 
     <!--    <CheckBox-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:layout_marginHorizontal="55dp"-->
-<!--        android:minHeight="48dp"-->
-<!--        android:text="자동 로그인" />-->
+    <!--        android:layout_width="match_parent"-->
+    <!--        android:layout_height="wrap_content"-->
+    <!--        android:layout_marginHorizontal="55dp"-->
+    <!--        android:minHeight="48dp"-->
+    <!--        android:text="자동 로그인" />-->
 
 
     <android.widget.Button
@@ -50,16 +47,16 @@
         android:layout_height="45dp"
         android:layout_gravity="center"
         android:background="@color/bright_gray"
-        android:textColor="@color/black"
-        android:text="로그인" />
+        android:text="로그인"
+        android:textColor="@color/black" />
 
     <ImageView
         android:id="@+id/btn_kakaoLogin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
         android:layout_marginBottom="30dp"
-        android:src="@drawable/kakao_login_medium_wide"
-        android:layout_marginTop="10dp"/>
+        android:src="@drawable/kakao_login_medium_wide" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -78,7 +75,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="|"/>
+            android:text="|" />
 
         <android.widget.Button
             android:id="@+id/btnFindPw"

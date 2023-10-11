@@ -1,10 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
-  <component name="ExternalStorageConfigurationManager" enabled="true" />
-  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="Android Studio default JDK" project-jdk-type="JavaSDK">
-    <output url="file://$PROJECT_DIR$/build/classes" />
+  <component name="DesignSurface">
+    <option name="filePathToZoomLevelMap">
+      <map>
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable-anydpi/cal_icon.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/Exit_button.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/backwhite.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/baseline_add_24.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/baseline_location_on_24.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/baseline_phone_24.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/baseline_star_24.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/btn_gray.xml" value="0.283" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/cal_icon.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/chart_btn.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/chart_btn2.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/circle_progress.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/drawable/exit_button.xml" value="0.2965" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/activity_main.xml" value="0.3212962962962963" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/fragment_home.xml" value="0.3619791666666667" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/fragment_matching.xml" value="0.2786458333333333" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/fragment_mypage.xml" value="0.2786458333333333" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/google_matching.xml" value="0.2786458333333333" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/imgchange.xml" value="0.2786458333333333" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/listview2.xml" value="0.18489583333333334" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/mainpage.xml" value="0.3619791666666667" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/matching_create.xml" value="0.3619791666666667" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/posting.xml" value="0.3619791666666667" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/posting_list.xml" value="0.2" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/postingscreen.xml" value="0.22" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/sensor_chall.xml" value="0.3619791666666667" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/timerset.xml" value="0.3619791666666667" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/toolbar.xml" value="0.3619791666666667" />
+        <entry key="..\:/Users/USER/Desktop/Healxercise/app/src/main/res/layout/toolbar_commu_posting.xml" value="0.3619791666666667" />
+      </map>
+    </option>
   </component>
-  <component name="ProjectType">
-    <option name="id" value="Android" />
+  <component name="ProjectRootManager" version="2" languageLevel="JDK_11" default="true" project-jdk-name="11" project-jdk-type="JavaSDK">
+    <output url="file://$PROJECT_DIR$/out" />
+  </component>
+  <component name="VisualizationToolProject">
+    <option name="state">
+      <ProjectState>
+        <option name="scale" value="0.18489583333333334" />
+      </ProjectState>
+    </option>
   </component>
 </project>
