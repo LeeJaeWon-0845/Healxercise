@@ -2,6 +2,7 @@ package com.example.healxercise;
 
 import android.view.View;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -12,7 +13,7 @@ import java.util.List;
 public class CommentItemViewHolder extends RecyclerView.ViewHolder {
     TextView commentNickname;
     TextView commentDetail;
-    ImageButton commentDelete;
+    ImageView commentDelete;
     public CommentItemViewHolder(@NonNull View itemView) {
         super(itemView);
         commentNickname = itemView.findViewById(R.id.commentNickname);

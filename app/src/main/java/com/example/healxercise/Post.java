@@ -41,7 +41,7 @@ import de.hdodenhof.circleimageview.CircleImageView;
 
 public class Post extends AppCompatActivity {
 
-    CircleImageView pp;
+    ImageView pp;
 
     NestedScrollView sv;
     ImageView like, postImage;
