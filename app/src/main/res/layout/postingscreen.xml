@@ -7,6 +7,23 @@
     <include
         android:id="@+id/toolbar"
         layout="@layout/toolbar_commu_posting" />
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/radius_notice"
+        android:layout_marginTop="15dp"
+        android:layout_marginHorizontal="10dp"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:padding="10dp"
+            android:text="<안내>    명예훼손, 광고/홍보 목적의 글은 올리실 수 없습니다."
+            android:textSize="16sp"
+
+            />
+    </LinearLayout>
 
     <EditText
         android:id="@+id/postTitle"
