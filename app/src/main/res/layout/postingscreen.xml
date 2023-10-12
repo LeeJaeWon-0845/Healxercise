@@ -19,7 +19,7 @@
             android:layout_width="match_parent"
             android:layout_height="70dp"
             android:padding="10dp"
-            android:text="<안내>    명예훼손, 광고/홍보 목적의 글은 올리실 수 없습니다."
+            android:text="[안내]    명예훼손, 광고/홍보 목적의 글은 올리실 수 없습니다."
             android:textSize="16sp"
 
             />
