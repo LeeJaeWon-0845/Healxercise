@@ -7,6 +7,7 @@ import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
@@ -37,29 +38,29 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class HomeFragment extends Fragment {
-
-    private AppCompatActivity hm;
     private LineChart lineChart;
+    private LinearLayout ClickedLayout;
 
     public void onAttach(Context context) {
         super.onAttach(context);
-        hm = (AppCompatActivity) context;
     }
+
     public void onResume() {
         super.onResume();
-        hm.setTitle("홈");
     }
+
     ViewPager2 viewPager2;
     ItemAdapter itemAdapter;
 
-    int[] images= {R.drawable.viewpager_event,R.drawable.viewpager_event,R.drawable.viewpager_event,R.drawable.viewpager_event};
+    int[] images = {R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event};
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
-        LinearLayout weigthCircle = (LinearLayout)view.findViewById(R.id.weight_circle);
-        LinearLayout muscleCircle = (LinearLayout)view.findViewById(R.id.muscle_circle);
-        LinearLayout fatCircle = (LinearLayout)view.findViewById(R.id.fat_circle);
+        LinearLayout weigthCircle = (LinearLayout) view.findViewById(R.id.weight_circle);
+        LinearLayout muscleCircle = (LinearLayout) view.findViewById(R.id.muscle_circle);
+        LinearLayout fatCircle = (LinearLayout) view.findViewById(R.id.fat_circle);
         LinearLayout foodbtn = view.findViewById(R.id.foodbtn);
         LinearLayout exercisebtn = view.findViewById(R.id.exercisebtn);
 
@@ -67,9 +68,10 @@ public class HomeFragment extends Fragment {
         itemAdapter = new ItemAdapter(images);
 
         viewPager2.setAdapter(itemAdapter);
-        lineChart = (LineChart) view.findViewById(R.id.test_chart);
 
-        MyMarkerView marker = new MyMarkerView(view.getContext(),R.layout.markerviewtext);
+        lineChart = (LineChart) view.findViewById(R.id.chart);
+
+        MyMarkerView marker = new MyMarkerView(view.getContext(), R.layout.markerviewtext);
         marker.setChartView(lineChart);
         lineChart.setMarker(marker);
 
@@ -82,8 +84,8 @@ public class HomeFragment extends Fragment {
         entries.add(new Entry(6, 76.7f));
         //값
 
-        LineDataSet lineDataSet = new LineDataSet(entries, "속성명1");
-        lineDataSet.setLineWidth(2);
+        LineDataSet lineDataSet = new LineDataSet(entries, "체중");
+        lineDataSet.setLineWidth(3);
         lineDataSet.setCircleRadius(6);
         lineDataSet.setCircleColor(Color.parseColor("#FFA1B4DC"));
         lineDataSet.setCircleColorHole(Color.BLUE);
@@ -122,29 +124,31 @@ public class HomeFragment extends Fragment {
         lineChart.animateY(2000, Easing.EasingOption.EaseInCubic);
         lineChart.invalidate();
 
+        ClickedLayout = weigthCircle;
+        weigthCircle.setBackgroundResource(R.drawable.chart_btn);
+
         weigthCircle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                changeBackground(weigthCircle);
             }
         });
         muscleCircle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                changeBackground(muscleCircle);
             }
         });
         fatCircle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getContext(),FatChart.class);
-                startActivity(intent);
-
+                changeBackground(fatCircle);
             }
         });
         foodbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getContext(),foodrecode.class);
+                Intent intent = new Intent(getContext(), foodrecode.class);
                 startActivity(intent);
             }
         });
@@ -152,10 +156,18 @@ public class HomeFragment extends Fragment {
         exercisebtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(getContext(),ExerciseRecodeActivity.class);
+                Intent intent = new Intent(getContext(), ExerciseRecodeActivity.class);
                 startActivity(intent);
             }
         });
         return view;
+    }
+    public void changeBackground(LinearLayout clickedLayout) {
+        if (ClickedLayout != null) {
+            ClickedLayout.setBackgroundResource(R.drawable.chart_btn2);
+        }
+        clickedLayout.setBackgroundResource(R.drawable.chart_btn);
+
+        ClickedLayout = clickedLayout;
     }
 }

@@ -3,9 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/colorPrimary"
+    android:background="@drawable/backwhite"
     android:orientation="vertical">
 
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -14,20 +17,19 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@drawable/backwhite"
-            android:layout_marginTop="10dp"
             android:orientation="vertical">
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
                 android:orientation="horizontal">
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginLeft="30dp"
-                    android:layout_marginTop="15dp"
+                    android:layout_weight="1"
                     android:text="체성분 요약"
                     android:textColor="@color/black"
                     android:textSize="17dp"
@@ -36,13 +38,12 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="40dp"
                     android:layout_weight="1"
+                    android:gravity="end"
                     android:text="+"
                     android:textColor="@color/black"
-                    android:textSize="15dp"
-                    android:gravity="end"
-                    android:layout_marginTop="15dp"
-                    android:layout_marginEnd="40dp"/>
+                    android:textSize="15dp" />
 
             </LinearLayout>
 
@@ -64,7 +65,7 @@
                         android:layout_width="110dp"
                         android:layout_height="110dp"
                         android:layout_marginHorizontal="5dp"
-                        android:background="@drawable/chart_btn"
+                        android:background="@drawable/chart_btn2"
                         android:gravity="center"
                         android:orientation="vertical">
 
@@ -176,7 +177,7 @@
                     android:padding="10dp">
 
                     <com.github.mikephil.charting.charts.LineChart
-                        android:id="@+id/test_chart"
+                        android:id="@+id/chart"
                         android:layout_width="match_parent"
                         android:layout_height="280dp" />
 
@@ -195,48 +196,54 @@
                     android:layout_height="140dp"
                     android:layout_marginStart="40dp"
                     android:layout_marginEnd="40dp"
-                    android:background="@drawable/white"
-                    android:gravity="center"
                     android:layout_marginBottom="10dp"
+                    android:background="@drawable/white"
                     android:elevation="5dp"
+                    android:gravity="center"
                     android:orientation="vertical">
+
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="80dp"
-                        android:src="@drawable/salad"/>
+                        android:src="@drawable/salad" />
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
                         android:text="식단 기록"
                         android:textColor="@color/black"
-                        android:gravity="center"
-                        android:textSize="15dp"
-                        android:layout_marginTop="10dp"/>
+                        android:textSize="15dp" />
                 </LinearLayout>
+
                 <LinearLayout
                     android:id="@+id/exercisebtn"
                     android:layout_width="140dp"
                     android:layout_height="140dp"
                     android:layout_marginEnd="30dp"
-                    android:background="@drawable/white"
-                    android:gravity="center"
                     android:layout_marginBottom="10dp"
+                    android:background="@drawable/white"
                     android:elevation="5dp"
+                    android:gravity="center"
                     android:orientation="vertical">
+
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="80dp"
-                        android:src="@drawable/exercise"/>
+                        android:src="@drawable/exercise" />
+
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
                         android:text="운동 기록"
                         android:textColor="@color/black"
-                        android:gravity="center"
-                        android:layout_marginTop="10dp"
-                        android:textSize="15dp"/>
+                        android:textSize="15dp" />
                 </LinearLayout>
             </LinearLayout>
+
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"

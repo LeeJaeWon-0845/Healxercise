@@ -28,9 +28,9 @@ public class mypost extends AppCompatActivity {
         adapter = new PostingListAdapter();
         postlist.setAdapter(adapter);
 
-        adapter.addItem(new PostingListItem("안녕하세요",R.drawable.community));
-        adapter.addItem(new PostingListItem("안녕하세요",R.drawable.community));
-        adapter.addItem(new PostingListItem("안녕하세요",R.drawable.community));
+        adapter.addItem(new PostingListItem("안녕하세요","내용입니다","10/09 17:50",R.drawable.community));
+        adapter.addItem(new PostingListItem("안녕하세요","내용입니다","10/09 17:50",R.drawable.community));
+        adapter.addItem(new PostingListItem("안녕하세요","내용입니다","10/09 17:50",R.drawable.community));
     }
     class PostingListAdapter extends BaseAdapter {
         ArrayList<PostingListItem> items = new ArrayList<PostingListItem>();
@@ -61,11 +61,15 @@ public class mypost extends AppCompatActivity {
                 convertView = inflater.inflate(R.layout.posting_list, parent, false);
             }
 
-            TextView postingName = convertView.findViewById(R.id.postingName);
+            TextView postingTitle = convertView.findViewById(R.id.postingTitle);
+            TextView postingContent= convertView.findViewById(R.id.postingContent);
+            TextView postingDate= convertView.findViewById(R.id.postingDate);
             ImageView postingImage = convertView.findViewById(R.id.postingImage);
             LinearLayout linearLayout = convertView.findViewById(R.id.postingLayout);
 
-            postingName.setText(postingListItem.getPostingName());
+            postingTitle.setText(postingListItem.getPostingTitle());
+            postingContent.setText(postingListItem.getPostingContent());
+            postingDate.setText(postingListItem.getPostingDate());
             postingImage.setImageResource(postingListItem.getPostingImage());
 
             linearLayout.setOnClickListener(new View.OnClickListener() {

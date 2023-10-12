@@ -22,7 +22,7 @@ public class foodrecode extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.foodrecord);
 
-        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+//        getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         calendarTextView = findViewById(R.id.cal_textview);
 
         Calendar startDate = Calendar.getInstance();
@@ -54,11 +54,11 @@ public class foodrecode extends AppCompatActivity {
             }
         });
     }
-    public boolean onOptionsItemSelected(MenuItem item) {
-        switch (item.getItemId()) {
-            case android.R.id.home :
-                finish();
-        }
-        return super.onOptionsItemSelected(item);
-    }
+//    public boolean onOptionsItemSelected(MenuItem item) {
+//        switch (item.getItemId()) {
+//            case android.R.id.home :
+//                finish();
+//        }
+//        return super.onOptionsItemSelected(item);
+//    }
 }
