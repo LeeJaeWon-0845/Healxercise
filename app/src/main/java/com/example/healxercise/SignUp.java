@@ -3,6 +3,7 @@ package com.example.healxercise;
 import static com.example.healxercise.R.id.signemail;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -37,7 +38,7 @@ public class SignUp extends AppCompatActivity {
         signpasswd = findViewById(R.id.signpasswd);
         signpasswdcheck = findViewById(R.id.signpasswdcheck);
         signnickname = findViewById(R.id.signnickname);
-
+/*
         codesend.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -77,11 +78,13 @@ public class SignUp extends AppCompatActivity {
                 }
             }
         });
-
+*/
         signup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
+                Intent intent = new Intent(getApplicationContext(), welcome.class);
+                startActivity(intent);
+/*
                 if (signnickname.getText().toString() == null || signnickname.getText().toString().equals(""))
                 {
                     Toast.makeText(SignUp.this, "닉네임을 입력해주세요", Toast.LENGTH_SHORT).show();
@@ -96,6 +99,7 @@ public class SignUp extends AppCompatActivity {
 
                     if (signpasswd.getText().toString().equals(signpasswdcheck.getText().toString())) {
                         AlertDialog.Builder dlg = new AlertDialog.Builder(SignUp.this);
+
                         dlg.setTitle("회원가입");
                         dlg.setMessage("회원가입 하시겠습니까?");
                         dlg.setPositiveButton("확인", new DialogInterface.OnClickListener() {
@@ -107,9 +111,10 @@ public class SignUp extends AppCompatActivity {
                         });
                         dlg.setNegativeButton("취소", null);
                         dlg.show();
+
                     } else
                         Toast.makeText(SignUp.this, "비밀번호가 일치하지 않습니다", Toast.LENGTH_SHORT).show();
-                }
+                }*/
             }
         });
 
