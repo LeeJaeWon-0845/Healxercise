@@ -5,206 +5,74 @@
     android:layout_height="match_parent"
     android:background="@drawable/backwhite"
     android:orientation="vertical">
-    <!--    android:background="?attr/colorPrimary"-->
 
-    <ScrollView
+    <ImageView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="200dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="20dp"
+        android:src="@drawable/situps" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="10dp"
+        android:background="@color/white"
+        android:elevation="5dp"
+        android:orientation="vertical">
+
+        <ProgressBar
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="-8dp"
+            android:scaleY="8"
+            android:progressTint="?colorPrimary"
+            android:max="100"
+            android:progress="20"/>
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_gravity="center"
-            android:layout_margin="10dp"
-            android:background="@color/white"
-            android:elevation="5dp"
-            android:orientation="vertical"
-            android:padding="20dp">
-
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
             <TextView
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="10dp"
-                android:padding="5dp"
-                android:text="챌린지에 도전하세요!"
-                android:textColor="@color/black"
-                android:textSize="20dp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
+                android:layout_marginStart="30dp"
+                android:layout_marginTop="20dp"
+                android:text="3일차"
+                android:textColor="@color/black" />
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_margin="5dp"
-                android:background="@drawable/radius_white"
-                android:elevation="5dp"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:id="@+id/Linear_situp"
-                    android:layout_width="90dp"
-                    android:layout_height="90dp"
-                    android:layout_margin="10dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/unselect_item"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="10dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/situps" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="5dp"
-                        android:text="윗몸일으키기"
-                        android:textColor="@color/black"
-                        android:textSize="14dp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/Linear_squat"
-                    android:layout_width="90dp"
-                    android:layout_height="90dp"
-                    android:layout_marginVertical="10dp"
-                    android:layout_marginHorizontal="5dp"
-                    android:layout_gravity="center"
-                    android:background="@drawable/unselect_item"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="10dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/squats" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="5dp"
-                        android:text="스쿼트"
-                        android:textColor="@color/black"
-                        android:textSize="15dp" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/Linear_pushup"
-                    android:background="@drawable/unselect_item"
-                    android:layout_width="90dp"
-                    android:layout_height="90dp"
-                    android:layout_margin="10dp"
-                    android:layout_gravity="center"
-                    android:orientation="vertical">
-
-                    <ImageView
-                        android:layout_width="40dp"
-                        android:layout_height="50dp"
-                        android:layout_marginTop="10dp"
-                        android:layout_gravity="center"
-                        android:src="@drawable/pushups" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center"
-                        android:layout_marginTop="5dp"
-                        android:text="팔굽혀펴기"
-                        android:textColor="@color/black"
-                        android:textSize="15dp" />
-                </LinearLayout>
-            </LinearLayout>
+                android:layout_marginStart="250dp"
+                android:layout_marginTop="20dp"
+                android:text="70 %"
+                android:textColor="@color/black" />
+        </LinearLayout>
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:layout_margin="10dp"
-                android:background="@drawable/white_nostr"
-                android:elevation="5dp"
-                android:orientation="horizontal">
+                android:layout_margin="20dp"
+                android:orientation="vertical">
 
-                <RadioGroup
-                    android:id="@+id/radioGroupOptions"
+                <ListView
+                    android:id="@+id/chall_list"
+                    android:layout_width="match_parent"
+                    android:layout_height="400dp"
+                    android:dividerHeight="10dp"
+                    android:divider="#00000000"/>
+
+                <Button
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal">
-
-                    <RadioButton
-                        android:id="@+id/daysoption1"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="10dp"
-                        android:layout_marginHorizontal="20dp"
-                        android:text="7일" />
-
-                    <RadioButton
-                        android:id="@+id/daysoption2"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="10dp"
-                        android:layout_marginHorizontal="20dp"
-                        android:text="30일" />
-
-                    <RadioButton
-                        android:id="@+id/daysoption3"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginVertical="10dp"
-                        android:layout_marginHorizontal="20dp"
-                        android:text="100일" />
-                </RadioGroup>
-
-<!--                <TextView-->
-<!--                    android:layout_width="60dp"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_gravity="center"-->
-<!--                    android:layout_marginHorizontal="20dp"-->
-<!--                    android:layout_marginVertical="10dp"-->
-<!--                    android:background="@drawable/select_item"-->
-<!--                    android:padding="10dp"-->
-<!--                    android:text="7일"-->
-<!--                    android:textAlignment="center"-->
-<!--                    android:textColor="@color/black"-->
-<!--                    android:textSize="15dp" />-->
-
-<!--                <TextView-->
-<!--                    android:layout_width="60dp"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_gravity="center"-->
-<!--                    android:layout_marginHorizontal="20dp"-->
-<!--                    android:layout_marginVertical="10dp"-->
-<!--                    android:background="@drawable/select_item"-->
-<!--                    android:padding="10dp"-->
-<!--                    android:text="30일"-->
-<!--                    android:textAlignment="center"-->
-<!--                    android:textColor="@color/black"-->
-<!--                    android:textSize="15dp" />-->
-
-<!--                <TextView-->
-<!--                    android:layout_width="60dp"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_gravity="center"-->
-<!--                    android:layout_marginHorizontal="20dp"-->
-<!--                    android:layout_marginVertical="10dp"-->
-<!--                    android:background="@drawable/select_item"-->
-<!--                    android:padding="10dp"-->
-<!--                    android:text="100일"-->
-<!--                    android:textAlignment="center"-->
-<!--                    android:textColor="@color/black"-->
-<!--                    android:textSize="15dp" />-->
-
+                    android:layout_gravity="end"
+                    android:text="챌린지 포기하기"
+                    android:textColor="#FF5F5F"/>
             </LinearLayout>
-
-            <Button
-                android:id="@+id/startchall"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="10dp"
-                android:text="챌린지 시작" />
-        </LinearLayout>
-    </ScrollView>
+        </ScrollView>
+    </LinearLayout>
 </LinearLayout>

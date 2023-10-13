@@ -131,7 +131,7 @@
             android:exported="true" />
         <activity android:name=".Googlemap_matching"
             android:label="매칭 장소 선택" />
-        <activity android:name=".Challenging"
+        <activity android:name=".ChallengeFragment"
             android:label="진행중인 챌린지" />
         <activity android:name=".Sensorchall"
             android:label="진행중인 챌린지" />

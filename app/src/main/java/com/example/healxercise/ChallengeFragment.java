@@ -1,102 +1,127 @@
 package com.example.healxercise;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
-import android.widget.Toast;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.ListView;
+import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
-import okhttp3.Challenge;
+import com.dinuscxj.progressbar.CircleProgressBar;
 
-public class ChallengeFragment extends Fragment {
+import java.util.ArrayList;
 
-    private LinearLayout ClickedLayout_ch;
+public class ChallengeFragment extends Fragment implements CircleProgressBar.ProgressFormatter{
 
-    private Context context;
+    private AppCompatActivity chal;
+    ListView listView;
+    CustomAdapter adapter;
+    ArrayList<String> data;
+
+    View dialogView;
+
+    private static final String DEFAULT_PATTERN = "%d%%";
 
     public void onAttach(Context context) {
         super.onAttach(context);
+        chal = (AppCompatActivity) context;
     }
 
-    public void onResume() {
-        super.onResume();
-    }
-
-    @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_challenge, container, false);
 
-        Button startchall = view.findViewById(R.id.startchall);
-        LinearLayout Linear_situp = view.findViewById(R.id.Linear_situp);
-        LinearLayout Linear_squat = view.findViewById(R.id.Linear_squat);
-        LinearLayout Linear_pushup = view.findViewById(R.id.Linear_pushup);
+        dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog,null);
+        AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());
+        dlg.setView(dialogView);
+        dlg.setPositiveButton("확인",null);
+        dlg.show();
 
-        RadioGroup radioGroupOptions = view.findViewById(R.id.radioGroupOptions);
-        RadioButton daysoption1 = view.findViewById(R.id.daysoption1);
+//        getSupportActionBar().setDisplayHomeAsUpEnabled(true); //툴바 뒤로가기
 
-        daysoption1.setChecked(true);
+        listView = view.findViewById(R.id.chall_list);
+        data = new ArrayList<>();
+        data.add("1일차");
+        data.add("2일차");
+        data.add("3일차");
+        data.add("4일차");
+        data.add("5일차");
+        data.add("6일차");
+        data.add("7일차");
 
-        ClickedLayout_ch = Linear_situp;
-        Linear_situp.setBackgroundResource(R.drawable.select_item);
+        adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
+        listView.setAdapter(adapter);
 
-        Linear_situp.setOnClickListener(new View.OnClickListener() {
+        listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
-            public void onClick(View v) {
-                changeBackground(Linear_situp);
-            }
-        });
-
-        Linear_squat.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                changeBackground(Linear_squat);
-            }
-        });
-        Linear_pushup.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                changeBackground(Linear_pushup);
-            }
-        });
-
-        radioGroupOptions.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
-            @Override
-            public void onCheckedChanged(RadioGroup group, int checkedId) {
-                if (checkedId == R.id.daysoption1) {
-                    Toast.makeText(getActivity(), "7일 선택", Toast.LENGTH_SHORT).show();
-                } else if (checkedId == R.id.daysoption2) {
-                    Toast.makeText(getActivity(), "30일 선택", Toast.LENGTH_SHORT).show();
-                } else if (checkedId == R.id.daysoption3) {
-                    Toast.makeText(getActivity(), "100일 선택", Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
-
-        startchall.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Intent intent = new Intent(getContext(), Challenging.class);
+            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                Intent intent = new Intent (requireActivity(),Sensorchall.class);
                 startActivity(intent);
             }
         });
         return view;
     }
 
-    public void changeBackground(LinearLayout clickedLayout) {
-        if (ClickedLayout_ch != null) {
-            ClickedLayout_ch.setBackgroundResource(R.drawable.unselect_item);
-        }
-        clickedLayout.setBackgroundResource(R.drawable.select_item);
-
-        ClickedLayout_ch = clickedLayout;
+    @Override
+    public CharSequence format(int progress, int max) {
+        return String.format(DEFAULT_PATTERN, (int) ((float) progress / (float) max * 100));
     }
+
+    public class CustomAdapter extends ArrayAdapter<String> {
+        private Context context;
+        private int layoutResourceId;
+        private ArrayList<String> data;
+
+        public CustomAdapter(Context context, int layoutResourceId, ArrayList<String> data) {
+            super(context, layoutResourceId, data);
+            this.context = context;
+            this.layoutResourceId = layoutResourceId;
+            this.data = data;
+        }
+
+        @Override
+        public View getView(int position, View convertView, ViewGroup parent) {
+            View row = convertView;
+            CustomAdapter.ViewHolder holder;
+
+            if (row == null) {
+                LayoutInflater inflater = ((Activity) context).getLayoutInflater();
+                row = inflater.inflate(layoutResourceId, parent, false);
+
+                holder = new CustomAdapter.ViewHolder();
+                holder.textView = row.findViewById(R.id.day);
+                holder.circleProgressBar = row.findViewById(R.id.circlebar);
+
+                row.setTag(holder);
+            } else {
+                holder = (CustomAdapter.ViewHolder) row.getTag();
+            }
+
+            String item = data.get(position);
+            holder.textView.setText(item);
+            holder.circleProgressBar.setProgress(70);
+
+            return row;
+        }
+
+        class ViewHolder {
+            TextView textView;
+            CircleProgressBar circleProgressBar;
+        }
+    }
+//    public boolean onOptionsItemSelected(MenuItem item) {
+//        switch (item.getItemId()) {
+//            case android.R.id.home :
+//                finish();
+//        }
+//        return super.onOptionsItemSelected(item);
+//    }
 }
