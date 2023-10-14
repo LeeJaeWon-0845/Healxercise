@@ -6,9 +6,9 @@
 
     <ImageView
         android:id="@+id/logo_healxercise"
-        android:layout_width="match_parent"
+        android:layout_width="280dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="50dp"
+        android:layout_gravity="center"
         android:layout_marginBottom="30dp"
         android:contentDescription="로고"
         android:src="@drawable/logo_healxercise" />
@@ -100,7 +100,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
-        android:enabled="true"
+        android:enabled="false"
         android:text="회원가입"
         android:textColor="@color/black"
         android:backgroundTint="#9AE0FF"/>

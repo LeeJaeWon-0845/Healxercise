@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/toolbar_mypage" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginHorizontal="30dp"
+        android:layout_marginTop="50dp">
+
+    <EditText
+        android:id="@+id/newname"
+        android:layout_width="250dp"
+        android:layout_height="wrap_content"
+        android:hint="새로운 닉네임 입력"
+        android:layout_gravity="center" />
+    <android.widget.Button
+        android:id="@+id/doublecheck"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="중복 확인"
+        android:textStyle="bold"
+        android:background="#9AE0FF"
+        android:layout_gravity="center"/>
+
+    </LinearLayout>
+
+    <android.widget.Button
+        android:id="@+id/change"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="50dp"
+        android:enabled="false"
+        android:text="닉네임 변경"
+        android:backgroundTint="#9AE0FF"
+        android:textColor="@color/black"/>
+
+
+</LinearLayout>

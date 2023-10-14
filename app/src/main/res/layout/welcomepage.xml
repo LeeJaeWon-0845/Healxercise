@@ -117,7 +117,7 @@
             android:textSize="30dp"
             android:textColor="#444444"
             android:enabled="false"
-            android:alpha="0.5f"
+            android:alpha="0.5"
             android:backgroundTint="#2196F3"
             app:layout_constraintTop_toBottomOf="@+id/textGender"
             app:layout_constraintVertical_bias="0.2"

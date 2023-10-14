@@ -49,13 +49,9 @@ public class HomeFragment extends Fragment {
         super.onResume();
     }
 
-    ViewPager2 viewPager2;
-    ItemAdapter itemAdapter;
-
-
-
-
-    int[] images = {R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event};
+//    ViewPager2 viewPager2;
+//    ItemAdapter itemAdapter;
+//    int[] images = {R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event};
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -67,15 +63,10 @@ public class HomeFragment extends Fragment {
         LinearLayout foodbtn = view.findViewById(R.id.foodbtn);
         LinearLayout exercisebtn = view.findViewById(R.id.exercisebtn);
 
-        viewPager2 = view.findViewById(R.id.viewPager2);
-        itemAdapter = new ItemAdapter(images);
-
-        viewPager2.setAdapter(itemAdapter);
-
-
-
-
-
+//        viewPager2 = view.findViewById(R.id.viewPager2);
+//        itemAdapter = new ItemAdapter(images);
+//
+//        viewPager2.setAdapter(itemAdapter);
 
         lineChart = (LineChart) view.findViewById(R.id.chart);
 
