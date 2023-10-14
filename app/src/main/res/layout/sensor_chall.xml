@@ -27,7 +27,7 @@
             android:layout_height="200dp"
             android:layout_gravity="center"
             android:layout_marginTop="20dp"
-            android:src="@drawable/situps" />
+            android:src="@drawable/pushups" />
 
 
     </LinearLayout>
