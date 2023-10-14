@@ -1,5 +1,6 @@
 package com.example.healxercise;
 
+import android.content.ClipData;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -22,6 +23,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
+import androidx.viewpager2.widget.ViewPager2;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
@@ -39,15 +41,27 @@ public class CommunityFragment extends Fragment {
         super.onResume();
         cm.setTitle("커뮤니티");
     }
+
+    //커뮤니티 게시글 목록 어댑터
     public PostingListAdapter adapter;
+
+    //광고 이미지 어댑터
+    ViewPager2 adView;
+    ItemAdapter itemAdapter;
+    int[] images = {R.drawable.communityad, R.drawable.communityad, R.drawable.communityad, R.drawable.communityad};
     FloatingActionButton postingBtn;
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_community, container, false);
+
+        adView = view.findViewById(R.id.communityAdViewPager);
+        itemAdapter = new ItemAdapter(images);
+
+        adView.setAdapter(itemAdapter);
+
         ListView list = view.findViewById(R.id.listView);
 
         adapter = new PostingListAdapter();
-
         list.setOnScrollChangeListener(new View.OnScrollChangeListener() {
             @Override
             public void onScrollChange(View v, int scrollX, int scrollY, int oldScrollX, int oldScrollY) {
@@ -61,6 +75,7 @@ public class CommunityFragment extends Fragment {
             }
         });
         list.setAdapter(adapter);
+
         //adapter.addItem(new PostingListItem("헬스고수님들 인사박습니다.","헬스 시작한지 3개월 조금 넘었고 주 6일 운동합니다 " +
         //        "3개월 동안 몸무게 2kg 늘었고 골격근량 1kg 늘었는데 괜찮은 페이스인가요?",R.drawable.community));
 
