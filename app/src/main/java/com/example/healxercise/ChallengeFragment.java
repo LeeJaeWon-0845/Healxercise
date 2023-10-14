@@ -107,7 +107,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
             String item = data.get(position);
             holder.textView.setText(item);
-            holder.circleProgressBar.setProgress(70);
+            holder.circleProgressBar.setProgress(0);
 
             return row;
         }
