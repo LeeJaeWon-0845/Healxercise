@@ -1,10 +1,12 @@
 package com.example.healxercise;
 
+import android.content.Context;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Bundle;
+import android.os.Vibrator;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +15,7 @@ import androidx.core.content.res.ResourcesCompat;
 public class Sensorchall extends AppCompatActivity {
     TextView sitUpConuntTV;
     private int proximityCount = 0;
+    private Vibrator vibrator;
     float proximityMaximumRange;
 
     private boolean isNear = false;
@@ -23,6 +26,8 @@ public class Sensorchall extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.sensor_chall);
+
+        vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
 
         sitUpConuntTV = findViewById(R.id.sitUpCount);
 
@@ -64,6 +69,7 @@ public class Sensorchall extends AppCompatActivity {
                         //sitUpConuntTV.setBackgroundColor(
                        //         ResourcesCompat.getColor(getResources(),
                        //                 android.R.color.holo_red_dark, null));
+                        vibrator.vibrate(500);
                         sitUpConuntTV.setText(proximityCount + " / 100");
                     }
                     isNear = true;
