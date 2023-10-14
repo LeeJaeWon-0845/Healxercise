@@ -11,7 +11,7 @@
         android:layout_height="200dp"
         android:layout_gravity="center"
         android:layout_marginTop="20dp"
-        android:src="@drawable/situps" />
+        android:src="@drawable/pushups" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -29,7 +29,7 @@
             android:scaleY="8"
             android:progressTint="?colorPrimary"
             android:max="100"
-            android:progress="20"/>
+            android:progress="0"/>
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -39,14 +39,14 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"
                 android:layout_marginTop="20dp"
-                android:text="3일차"
+                android:text="1일차"
                 android:textColor="@color/black" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="250dp"
                 android:layout_marginTop="20dp"
-                android:text="70 %"
+                android:text="0 %"
                 android:textColor="@color/black" />
         </LinearLayout>
         <ScrollView
@@ -71,6 +71,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
                     android:text="챌린지 포기하기"
+                    android:layout_marginVertical="20dp"
                     android:textColor="#FF5F5F"/>
             </LinearLayout>
         </ScrollView>
