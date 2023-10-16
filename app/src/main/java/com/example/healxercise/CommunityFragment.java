@@ -79,11 +79,11 @@ public class CommunityFragment extends Fragment {
         //adapter.addItem(new PostingListItem("헬스고수님들 인사박습니다.","헬스 시작한지 3개월 조금 넘었고 주 6일 운동합니다 " +
         //        "3개월 동안 몸무게 2kg 늘었고 골격근량 1kg 늘었는데 괜찮은 페이스인가요?",R.drawable.community));
 
-        adapter.addItem(new PostingListItem("헬스고수님들 인사박습니다.","헬스 시작한지 3개월 조금 넘었고 주 6일 운동합니다 3개월 동안 몸무게 2kg...","10/10 17:50",R.drawable.community));
-        adapter.addItem(new PostingListItem("명지대 앞 바나나헬스장 어때?","내일부터 운동 시작해보려고 하는데 너무 고민이야 다녀본 사람 있으면 댓글달아주라","10/09 14:00",R.drawable.food));
-        adapter.addItem(new PostingListItem("바나나 헬스장에서 같이 운동하실분.","내일 7시에 갈 예정인데 혹시 나랑같이 운동할사람 있나 등할거임","10/09 12:21",R.drawable.home));
-        adapter.addItem(new PostingListItem("오늘 저녁 7시에 한강 뛸사람~!","ㅈㄱㄴ","10/09 09:50",R.drawable.matching));
-        adapter.addItem(new PostingListItem("프로틴 요즘 뭐가 좋나요?","운동은 하고 있고 일반식 먹고있는데 근육이 잘안붙는거 같아서요 추천할만한거 있나요?","10/08 22:35",R.drawable.ic_launcher_foreground));
+        adapter.addItem(new PostingListItem("헬스고수님들 인사박습니다.","헬스 시작한지 3개월 조금 넘었고 주 6일 운동합니다 3개월 동안 몸무게 2kg...","10/10 17:50",R.drawable.muscle));
+        adapter.addItem(new PostingListItem("명지대 앞 바나나헬스장 어때?","내일부터 운동 시작해보려고 하는데 너무 고민이야 다녀본 사람 있으면 댓글달아주라","10/09 14:00",R.drawable.banana_gym));
+        adapter.addItem(new PostingListItem("바나나 헬스장에서 같이 운동하실분.","내일 7시에 갈 예정인데 혹시 나랑같이 운동할사람 있나 등할거임","10/09 12:21",R.drawable.gym_health));
+        adapter.addItem(new PostingListItem("오늘 저녁 7시에 한강 뛸사람~!","ㅈㄱㄴ","10/09 09:50",R.drawable.river));
+        adapter.addItem(new PostingListItem("프로틴 요즘 뭐가 좋나요?","운동은 하고 있고 일반식 먹고있는데 근육이 잘안붙는거 같아서요 추천할만한거 있나요?","10/08 22:35",R.drawable.protein));
         adapter.addItem(new PostingListItem("보충제 말고 추가로 먹으면 좋은거","BCAA , 크레아틴 등등 추천좀","10/08 19:50",R.drawable.ic_launcher_background));
         adapter.addItem(new PostingListItem("분할 어떻게 가져가는게 좋을까요?","현재 2분할로 상하체 조지고있는데 3분할이 좋을까요?","10/08 18:40",R.drawable.community));
         adapter.addItem(new PostingListItem("스트랩 추천받습니다","3대운동 시작해보려고 하는데 악력이 많이 부족해서 스트랩하나 장만하려고하는데 추천받습니다.","10/07 23:50",R.drawable.food));
