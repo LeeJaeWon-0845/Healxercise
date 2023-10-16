@@ -49,10 +49,9 @@ public class HomeFragment extends Fragment {
         super.onResume();
     }
 
-    ViewPager2 viewPager2;
-    ItemAdapter itemAdapter;
-
-    int[] images = {R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event};
+//    ViewPager2 viewPager2;
+//    ItemAdapter itemAdapter;
+//    int[] images = {R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event, R.drawable.viewpager_event};
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -64,10 +63,10 @@ public class HomeFragment extends Fragment {
         LinearLayout foodbtn = view.findViewById(R.id.foodbtn);
         LinearLayout exercisebtn = view.findViewById(R.id.exercisebtn);
 
-        viewPager2 = view.findViewById(R.id.viewPager2);
-        itemAdapter = new ItemAdapter(images);
-
-        viewPager2.setAdapter(itemAdapter);
+//        viewPager2 = view.findViewById(R.id.viewPager2);
+//        itemAdapter = new ItemAdapter(images);
+//
+//        viewPager2.setAdapter(itemAdapter);
 
         lineChart = (LineChart) view.findViewById(R.id.chart);
 
@@ -75,16 +74,18 @@ public class HomeFragment extends Fragment {
         marker.setChartView(lineChart);
         lineChart.setMarker(marker);
 
-        List<Entry> entries = new ArrayList<>();
-        entries.add(new Entry(1, 81.4f));
-        entries.add(new Entry(2, 79.4f));
-        entries.add(new Entry(3, 77.5f));
-        entries.add(new Entry(4, 77.3f));
-        entries.add(new Entry(5, 76.7f));
-        entries.add(new Entry(6, 76.7f));
+        List<Entry> weight = new ArrayList<>();
+
+
+        weight.add(new Entry(1, 81.4f));
+        weight.add(new Entry(2, 79.4f));
+        weight.add(new Entry(3, 77.5f));
+        weight.add(new Entry(4, 77.3f));
+        weight.add(new Entry(5, 76.7f));
+        weight.add(new Entry(6, 76.7f));
         //값
 
-        LineDataSet lineDataSet = new LineDataSet(entries, "체중");
+        LineDataSet lineDataSet = new LineDataSet(weight, "체중");
         lineDataSet.setLineWidth(3);
         lineDataSet.setCircleRadius(6);
         lineDataSet.setCircleColor(Color.parseColor("#FFA1B4DC"));
@@ -131,18 +132,165 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 changeBackground(weigthCircle);
+
+                List<Entry> weight = new ArrayList<>();
+
+
+                weight.add(new Entry(1, 81.4f));
+                weight.add(new Entry(2, 79.4f));
+                weight.add(new Entry(3, 77.5f));
+                weight.add(new Entry(4, 77.3f));
+                weight.add(new Entry(5, 76.7f));
+                weight.add(new Entry(6, 76.7f));
+                //값
+
+                LineDataSet lineDataSet = new LineDataSet(weight, "체중");
+                lineDataSet.setLineWidth(3);
+                lineDataSet.setCircleRadius(6);
+                lineDataSet.setCircleColor(Color.parseColor("#FFA1B4DC"));
+                lineDataSet.setCircleColorHole(Color.BLUE);
+                lineDataSet.setColor(Color.parseColor("#FFA1B4DC"));
+                lineDataSet.setDrawCircleHole(true);
+                lineDataSet.setDrawCircles(true);
+                lineDataSet.setDrawHorizontalHighlightIndicator(false);
+                lineDataSet.setDrawHighlightIndicators(false);
+                lineDataSet.setDrawValues(false);
+
+                LineData lineData = new LineData(lineDataSet);
+                lineChart.setData(lineData);
+
+                XAxis xAxis = lineChart.getXAxis();
+                xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
+                xAxis.setTextColor(Color.BLACK);
+                xAxis.mAxisRange = 6F;
+                xAxis.enableGridDashedLine(8, 24, 0);
+                xAxis.setGranularityEnabled(true);
+                xAxis.setGranularity(1F);
+
+                YAxis yLAxis = lineChart.getAxisLeft();
+                yLAxis.setTextColor(Color.BLACK);
+
+                YAxis yRAxis = lineChart.getAxisRight();
+                yRAxis.setDrawLabels(false);
+                yRAxis.setDrawAxisLine(false);
+                yRAxis.setDrawGridLines(false);
+
+                Description description = new Description();
+                description.setText("");
+
+                lineChart.setDoubleTapToZoomEnabled(false);
+                lineChart.setDrawGridBackground(false);
+                lineChart.setDescription(description);
+                lineChart.animateY(2000, Easing.EasingOption.EaseInCubic);
+                lineChart.invalidate();
             }
         });
         muscleCircle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 changeBackground(muscleCircle);
+
+                List<Entry> muscle = new ArrayList<>();
+                muscle.add(new Entry(1, 28.4f));
+                muscle.add(new Entry(2, 29.4f));
+                muscle.add(new Entry(3, 32.5f));
+                muscle.add(new Entry(4, 35.3f));
+                muscle.add(new Entry(5, 38.7f));
+                muscle.add(new Entry(6, 40.4f));
+
+                LineDataSet lineDataSet = new LineDataSet(muscle, "골격근량");
+                lineDataSet.setLineWidth(3);
+                lineDataSet.setCircleRadius(6);
+                lineDataSet.setCircleColor(Color.parseColor("#FFA1B4DC"));
+                lineDataSet.setCircleColorHole(Color.BLUE);
+                lineDataSet.setColor(Color.parseColor("#FFA1B4DC"));
+                lineDataSet.setDrawCircleHole(true);
+                lineDataSet.setDrawCircles(true);
+                lineDataSet.setDrawHorizontalHighlightIndicator(false);
+                lineDataSet.setDrawHighlightIndicators(false);
+                lineDataSet.setDrawValues(false);
+
+                LineData lineData = new LineData(lineDataSet);
+                lineChart.setData(lineData);
+
+                XAxis xAxis = lineChart.getXAxis();
+                xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
+                xAxis.setTextColor(Color.BLACK);
+                xAxis.mAxisRange = 6F;
+                xAxis.enableGridDashedLine(8, 24, 0);
+                xAxis.setGranularityEnabled(true);
+                xAxis.setGranularity(1F);
+
+                YAxis yLAxis = lineChart.getAxisLeft();
+                yLAxis.setTextColor(Color.BLACK);
+
+                YAxis yRAxis = lineChart.getAxisRight();
+                yRAxis.setDrawLabels(false);
+                yRAxis.setDrawAxisLine(false);
+                yRAxis.setDrawGridLines(false);
+
+                Description description = new Description();
+                description.setText("");
+
+                lineChart.setDoubleTapToZoomEnabled(false);
+                lineChart.setDrawGridBackground(false);
+                lineChart.setDescription(description);
+                lineChart.animateY(2000, Easing.EasingOption.EaseInCubic);
+                lineChart.invalidate();
             }
         });
         fatCircle.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 changeBackground(fatCircle);
+
+                List<Entry> fat = new ArrayList<>();
+                fat.add(new Entry(1, 22.4f));
+                fat.add(new Entry(2, 21.4f));
+                fat.add(new Entry(3, 18.9f));
+                fat.add(new Entry(4, 17.4f));
+                fat.add(new Entry(5, 14.3f));
+                fat.add(new Entry(6, 12.4f));
+
+                LineDataSet lineDataSet = new LineDataSet(fat, "체지방률");
+                lineDataSet.setLineWidth(3);
+                lineDataSet.setCircleRadius(6);
+                lineDataSet.setCircleColor(Color.parseColor("#FFA1B4DC"));
+                lineDataSet.setCircleColorHole(Color.BLUE);
+                lineDataSet.setColor(Color.parseColor("#FFA1B4DC"));
+                lineDataSet.setDrawCircleHole(true);
+                lineDataSet.setDrawCircles(true);
+                lineDataSet.setDrawHorizontalHighlightIndicator(false);
+                lineDataSet.setDrawHighlightIndicators(false);
+                lineDataSet.setDrawValues(false);
+
+                LineData lineData = new LineData(lineDataSet);
+                lineChart.setData(lineData);
+
+                XAxis xAxis = lineChart.getXAxis();
+                xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
+                xAxis.setTextColor(Color.BLACK);
+                xAxis.mAxisRange = 6F;
+                xAxis.enableGridDashedLine(8, 24, 0);
+                xAxis.setGranularityEnabled(true);
+                xAxis.setGranularity(1F);
+
+                YAxis yLAxis = lineChart.getAxisLeft();
+                yLAxis.setTextColor(Color.BLACK);
+
+                YAxis yRAxis = lineChart.getAxisRight();
+                yRAxis.setDrawLabels(false);
+                yRAxis.setDrawAxisLine(false);
+                yRAxis.setDrawGridLines(false);
+
+                Description description = new Description();
+                description.setText("");
+
+                lineChart.setDoubleTapToZoomEnabled(false);
+                lineChart.setDrawGridBackground(false);
+                lineChart.setDescription(description);
+                lineChart.animateY(2000, Easing.EasingOption.EaseInCubic);
+                lineChart.invalidate();
             }
         });
         foodbtn.setOnClickListener(new View.OnClickListener() {

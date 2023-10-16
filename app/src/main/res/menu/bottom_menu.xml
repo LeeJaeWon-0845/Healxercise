@@ -8,7 +8,7 @@
         android:title="챌린지"
         app:showAsAction="always"
         android:iconTint="@color/black"
-        android:icon="@drawable/gym"
+        android:icon="@drawable/chall_done"
         />
 
 
@@ -41,7 +41,7 @@
         android:title="마이페이지"
         app:showAsAction="always"
         android:iconTint="@color/black"
-        android:icon="@drawable/food"
+        android:icon="@drawable/profile"
         />
 
 

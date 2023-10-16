@@ -49,6 +49,11 @@ public class WeightChart extends Activity {
         entries.add(new Entry(4, 77.3f));
         entries.add(new Entry(5, 76.7f));
         entries.add(new Entry(6, 76.7f));
+        entries.add(new Entry(7, 76.7f));
+        entries.add(new Entry(8, 76.7f));
+        entries.add(new Entry(9, 76.7f));
+        entries.add(new Entry(10, 76.7f));
+
         //값
 
         LineDataSet lineDataSet = new LineDataSet(entries, "속성명1");
@@ -69,7 +74,7 @@ public class WeightChart extends Activity {
         XAxis xAxis = lineChart.getXAxis();
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         xAxis.setTextColor(Color.BLACK);
-        xAxis.mAxisRange = 6F;
+        xAxis.mAxisRange = 7F;
         xAxis.enableGridDashedLine(8, 24, 0);
         xAxis.setGranularityEnabled(true);
         xAxis.setGranularity(1F);

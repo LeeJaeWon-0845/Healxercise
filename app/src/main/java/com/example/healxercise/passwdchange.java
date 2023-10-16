@@ -5,11 +5,14 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 public class passwdchange extends AppCompatActivity {
     public EditText email,mCode;
@@ -17,7 +20,7 @@ public class passwdchange extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.findpw);
+        setContentView(R.layout.passwdchange);
 
         Button codesend = (Button) findViewById(R.id.codesend);
         Button verify = (Button) findViewById(R.id.verify);
@@ -25,9 +28,13 @@ public class passwdchange extends AppCompatActivity {
         Button btnReturn = (Button) findViewById(R.id.btnReturn);
         EditText passwd = (EditText)findViewById(R.id.passwd);
         EditText passwdcheck = (EditText)findViewById(R.id.passwdcheck);
+        TextView title = findViewById(R.id.toolbar_title);
+        ImageButton back = findViewById(R.id.toolbar_exit);
 
         email = (EditText)findViewById(R.id.email);
         mCode = (EditText)findViewById(R.id.verifycode);
+
+        title.setText("비밀번호 변경");
 
         codesend.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -99,7 +106,7 @@ public class passwdchange extends AppCompatActivity {
                 }
             }
         });
-        btnReturn.setOnClickListener(new View.OnClickListener() {
+        back.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 finish();

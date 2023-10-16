@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,15 +25,11 @@ import devs.mulham.horizontalcalendar.utils.HorizontalCalendarListener;
 
 public class MatchingFragment extends Fragment {
 
-    private AppCompatActivity mat;
-
     public void onAttach(Context context) {
         super.onAttach(context);
-        mat = (AppCompatActivity) context;
     }
     public void onResume() {
         super.onResume();
-        mat.setTitle("매칭");
     }
 
     // TODO: Rename parameter arguments, choose names that match
@@ -51,7 +48,7 @@ public class MatchingFragment extends Fragment {
     Button selectMatchButton, randomMatchButton; //매치 선택 버튼
     Fragment matchMap; //랜덤매치 지도 프래그먼트
 
-    ConstraintLayout matchingView, randomMatchingView;
+    LinearLayout matchingView, randomMatchingView;
 
     FloatingActionButton meetCreate; //매치 생성 버튼
     public static ListView listView; //매치 리스트
@@ -75,6 +72,7 @@ public class MatchingFragment extends Fragment {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
         if (getArguments() != null) {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
@@ -86,8 +84,10 @@ public class MatchingFragment extends Fragment {
 
         //어댑터에 아이템 적용
         adapter =new MatchingListItemAdapter();
-        adapter.addItem(new MatchingListItem("같이 러닝할 사람 구해요", "서울틀별시 영등포구 양화동 1-43",
-                "2023년 5월 10일", "18:00", "20", "러닝", "중"));
+        adapter.addItem(new MatchingListItem("같이 러닝할 사람", "서울틀별시 영등포구 양화동 1-43",
+                "2023/10/20", "18:00", "20", "러닝", "중"));
+        adapter.addItem(new MatchingListItem("축구 멤버 모집", "서울틀별시 영등포구 양화동 1-43",
+                "2023/10/25", "18:00", "20", "러닝", "하"));
 
     }
     @Override
@@ -112,7 +112,7 @@ public class MatchingFragment extends Fragment {
             matchingView.setVisibility(View.GONE);
             randomMatchingView.setVisibility(View.VISIBLE);
         });
-        listView = view.findViewById(R.id.listviewPlogging);
+        listView = view.findViewById(R.id.listview);
         listView.setAdapter(adapter);
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
@@ -121,8 +121,6 @@ public class MatchingFragment extends Fragment {
                 Intent intent1 = new Intent(getActivity(), MatchingDetail.class);
                 Intent intent2 = new Intent(getActivity(), MatchingCreateDetail.class);;
 
-                //아이템 클릭 시 plogging_detail.xml로 이동
-                //아이템을 생성했다면 plogging_create_detail.xml로 이동
                 if(adapter.getCount() > 1) {
                     startActivity(intent2);
                 } else {

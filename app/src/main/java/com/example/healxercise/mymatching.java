@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
+import android.widget.ImageButton;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -36,6 +37,18 @@ public class mymatching extends AppCompatActivity {
 
         mtadapter = new MymatchinglistAapater(dataList);
         matchinglist.setAdapter(mtadapter);
+
+        TextView title = findViewById(R.id.toolbar_title);
+        ImageButton back = findViewById(R.id.toolbar_exit);
+
+        title.setText("내 매칭 목록");
+
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
 
         spinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override

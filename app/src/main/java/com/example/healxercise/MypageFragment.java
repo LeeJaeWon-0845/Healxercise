@@ -15,27 +15,36 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import org.w3c.dom.Text;
+
 public class MypageFragment extends Fragment {
 
-    private AppCompatActivity myp;
 
     public void onAttach(Context context) {
         super.onAttach(context);
-        myp = (AppCompatActivity) context;
     }
     public void onResume() {
         super.onResume();
-        myp.setTitle("마이페이지");
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_mypage, container, false);
 
-        TextView mymatching = (TextView) view.findViewById(R.id.mymatching);
-        TextView mypost = (TextView)view.findViewById(R.id.mypost);
-        TextView myinfo = (TextView)view.findViewById(R.id.myinfo);
-        Button btnlogout = (Button)view.findViewById(R.id.btnlogout);
+        LinearLayout mychall = view.findViewById(R.id.mychall);
+        LinearLayout mymatching = view.findViewById(R.id.mymatching);
+        LinearLayout mypost = view.findViewById(R.id.mypost);
+        LinearLayout mynickname = view.findViewById(R.id.namechange);
+        LinearLayout myimg = view.findViewById(R.id.myimg);
+        LinearLayout password = view.findViewById(R.id.password);
+        TextView btnlogout = view.findViewById(R.id.btnlogout);
+        mychall.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent (getContext(),mychallenge.class);
+                startActivity(intent);
+            }
+        });
         mymatching.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -50,10 +59,24 @@ public class MypageFragment extends Fragment {
                 startActivity(intent);
             }
         });
-        myinfo.setOnClickListener(new View.OnClickListener() {
+        mynickname.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent (getContext(),mychange.class);
+                Intent intent = new Intent (getContext(),namechange.class);
+                startActivity(intent);
+            }
+        });
+        myimg.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent (getContext(),imgchange.class);
+                startActivity(intent);
+            }
+        });
+        password.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent intent = new Intent (getContext(),passwdchange.class);
                 startActivity(intent);
             }
         });

@@ -138,6 +138,10 @@
             android:label="진행중인 챌린지" />
         <activity android:name=".welcome"
             android:label="가입 후 정보 입력 페이지" />
+        <activity android:name=".mychallenge"
+            android:label="내 챌린지 목록" />
+        <activity android:name=".namechange"
+            android:label="닉네임 변경" />
 <!--        <activity android:name=".gym_location"-->
 <!--            android:label="주변 헬스장 위치"/>-->
     </application>

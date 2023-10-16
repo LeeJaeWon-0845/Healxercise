@@ -13,7 +13,9 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.GridView;
+import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -35,6 +37,18 @@ public class imgchange extends AppCompatActivity {
         GridView gv = (GridView) findViewById(R.id.gView);
         GAdapter gAdapter = new GAdapter(this);
         gv.setAdapter(gAdapter);
+
+        TextView title = findViewById(R.id.toolbar_title);
+        ImageButton back = findViewById(R.id.toolbar_exit);
+
+        title.setText("프로필 이미지 변경");
+
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
     }
     Uri uri;
 

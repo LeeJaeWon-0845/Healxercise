@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
@@ -23,6 +24,11 @@ public class mypost extends AppCompatActivity {
         super.onPostCreate(savedInstanceState);
         setContentView(R.layout.mypost);
 
+        TextView title = findViewById(R.id.toolbar_title);
+        ImageButton back = findViewById(R.id.toolbar_exit);
+
+        title.setText("내 게시물 보기");
+
         ListView postlist = (ListView) findViewById(R.id.mypost);
 
         adapter = new PostingListAdapter();
@@ -31,6 +37,13 @@ public class mypost extends AppCompatActivity {
         adapter.addItem(new PostingListItem("안녕하세요","내용입니다","10/09 17:50",R.drawable.community));
         adapter.addItem(new PostingListItem("안녕하세요","내용입니다","10/09 17:50",R.drawable.community));
         adapter.addItem(new PostingListItem("안녕하세요","내용입니다","10/09 17:50",R.drawable.community));
+
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
     }
     class PostingListAdapter extends BaseAdapter {
         ArrayList<PostingListItem> items = new ArrayList<PostingListItem>();

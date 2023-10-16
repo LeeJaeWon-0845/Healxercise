@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="200dp"
+        android:layout_gravity="center"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/squats"/>
+
+    <TextView
+        android:id="@+id/add_exer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:layout_marginHorizontal="10dp"
+        android:text="1. 어깨 넓이로 발을 벌리고 양 팔은 몸에 가볍게 붙인다.\n2. 숨을 들이쉬면서 그대로 무릎을 굽혀 허리 위 상반신을 내린다.\n3. 허벅지와 바닥이 평행을 이룰 때까지 허리를 낮춘다.\n4. 숨을 뱉으면서 무릎과 등을 세우면서 허리를 올린다. "
+        android:textSize="12dp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:lineSpacingExtra="7dp"/>
+
+</LinearLayout>

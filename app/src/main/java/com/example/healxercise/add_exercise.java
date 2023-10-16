@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
@@ -12,7 +13,9 @@ import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.Switch;
@@ -20,6 +23,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.Toolbar;
 
 import java.util.ArrayList;
 
@@ -28,6 +32,8 @@ public class add_exercise extends AppCompatActivity {
     private ArrayList<DataItem> itemList;
     private CustomAdapter adapter;
     private Switch switchFilter;
+    private Button addition;
+    private ImageButton back;
 
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
@@ -36,11 +42,16 @@ public class add_exercise extends AppCompatActivity {
         final String[] matchigtime = {"하체", "등", "가슴", "팔", "복근", "어깨", "기타"};
 
         Button addbtn2 = findViewById(R.id.addbtn2);
-        Button addbtn3 = findViewById(R.id.addbtn3);
         Spinner spinner = findViewById(R.id.spinner1);
         switchFilter = findViewById(R.id.switch1);
+        addition = findViewById(R.id.addition);
+        back = findViewById(R.id.backbtn);
+
 
         itemList = new ArrayList<>();
+        itemList.add(new DataItem("Squat"));
+        itemList.add(new DataItem("Leg Press"));
+
         ListView listView = findViewById(R.id.listView1);
 
         adapter = new CustomAdapter(this, itemList);
@@ -87,7 +98,7 @@ public class add_exercise extends AppCompatActivity {
             }
         });
 
-        addbtn2.setOnClickListener(new View.OnClickListener() {
+        addition.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder dlg = new AlertDialog.Builder(add_exercise.this);
@@ -116,7 +127,7 @@ public class add_exercise extends AppCompatActivity {
                 dlg.show();
             }
         });
-        addbtn3.setOnClickListener(new View.OnClickListener() {
+        addbtn2.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 AlertDialog.Builder dlg = new AlertDialog.Builder(add_exercise.this);
@@ -130,6 +141,12 @@ public class add_exercise extends AppCompatActivity {
                 });
                 dlg.setNegativeButton("취소",null);
                 dlg.show();
+            }
+        });
+        back.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
             }
         });
     }
@@ -170,6 +187,8 @@ public class add_exercise extends AppCompatActivity {
                 holder = new ViewHolder();
                 holder.nameTextView = convertView.findViewById(R.id.name1);
                 holder.imageView = convertView.findViewById(R.id.like);
+                holder.image_exer = convertView.findViewById(R.id.image_exer);
+                holder.description = convertView.findViewById(R.id.description);
 
                 convertView.setTag(holder);
             } else {
@@ -178,6 +197,33 @@ public class add_exercise extends AppCompatActivity {
 
             DataItem item = itemList.get(position);
             holder.nameTextView.setText(item.getName());
+            holder.nameTextView.setTooltipText("클릭시 ");
+            holder.nameTextView.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    String title = holder.nameTextView.getText().toString();
+
+                    AlertDialog.Builder dlg = new AlertDialog.Builder(add_exercise.this);
+                    dlg.setTitle(title);
+                    View dialogView = View.inflate(add_exercise.this, R.layout.exercise_dialog, null);
+                    dlg.setView(dialogView);
+                    dlg.setNegativeButton("닫기", null);
+                    dlg.show();
+                }
+            });
+            holder.image_exer.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    String title = holder.nameTextView.getText().toString();
+
+                    AlertDialog.Builder dlg = new AlertDialog.Builder(add_exercise.this);
+                    dlg.setTitle(title);
+                    View dialogView = View.inflate(add_exercise.this, R.layout.exercise_dialog, null);
+                    dlg.setView(dialogView);
+                    dlg.setNegativeButton("닫기", null);
+                    dlg.show();
+                }
+            });
 
             holder.imageView.setOnClickListener(new View.OnClickListener() {
                 @Override
@@ -205,6 +251,8 @@ public class add_exercise extends AppCompatActivity {
     private static class ViewHolder {
         TextView nameTextView;
         ImageView imageView;
+        ImageButton image_exer;
+        LinearLayout description;
     }
 
     public class DataItem {

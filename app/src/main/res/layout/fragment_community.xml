@@ -19,14 +19,14 @@
         android:orientation="horizontal"
         app:layout_constraintTop_toBottomOf="@id/toolbar_commu_frag"
         app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"/>
+        app:layout_constraintRight_toRightOf="parent" />
 
     <ListView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/communityAdViewPager"
+        app:layout_constraintTop_toBottomOf="@id/communityAd"
         android:id="@+id/listView" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton
