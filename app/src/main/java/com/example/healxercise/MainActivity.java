@@ -1,6 +1,7 @@
 package com.example.healxercise;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.splashscreen.SplashScreen;
 
 import android.content.Context;
 import android.content.Intent;
@@ -33,8 +34,10 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
 
         Button btnSignUp = (Button)findViewById(R.id.btnSignUp);
         Button btnFindPw = (Button)findViewById(R.id.btnFindPw);
