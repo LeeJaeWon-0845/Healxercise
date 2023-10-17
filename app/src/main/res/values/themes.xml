@@ -21,6 +21,12 @@
         <item name="android:checkboxStyle">@style/customCheckboxFontStyle</item>
 
     </style>
+
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_healxer_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.Healxercise</item>  # Required.
+    </style>
 <!--    <style name="CustomToolBar" parent="@style/Widget.AppCompat.Toolbar">-->
 <!--        <item name="titleTextColor">@color/black</item>-->
 <!--        <item name="android:elevation">0dp</item>-->
