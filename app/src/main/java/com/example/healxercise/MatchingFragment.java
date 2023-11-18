@@ -1,8 +1,11 @@
 package com.example.healxercise;
 
-import android.app.Activity;
+import static android.content.Context.MODE_PRIVATE;
+
+import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,19 +14,33 @@ import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ListView;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.gms.maps.CameraUpdateFactory;
+import com.google.android.gms.maps.GoogleMap;
+import com.google.android.gms.maps.MapFragment;
+import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
+import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.GroundOverlayOptions;
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.gms.maps.model.Marker;
+import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.Calendar;
+import java.util.Map;
 
 import devs.mulham.horizontalcalendar.HorizontalCalendar;
 import devs.mulham.horizontalcalendar.utils.HorizontalCalendarListener;
 
-public class MatchingFragment extends Fragment {
+public class MatchingFragment extends Fragment implements OnMapReadyCallback{
 
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -44,9 +61,9 @@ public class MatchingFragment extends Fragment {
     public static MatchingListItemAdapter adapter;
 
     public static MypageFragment mypageFragment;
+    private GoogleMap mMap;
 
     Button selectMatchButton, randomMatchButton; //매치 선택 버튼
-    Fragment matchMap; //랜덤매치 지도 프래그먼트
 
     LinearLayout matchingView, randomMatchingView;
 
@@ -94,7 +111,10 @@ public class MatchingFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_matching, container, false);
 
-        View v = inflater.inflate(R.layout.fragment_matching, container, false);
+        ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, MODE_PRIVATE);
+
+        MapFragment mapFragment = (MapFragment) getActivity().getFragmentManager().findFragmentById(R.id.randomMap);
+        mapFragment.getMapAsync(this);
 
         //바인딩 선언
         meetCreate = view.findViewById(R.id.addButton);
@@ -135,7 +155,7 @@ public class MatchingFragment extends Fragment {
         Calendar endDate = Calendar.getInstance();
         endDate.add(Calendar.MONTH,1);
 
-        HorizontalCalendar horizontalCalendar = new HorizontalCalendar.Builder( v.getRootView(), R.id.matchCalView)
+        HorizontalCalendar horizontalCalendar = new HorizontalCalendar.Builder( view.getRootView(), R.id.matchCalView)
                 .range(startDate, endDate)
                 .datesNumberOnScreen(7)
                 .build();
@@ -163,5 +183,13 @@ public class MatchingFragment extends Fragment {
         });
 
         return view;
+    }
+
+    @Override
+    public void onMapReady(@NonNull GoogleMap googleMap) {
+        mMap = googleMap;
+        LatLng location = new LatLng(37.584, 126.925);
+        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location, 15));
+        mMap.getUiSettings().setZoomControlsEnabled(true);
     }
 }

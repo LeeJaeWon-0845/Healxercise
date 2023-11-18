@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:map="http://schemas.android.com/tools"
     android:orientation="vertical">
 
     <LinearLayout
@@ -86,24 +86,14 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-
-        <ImageView
+        <fragment
+            android:id="@+id/randomMap"
+            class="com.google.android.gms.maps.MapFragment"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:scaleType="centerCrop"
-            android:src="@drawable/img" />
-
-        <!--            <fragment-->
-        <!--                android:id="@+id/matchMap"-->
-        <!--                android:layout_width="match_parent"-->
-        <!--                android:layout_height="match_parent"-->
-        <!--                app:layout_constraintTop_toTopOf="parent"-->
-        <!--                app:layout_constraintBottom_toBottomOf="parent"-->
-        <!--                app:layout_constraintLeft_toLeftOf="parent"-->
-        <!--                app:layout_constraintRight_toRightOf="parent">-->
-        <!--            </fragment>-->
+            map:cameraTargetLat="37.584"
+            map:cameraTargetLng="126.925"
+            map:cameraZoom="15" />
 
     </LinearLayout>
-
-
 </LinearLayout>

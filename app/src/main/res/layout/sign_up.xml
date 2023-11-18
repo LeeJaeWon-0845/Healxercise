@@ -100,7 +100,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
-        android:enabled="false"
+        android:enabled="true"
         android:text="회원가입"
         android:textColor="@color/black"
         android:backgroundTint="#9AE0FF"/>
