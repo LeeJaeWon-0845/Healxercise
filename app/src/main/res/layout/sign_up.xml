@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
     <ImageView
         android:id="@+id/logo_healxercise"
@@ -21,11 +21,11 @@
         android:orientation="horizontal">
 
         <EditText
+            android:id="@+id/signemail"
             android:layout_width="190dp"
             android:layout_height="wrap_content"
             android:hint="아이디"
             android:maxLines="1"
-            android:id="@+id/signemail"
             android:minHeight="48dp"
             android:singleLine="true" />
 
@@ -33,9 +33,8 @@
             android:id="@+id/signcodesend"
             android:layout_width="110dp"
             android:layout_height="40dp"
-            android:text="인증번호 발송"
             android:background="@drawable/btn_ok"
-            />
+            android:text="인증번호 발송" />
     </LinearLayout>
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -53,67 +52,71 @@
             android:maxLines="1"
             android:minHeight="48dp"
             android:singleLine="true" />
+
         <Button
             android:id="@+id/signverify"
             android:layout_width="50dp"
             android:layout_height="40dp"
-            android:text="확인"
-            android:background="@drawable/btn_ok"/>
+            android:background="@drawable/btn_ok"
+            android:text="확인" />
     </LinearLayout>
 
     <EditText
         android:id="@+id/signnickname"
         android:layout_width="300dp"
-        android:minHeight="48dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:autofillHints="no"
         android:hint="닉네임"
-        android:singleLine="true"
-        android:maxLines="1"/>
+        android:maxLines="1"
+        android:minHeight="48dp"
+        android:singleLine="true" />
 
     <EditText
         android:id="@+id/signpasswd"
         android:layout_width="300dp"
-        android:minHeight="48dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="10dp"
         android:autofillHints="no"
         android:hint="비밀번호입력"
-        android:singleLine="true"
-        android:maxLines="1"/>
+        android:maxLines="1"
+        android:minHeight="48dp"
+        android:singleLine="true" />
+
     <EditText
         android:id="@+id/signpasswdcheck"
         android:layout_width="300dp"
-        android:minHeight="48dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="10dp"
         android:autofillHints="no"
         android:hint="비밀번호확인"
-        android:singleLine="true"
-        android:maxLines="1"/>
+        android:maxLines="1"
+        android:minHeight="48dp"
+        android:singleLine="true" />
+
     <Button
         android:id="@+id/signup"
         android:layout_width="300dp"
-        android:minHeight="40dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
-        android:enabled="true"
-        android:text="회원가입"
-        android:textColor="@color/black"
-        android:background="@drawable/btn_ok"/>
-    <Button
-        android:layout_width="300dp"
+        android:background="@drawable/btn_ok"
+        android:enabled="false"
         android:minHeight="40dp"
-        android:layout_marginTop="5dp"
+        android:text="회원가입"
+        android:textColor="@color/black" />
+
+    <Button
+        android:id="@+id/btnReturn"
+        android:layout_width="300dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:id="@+id/btnReturn"
-        android:text="뒤로가기"
-        android:background="@drawable/btn_ok"/>
+        android:layout_marginTop="5dp"
+        android:background="@drawable/btn_ok"
+        android:minHeight="40dp"
+        android:text="뒤로가기" />
 
 
 </LinearLayout>
