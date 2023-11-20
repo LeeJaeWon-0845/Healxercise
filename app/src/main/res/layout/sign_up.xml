@@ -40,6 +40,7 @@
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
         android:layout_gravity="center"
         android:orientation="horizontal">
 
@@ -61,16 +62,32 @@
             android:text="확인" />
     </LinearLayout>
 
-    <EditText
-        android:id="@+id/signnickname"
-        android:layout_width="300dp"
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:autofillHints="no"
-        android:hint="닉네임"
-        android:maxLines="1"
-        android:minHeight="48dp"
-        android:singleLine="true" />
+        android:layout_marginTop="5dp"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/signnickname"
+            android:layout_width="210dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:autofillHints="no"
+            android:hint="닉네임"
+            android:maxLines="1"
+            android:minHeight="48dp"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/nick_signverify"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/btn_ok"
+            android:text="중복 확인"
+            android:textColor="@color/black" />
+    </LinearLayout>
 
     <EditText
         android:id="@+id/signpasswd"
