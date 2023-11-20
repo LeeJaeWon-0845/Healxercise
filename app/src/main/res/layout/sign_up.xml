@@ -29,12 +29,13 @@
             android:minHeight="48dp"
             android:singleLine="true" />
 
-        <android.widget.Button
+        <Button
             android:id="@+id/signcodesend"
             android:layout_width="110dp"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:text="인증번호 발송"
-            android:backgroundTint="#9AE0FF"/>
+            android:background="@drawable/btn_ok"
+            />
     </LinearLayout>
 
     <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -52,12 +53,12 @@
             android:maxLines="1"
             android:minHeight="48dp"
             android:singleLine="true" />
-        <android.widget.Button
+        <Button
             android:id="@+id/signverify"
             android:layout_width="50dp"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:text="확인"
-            android:backgroundTint="#9AE0FF"/>
+            android:background="@drawable/btn_ok"/>
     </LinearLayout>
 
     <EditText
@@ -93,25 +94,26 @@
         android:hint="비밀번호확인"
         android:singleLine="true"
         android:maxLines="1"/>
-    <android.widget.Button
+    <Button
         android:id="@+id/signup"
         android:layout_width="300dp"
-        android:minHeight="48dp"
+        android:minHeight="40dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
         android:enabled="true"
         android:text="회원가입"
         android:textColor="@color/black"
-        android:backgroundTint="#9AE0FF"/>
-    <android.widget.Button
+        android:background="@drawable/btn_ok"/>
+    <Button
         android:layout_width="300dp"
-        android:minHeight="48dp"
+        android:minHeight="40dp"
+        android:layout_marginTop="5dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:id="@+id/btnReturn"
         android:text="뒤로가기"
-        android:backgroundTint="@color/bright_gray"/>
+        android:background="@drawable/btn_ok"/>
 
 
 </LinearLayout>
