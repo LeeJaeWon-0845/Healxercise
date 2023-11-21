@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class ValidityRequest extends StringRequest {
-    final static private String URL = "http://101.101.211.66:8080/2019081021/ValidityRequest.jsp";
+    final static private String URL = "http://210.89.190.112:8080/healxercise/ValidityRequest.jsp";
     private Map<String, String> parameters;
 
     public ValidityRequest(String userEmail, Response.Listener<String> listener) {

@@ -1,9 +1,6 @@
 package com.example.healxercise;
 
-import static com.example.healxercise.R.id.signemail;
-
 import android.content.DialogInterface;
-import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
@@ -13,8 +10,6 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.view.Menu;
-import android.view.MenuItem;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
@@ -31,11 +26,13 @@ import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
 
 public class SignUp extends AppCompatActivity {
-    public EditText mEmail, mCode, signPasswd, signPasswdCheck, signNickname;
+    public EditText mEmail, mCode, signpasswd, signpasswdcheck, signnickname;
     int random;
+
     int check_code = 3;
     int check_nick = 3;
     String userEmail, userPW, userNickname;
+    byte[] byteArray;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -45,18 +42,16 @@ public class SignUp extends AppCompatActivity {
         mEmail = (EditText) findViewById(R.id.signemail);
         mCode = (EditText) findViewById(R.id.signverifycode);
 
-        Button codeSend = (Button) findViewById(R.id.signcodesend);
+        Button codesend = (Button) findViewById(R.id.signcodesend);
         Button verify = (Button) findViewById(R.id.signverify);
-        Button checkNick = (Button) findViewById(R.id.nick_signverify);
+        Button checknick = (Button) findViewById(R.id.nick_signverify);
         Button signup = (Button) findViewById(R.id.signup);
         Button btnReturn = (Button) findViewById(R.id.btnReturn);
+        signpasswd = findViewById(R.id.signpasswd);
+        signpasswdcheck = findViewById(R.id.signpasswdcheck);
+        signnickname = findViewById(R.id.signnickname);
 
-
-        signPasswd = findViewById(R.id.signpasswd);
-        signPasswdCheck = findViewById(R.id.signpasswdcheck);
-        signNickname = findViewById(R.id.signnickname);
-
-        codeSend.setOnClickListener(new View.OnClickListener() {
+        codesend.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (mEmail.getText().toString() == null || mEmail.getText().toString().equals("")) {
@@ -80,26 +75,28 @@ public class SignUp extends AppCompatActivity {
                     Toast toast = Toast.makeText(SignUp.this, "인증되었습니다", Toast.LENGTH_SHORT);
                     toast.show();
                     verify.setEnabled(false);
-                    codeSend.setEnabled(false);
+                    codesend.setEnabled(false);
                     mEmail.setEnabled(false);
                     mCode.setEnabled(false);
                     signup.setEnabled(true);
                     check_code = 0;
+
                 } else {
                     Toast toast = Toast.makeText(SignUp.this, "잘못된 인증번호입니다.", Toast.LENGTH_SHORT);
                     toast.show();
                     verify.setEnabled(true);
-                    codeSend.setEnabled(true);
+                    codesend.setEnabled(true);
                     mEmail.setEnabled(true);
                     mCode.setEnabled(true);
                     check_code = 1;
                 }
             }
         });
-        checkNick.setOnClickListener(new View.OnClickListener() {
+
+        checknick.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                userNickname = signNickname.getText().toString();
+                userNickname =  signnickname.getText().toString();
 
                 if (userNickname.equals("")) {
                     Toast toast = Toast.makeText(SignUp.this, "닉네임을 입력하세요", Toast.LENGTH_LONG);
@@ -133,6 +130,7 @@ public class SignUp extends AppCompatActivity {
                 queue.add(vRequest);
             }
         });
+
         signup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -140,18 +138,18 @@ public class SignUp extends AppCompatActivity {
                 if (mEmail.getText().toString() == null || mEmail.getText().toString().equals("")) {
                     Toast toast = Toast.makeText(SignUp.this, "이메일을 입력해주세요", Toast.LENGTH_SHORT);
                     toast.show();
-                } else if (check_code == 1 || check_code == 3) {
+                } else if (check_code== 1 || check_code == 3 ) {
                     Toast.makeText(SignUp.this, "이메일 인증을 해주세요", Toast.LENGTH_SHORT).show();
-                } else if (signNickname.getText().toString() == null || signNickname.getText().toString().equals("")) {
+                } else if (signnickname.getText().toString() == null || signnickname.getText().toString().equals("")) {
                     Toast.makeText(SignUp.this, "닉네임을 입력해주세요", Toast.LENGTH_SHORT).show();
-                } else if (signPasswd.getText().toString() == null || signPasswd.getText().toString().equals("") ||
-                        signPasswdCheck.getText().toString() == null || signPasswdCheck.getText().toString().equals("")) {
+                } else if (signpasswd.getText().toString() == null || signpasswd.getText().toString().equals("") ||
+                        signpasswdcheck.getText().toString() == null || signpasswdcheck.getText().toString().equals("")) {
                     Toast.makeText(SignUp.this, "비밀번호를 입력해주세요", Toast.LENGTH_SHORT).show();
-                } else if (check_nick == 1 || check_nick == 3) {
+                } else if (check_nick== 1 || check_nick == 3 ) {
                     Toast.makeText(SignUp.this, "닉네임 중복 검사를 해주세요", Toast.LENGTH_SHORT).show();
                 } else {
 
-                    if (signPasswd.getText().toString().equals(signPasswdCheck.getText().toString())) {
+                    if (signpasswd.getText().toString().equals(signpasswdcheck.getText().toString())) {
                         AlertDialog.Builder dlg = new AlertDialog.Builder(SignUp.this);
                         dlg.setTitle("회원가입");
                         dlg.setMessage("회원가입 하시겠습니까?");
@@ -160,8 +158,8 @@ public class SignUp extends AppCompatActivity {
                             public void onClick(DialogInterface dialog, int which) {
                                 //데이터베이스에 생성
                                 userEmail = mEmail.getText().toString();
-                                userPW = signPasswd.getText().toString();
-                                userNickname = signNickname.getText().toString();
+                                userPW = signpasswd.getText().toString();
+                                userNickname = signnickname.getText().toString();
 
                                 Response.Listener rListener = new Response.Listener<String>() {
                                     @Override
@@ -171,7 +169,7 @@ public class SignUp extends AppCompatActivity {
                                             boolean newID = jResponse.getBoolean("newID");
 
                                             if (newID) {
-                                                if (userPW.length() >= 4) {
+                                                if(userPW.length()>=4) {
                                                     Response.Listener r1Listener = new Response.Listener<String>() {
                                                         @Override
                                                         public void onResponse(String response1) {
@@ -183,8 +181,15 @@ public class SignUp extends AppCompatActivity {
                                                         }
                                                     };
 
+                                                    Drawable drawable = ResourcesCompat.getDrawable(getResources(), R.drawable.profile_image, null);
+                                                    Bitmap bitmap = ((BitmapDrawable) drawable).getBitmap();
+                                                    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+                                                    bitmap = Bitmap.createScaledBitmap(bitmap, 500, 500, true); //너무큰파일 업로드 불가능해서 고침
+                                                    bitmap.compress(Bitmap.CompressFormat.PNG, 10, byteArrayOutputStream);
+                                                    byteArray = byteArrayOutputStream.toByteArray();
+                                                    String image = Base64.encodeToString(byteArray, Base64.DEFAULT);
 
-                                                    RegisterRequest vRequest1 = new RegisterRequest(userEmail, userPW, userNickname, r1Listener);
+                                                    RegisterRequest vRequest1 = new RegisterRequest(userEmail, userPW, userNickname, image, r1Listener);
                                                     RequestQueue queue1 = Volley.newRequestQueue(SignUp.this);
                                                     queue1.add(vRequest1);
 
@@ -196,7 +201,8 @@ public class SignUp extends AppCompatActivity {
                                                         }
                                                     }).create();
                                                     dialog1.show();
-                                                } else {
+                                                }
+                                                else{
                                                     Toast.makeText(SignUp.this, "비밀번호를 4자 이상 입력해주세요", Toast.LENGTH_SHORT).show();
                                                 }
                                             } else {
@@ -242,9 +248,6 @@ public class SignUp extends AppCompatActivity {
         random = (int) ((Math.random() * (max - min)) + min);
 
         String message = "회원가입 인증번호 : " + random;
-
-        // String subject = mEmail.getText().toString().trim();
-        //String message = mMessage.getText().toString().trim();
 
         //Send Mail
         JavaMailAPI javaMailAPI = new JavaMailAPI(this, mail, subject, message);
