@@ -9,6 +9,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.TextView;
 
@@ -20,7 +21,7 @@ import com.dinuscxj.progressbar.CircleProgressBar;
 
 import java.util.ArrayList;
 
-public class ChallengeFragment extends Fragment implements CircleProgressBar.ProgressFormatter{
+public class ChallengeFragment extends Fragment implements CircleProgressBar.ProgressFormatter {
 
     private AppCompatActivity chal;
     ListView listView;
@@ -43,10 +44,10 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
         title.setText("챌린지");
 
-        dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog,null);
+        dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog, null);
         AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());
         dlg.setView(dialogView);
-        dlg.setPositiveButton("확인",null);
+        dlg.setPositiveButton("확인", null);
         dlg.show();
 
 //        getSupportActionBar().setDisplayHomeAsUpEnabled(true); //툴바 뒤로가기
@@ -60,14 +61,16 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         data.add("5일차");
         data.add("6일차");
         data.add("7일차");
+        data.add("8일차");
 
         adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
         listView.setAdapter(adapter);
+        setListViewHeightBasedOnChildren(listView);
 
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Intent intent = new Intent (requireActivity(),Sensorchall.class);
+                Intent intent = new Intent(requireActivity(), Sensorchall.class);
                 startActivity(intent);
             }
         });
@@ -121,11 +124,33 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
             CircleProgressBar circleProgressBar;
         }
     }
-//    public boolean onOptionsItemSelected(MenuItem item) {
+
+    //    public boolean onOptionsItemSelected(MenuItem item) {
 //        switch (item.getItemId()) {
 //            case android.R.id.home :
 //                finish();
 //        }
 //        return super.onOptionsItemSelected(item);
 //    }
+    public static void setListViewHeightBasedOnChildren(ListView listView) {
+        ListAdapter listAdapter = listView.getAdapter();
+        if (listAdapter == null) {
+            //pre - conditionreturn;
+        }
+        int totalHeight = 0;
+        int desiredWidth = View.MeasureSpec.makeMeasureSpec(listView.getWidth(),
+                View.MeasureSpec.AT_MOST);
+        for (int i = 0; i < listAdapter.getCount(); i++) {
+            View listItem = listAdapter.getView(i, null, listView);
+            listItem.measure(desiredWidth, View.MeasureSpec.UNSPECIFIED);
+            totalHeight += listItem.getMeasuredHeight();
+        }
+        ViewGroup.LayoutParams params = listView.getLayoutParams();
+        params.height = totalHeight + (listView.getDividerHeight() *
+                (listAdapter.getCount() - 1));
+        listView.setLayoutParams(params);
+        listView.requestLayout();
+    }
+
+
 }
