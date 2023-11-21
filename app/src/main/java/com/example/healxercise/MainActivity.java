@@ -47,33 +47,33 @@ public class MainActivity extends AppCompatActivity {
     public static String nickname;
     public static String email;
     public static boolean kakaoState=false;
-
     byte[] byteArray;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
 
-        Button btnSignUp = (Button) findViewById(R.id.btnSignUp);
-        Button btnFindPw = (Button) findViewById(R.id.btnFindPw);
-        Button btnLogin = (Button) findViewById(R.id.btnLogin);
+        Button btnSignUp = (Button)findViewById(R.id.btnSignUp);
+        Button btnFindPw = (Button)findViewById(R.id.btnFindPw);
+        Button btnLogin = (Button)findViewById(R.id.btnLogin);
+
         edID = findViewById(R.id.edID);
         edPW = findViewById(R.id.edPW);
-
 
         btnSignUp.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, SignUp.class);
+                Intent intent = new Intent(MainActivity.this,SignUp.class);
                 startActivity(intent);
             }
         });
         btnFindPw.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, FindPw.class);
+                Intent intent = new Intent(MainActivity.this,FindPw.class);
                 startActivity(intent);
             }
         });
@@ -124,10 +124,10 @@ public class MainActivity extends AppCompatActivity {
         });
 
 
+
         login_kakao = findViewById(R.id.btn_kakaoLogin);
 
         Log.d("getKeyHash", "" + getKeyHash(MainActivity.this));
-
 
         Function2<OAuthToken, Throwable, Unit> callback = new Function2<OAuthToken, Throwable, Unit>() {
             @Override
@@ -160,7 +160,7 @@ public class MainActivity extends AppCompatActivity {
                 try {
                     MessageDigest md = MessageDigest.getInstance("SHA");
                     md.update(signature.toByteArray());
-                    return Base64.encodeToString(md.digest(), Base64.NO_WRAP);
+                    return android.util.Base64.encodeToString(md.digest(), Base64.NO_WRAP);
                 } catch (NoSuchAlgorithmException e) {
                     e.printStackTrace();
                 }
