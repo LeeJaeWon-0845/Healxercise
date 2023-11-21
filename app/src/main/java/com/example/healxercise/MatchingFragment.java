@@ -105,6 +105,10 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                 "2023/10/20", "18:00", "20", "러닝", "중"));
         adapter.addItem(new MatchingListItem("축구 멤버 모집", "서울틀별시 영등포구 양화동 1-43",
                 "2023/10/25", "18:00", "20", "러닝", "하"));
+        adapter.addItem(new MatchingListItem("동작대교 10KM 러닝", "서울틀별시 영등포구 양화동 1-43",
+                "2023/10/25", "18:00", "20", "러닝", "상"));
+        adapter.addItem(new MatchingListItem("양화대교 5KM 러닝", "서울틀별시 영등포구 양화동 1-43",
+                "2023/10/25", "18:00", "20", "러닝", "하"));
 
     }
     @Override
