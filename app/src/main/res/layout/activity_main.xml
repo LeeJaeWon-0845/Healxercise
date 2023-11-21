@@ -24,14 +24,16 @@
         android:layout_gravity="center"
         android:layout_marginTop="20dp"
         android:hint="아이디"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:id="@+id/edID"/>
 
     <EditText
         android:layout_width="310dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:hint="비밀번호"
-        android:minHeight="48dp" />
+        android:minHeight="48dp"
+        android:id="@+id/edPW"/>
 
     <!--    <CheckBox-->
     <!--        android:layout_width="match_parent"-->
