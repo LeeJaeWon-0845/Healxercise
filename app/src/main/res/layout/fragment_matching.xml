@@ -8,8 +8,7 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="wrap_content">
 
         <Button
             android:id="@+id/selectMatchButton"
@@ -18,9 +17,9 @@
             android:layout_weight="1"
             android:background="#EDEDED"
             android:text="예약매칭"
-            android:textSize="20dp"
             android:textColor="@color/black"
-            android:textStyle="bold"/>
+            android:textSize="20dp"
+            android:textStyle="bold" />
 
         <View
             android:layout_width="2dp"
@@ -34,9 +33,9 @@
             android:layout_weight="1"
             android:background="#EDEDED"
             android:text="랜덤매칭"
-            android:textSize="20dp"
             android:textColor="@color/black"
-            android:textStyle="bold"/>
+            android:textSize="20dp"
+            android:textStyle="bold" />
     </LinearLayout>
 
     <LinearLayout
@@ -64,8 +63,8 @@
             android:layout_width="match_parent"
             android:layout_height="530dp"
             android:layout_marginTop="10dp"
-            android:divider="@color/black"
-            android:dividerHeight="1dp" />
+            android:divider="@null"
+            android:dividerHeight="0dp" />
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
             android:id="@+id/addButton"
