@@ -11,8 +11,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:layout_marginHorizontal="20dp">
+        android:orientation="vertical">
 
     <Spinner
         android:id="@+id/spinner1"
@@ -25,7 +24,9 @@
         android:id="@+id/matchinglist"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp" />
+        android:layout_marginTop="10dp"
+        android:divider="@null"
+        android:dividerHeight="0dp"/>
 
     </LinearLayout>
 </LinearLayout>
