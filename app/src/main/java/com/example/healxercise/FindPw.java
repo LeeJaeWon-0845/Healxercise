@@ -2,6 +2,7 @@ package com.example.healxercise;
 
 import android.content.DialogInterface;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -11,9 +12,17 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.toolbox.Volley;
+
+import org.json.JSONObject;
+
 public class FindPw extends AppCompatActivity {
     public EditText email,mCode;
+    String userPW,userEmail;
     int random;
+    int check_code = 3;
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,7 +65,7 @@ public class FindPw extends AppCompatActivity {
                     email.setEnabled(false);
                     mCode.setEnabled(false);
                     passwdchange.setEnabled(true);
-
+                    check_code = 0;
                 } else {
                     Toast toast = Toast.makeText(FindPw.this, "잘못된 인증번호입니다.", Toast.LENGTH_SHORT);
                     toast.show();
@@ -64,6 +73,7 @@ public class FindPw extends AppCompatActivity {
                     codesend.setEnabled(true);
                     email.setEnabled(true);
                     mCode.setEnabled(true);
+                    check_code = 1;
                 }
             }
         });
@@ -71,7 +81,12 @@ public class FindPw extends AppCompatActivity {
         passwdchange.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (passwd.getText().toString() == null || passwd.getText().toString().equals("") ||
+                if (email.getText().toString() == null || email.getText().toString().equals("")) {
+                    Toast toast = Toast.makeText(FindPw.this, "이메일을 입력해주세요", Toast.LENGTH_SHORT);
+                    toast.show();
+                } else if (check_code== 1 || check_code == 3 ) {
+                    Toast.makeText(FindPw.this, "이메일 인증을 해주세요", Toast.LENGTH_SHORT).show();
+                } else if (passwd.getText().toString() == null || passwd.getText().toString().equals("") ||
                         passwdcheck.getText().toString() == null || passwdcheck.getText().toString().equals(""))
                 {
                     Toast.makeText(FindPw.this, "비밀번호를 입력해주세요", Toast.LENGTH_SHORT).show();
@@ -85,7 +100,54 @@ public class FindPw extends AppCompatActivity {
                         dlg.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
-                                finish();
+                                userPW = passwd.getText().toString();
+                                userEmail = email.getText().toString();
+                                Response.Listener rListener = new Response.Listener<String>() {
+                                    @Override
+                                    public void onResponse(String response) {
+                                        try {
+                                            JSONObject jResponse = new JSONObject(response);
+                                            boolean newID = jResponse.getBoolean("newID");
+
+                                            if (newID) {	//아이디가 없으면
+                                                AlertDialog.Builder builder = new AlertDialog.Builder(FindPw.this);
+                                                AlertDialog dialog = builder.setMessage("존재하지 않는 아이디입니다.").setNegativeButton("확인", null).create();
+                                                dialog.show();
+                                            } else {	//아이디가 있으면
+                                                userPW = passwd.getText().toString();
+                                                userEmail = email.getText().toString();
+                                                Response.Listener r1Listener = new Response.Listener<String>() {
+                                                    @Override
+                                                    public void onResponse(String response1) {
+                                                        try {
+
+                                                        } catch (Exception e) {
+                                                            Log.d("mytest", e.toString());
+                                                        }
+                                                    }
+                                                };
+                                                PWChangeRequest vRequest1 = new PWChangeRequest(userPW,userEmail,r1Listener);
+                                                RequestQueue queue1 = Volley.newRequestQueue(FindPw.this);
+                                                queue1.add(vRequest1);
+
+                                                AlertDialog.Builder bulider = new AlertDialog.Builder(FindPw.this);
+                                                AlertDialog dialog1 = bulider.setMessage("비밀번호가 변경되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
+                                                    @Override
+                                                    public void onClick(DialogInterface dialog1, int which) {
+                                                        finish();
+                                                    }
+                                                }).create();
+                                                dialog1.show();
+                                            }
+                                        } catch (Exception e) {
+                                            Log.d("mytest", e.toString());
+                                        }
+                                    }
+                                };
+                                ValidityRequest vRequest = new ValidityRequest(userEmail, rListener);
+                                RequestQueue queue = Volley.newRequestQueue(FindPw.this);
+                                queue.add(vRequest);
+
                             }
                         });
                         dlg.setNegativeButton("취소", null);
