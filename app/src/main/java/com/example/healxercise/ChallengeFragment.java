@@ -39,6 +39,10 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_challenge, container, false);
 
+        TextView title = view.findViewById(R.id.toolbar_title);
+
+        title.setText("챌린지");
+
         dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog,null);
         AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());
         dlg.setView(dialogView);
