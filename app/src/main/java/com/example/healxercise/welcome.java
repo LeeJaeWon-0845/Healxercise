@@ -1,29 +1,52 @@
 package com.example.healxercise;
 
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
 public class welcome extends AppCompatActivity {
+
+    private FirebaseAuth mFirebaseAuth; //파이어베이스 인증
+    private DatabaseReference mDatabaseRef; //실시간
     TextView welcomeText;
     EditText inHeight, inWeight, inGender; //키, 몸무게, 성별을 입력받는다
     ConstraintLayout dataLayer;
+    Button inputBtn;
     int touched = 0; //터치횟수
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.welcomepage);
+
+        mFirebaseAuth = FirebaseAuth.getInstance();
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
+
         welcomeText = findViewById(R.id.welcomeTextFirst);
         inHeight = findViewById(R.id.inputHeight);
         inWeight = findViewById(R.id.inputWeight);
         inGender = findViewById(R.id.inputGender);
         dataLayer = findViewById(R.id.dataInputLayout);
+        inputBtn = findViewById(R.id.infoInputButton);
 
         dataLayer.setAlpha(0.0f);
 
@@ -63,6 +86,52 @@ public class welcome extends AppCompatActivity {
                     inHeight.setEnabled(true);
                     inGender.setEnabled(true);
                 }
+            }
+        });
+        inputBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+                String u_email = SignUp.userEmail;
+                String u_passwd = SignUp.userPW;
+                String u_nickname = SignUp.userNickname;
+                String u_gender = inGender.getText().toString();
+                String u_heightStr = inHeight.getText().toString();
+                Float u_height = Float.parseFloat(u_heightStr);
+
+                mFirebaseAuth.createUserWithEmailAndPassword(u_email, u_passwd).addOnCompleteListener(welcome.this, new OnCompleteListener<AuthResult>() {
+
+                    @Override
+                    public void onComplete(@NonNull Task<AuthResult> task) {
+                        if (task.isSuccessful()) {
+                            FirebaseUser user = mFirebaseAuth.getCurrentUser();
+
+                            UserAccount account = new UserAccount();
+                            account.setIdToken(user.getUid());
+                            account.setEmail(user.getEmail());
+                            account.setPassword(u_passwd);
+                            account.setNickname(u_nickname);
+                            account.setProfileImage(null);
+                            account.setGender(Boolean.valueOf(u_gender));
+                            account.setHeight(u_height);
+
+                            // setValue : db에 insert
+                            mDatabaseRef.child("UserAccount").child(user.getUid()).setValue(account);
+
+                            AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
+                            AlertDialog dialog1 = bulider.setMessage("회원가입 되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog1, int which) {
+                                    Intent intent = new Intent(welcome.this, MainActivity.class);
+                                    startActivity(intent);
+                                }
+                            }).create();
+                            dialog1.show();
+                        } else {
+                            Toast.makeText(welcome.this, "회원가입에 실패했습니다.", Toast.LENGTH_LONG).show();
+                        }
+                    }
+                });
             }
         });
     }

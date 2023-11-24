@@ -1,15 +1,16 @@
 plugins {
     id 'com.android.application'
+    id 'com.google.gms.google-services'
 }
 
 android {
     namespace 'com.example.healxercise'
-    compileSdk 33
+    compileSdk 34
 
     defaultConfig {
         applicationId "com.example.healxercise"
         minSdk 29
-        targetSdk 33
+        targetSdk 34
         versionCode 1
         versionName "1.0"
 
@@ -29,10 +30,11 @@ android {
 }
 
 dependencies {
-    implementation 'androidx.core:core-splashscreen:1.0.0-alpha01'
+    implementation 'androidx.core:core-splashscreen:1.1.0-alpha02'
     implementation 'androidx.appcompat:appcompat:1.6.1'
-    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'com.google.android.material:material:1.10.0'
     implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'com.google.firebase:firebase-database:20.3.0'
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
@@ -40,10 +42,10 @@ dependencies {
     implementation 'com.github.PhilJay:MPAndroidChart:v3.0.2'
     implementation "com.kakao.sdk:v2-user:2.8.6"
     implementation 'com.google.android.gms:play-services-location:21.0.1'
-    implementation 'com.google.android.gms:play-services-maps:18.1.0'
+    implementation 'com.google.android.gms:play-services-maps:18.2.0'
 
     implementation 'devs.mulham.horizontalcalendar:horizontalcalendar:1.3.4'
-    implementation 'androidx.recyclerview:recyclerview:1.0.0' //가로형 달력
+    implementation 'androidx.recyclerview:recyclerview:1.3.2' //가로형 달력
 
     implementation 'com.android.volley:volley:1.2.1'
     implementation 'com.dinuscxj:circleprogressbar:1.3.0' // CircleProgressBar
@@ -52,5 +54,8 @@ dependencies {
     implementation files('libs/additional.jar')
     implementation files('libs/mail.jar')
 
+    implementation platform('com.google.firebase:firebase-bom:29.3.1')
+    implementation 'com.google.firebase:firebase-analytics-ktx'
 
+    implementation 'com.google.firebase:firebase-auth:22.3.0'
 }
