@@ -116,7 +116,7 @@ public class welcome extends AppCompatActivity {
                             account.setHeight(u_height);
 
                             // setValue : db에 insert
-                            mDatabaseRef.child("UserAccount").child(user.getUid()).setValue(account);
+                            mDatabaseRef.child("UserAccount").child(u_nickname).setValue(account);
 
                             AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
                             AlertDialog dialog1 = bulider.setMessage("회원가입 되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
