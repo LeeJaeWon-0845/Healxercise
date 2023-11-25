@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "92424997021",
+    "project_id": "healxercise-e0ad2",
+    "storage_bucket": "healxercise-e0ad2.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:92424997021:android:75ad1c2231c7f661932c74",
+        "android_client_info": {
+          "package_name": "com.example.healxercise"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBY6A2pNyQFdh28X8IEZXZ_57CIgvbDdo4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
