@@ -127,52 +127,27 @@ public class SignUp extends AppCompatActivity {
                     Toast toast = Toast.makeText(SignUp.this, "닉네임을 입력하세요", Toast.LENGTH_LONG);
                     toast.show();
                 }
-                mDatabaseRef.child("UserAccount").child(signnickname.getText().toString()).child("nickname").addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-                        String value = snapshot.getValue(String.class);
-                        if(value!=null){
-                            Toast.makeText(getApplicationContext(),"사용중인 닉네임입니다.",Toast.LENGTH_SHORT).show();//토스메세지 출력
-                            check_nick = 1;
-                        }else {
-                            Toast toast = Toast.makeText(SignUp.this, "사용가능한 닉네임입니다", Toast.LENGTH_LONG);
-                            toast.show();
-                            check_nick = 1;
+                else {
+                    mDatabaseRef.child("UserAccount").child(signnickname.getText().toString()).child("nickname").addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            String value = snapshot.getValue(String.class);
+                            if (value != null) {
+                                Toast.makeText(getApplicationContext(), "사용중인 닉네임입니다.", Toast.LENGTH_SHORT).show();//토스메세지 출력
+                                check_nick = 1;
+                            } else {
+                                Toast toast = Toast.makeText(SignUp.this, "사용가능한 닉네임입니다", Toast.LENGTH_LONG);
+                                toast.show();
+                                check_nick = 0;
+                            }
                         }
-                    }
-
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError databaseError) {
-                        // 디비를 가져오던중 에러 발생 시
-                        Log.e("MainActivity", String.valueOf(databaseError.toException())); // 에러문 출력
-                    }
-                });
-
-//                Response.Listener rListener = new Response.Listener<String>() {
-//
-//                    @Override
-//                    public void onResponse(String response) {
-//                        try {
-//                            JSONObject jResponse = new JSONObject(response);
-//                            boolean newnickname = jResponse.getBoolean("newnickname");
-//
-//                            if (newnickname) {
-//                                Toast toast = Toast.makeText(SignUp.this, "사용가능한 닉네임입니다", Toast.LENGTH_LONG);
-//                                toast.show();
-//                                check_nick = 0;
-//                            } else {
-//                                Toast toast = Toast.makeText(SignUp.this, "사용중인 닉네임입니다", Toast.LENGTH_LONG);
-//                                toast.show();
-//                                check_nick = 1;
-//                            }
-//                        } catch (Exception e) {
-//                            Log.d("chcek_test", e.toString());
-//                        }
-//                    }
-//                };
-//                NickRequest vRequest = new NickRequest(userNickname, rListener);
-//                RequestQueue queue = Volley.newRequestQueue(SignUp.this);
-//                queue.add(vRequest);
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError databaseError) {
+                            // 디비를 가져오던중 에러 발생 시
+                            Log.e("MainActivity", String.valueOf(databaseError.toException())); // 에러문 출력
+                        }
+                    });
+                }
             }
         });
         signup.setOnClickListener(new View.OnClickListener() {
@@ -183,8 +158,22 @@ public class SignUp extends AppCompatActivity {
                 userPW = signpasswd.getText().toString();
                 userNickname = signnickname.getText().toString();
 
-                Intent intent = new Intent(getApplicationContext(), welcome.class);
-                startActivity(intent);
+                if (mEmail.getText().toString() == null || mEmail.getText().toString().equals("")) {
+                    Toast toast = Toast.makeText(SignUp.this, "이메일을 입력해주세요", Toast.LENGTH_SHORT);
+                    toast.show();
+                } else if (check_code== 1 || check_code == 3 ) {
+                    Toast.makeText(SignUp.this, "이메일 인증을 해주세요", Toast.LENGTH_SHORT).show();
+                } else if (signnickname.getText().toString() == null || signnickname.getText().toString().equals("")) {
+                    Toast.makeText(SignUp.this, "닉네임을 입력해주세요", Toast.LENGTH_SHORT).show();
+                } else if (signpasswd.getText().toString() == null || signpasswd.getText().toString().equals("") ||
+                        signpasswdcheck.getText().toString() == null || signpasswdcheck.getText().toString().equals("")) {
+                    Toast.makeText(SignUp.this, "비밀번호를 입력해주세요", Toast.LENGTH_SHORT).show();
+                } else if (check_nick== 1 || check_nick == 3 ) {
+                    Toast.makeText(SignUp.this, "닉네임 중복 검사를 해주세요", Toast.LENGTH_SHORT).show();
+                } else {
+                    Intent intent = new Intent(getApplicationContext(), welcome.class);
+                    startActivity(intent);
+                }
             }
         });
 

@@ -8,6 +8,7 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -15,6 +16,17 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.toolbox.Volley;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import org.json.JSONObject;
 
@@ -23,10 +35,16 @@ public class FindPw extends AppCompatActivity {
     String userPW,userEmail;
     int random;
     int check_code = 3;
+
+    private FirebaseAuth mFirebaseAuth; //파이어베이스 인증
+    private DatabaseReference mDatabaseRef; //실시간
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.findpw);
+
+        mFirebaseAuth = FirebaseAuth.getInstance();
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
 
         Button codesend = (Button) findViewById(R.id.codesend);
         Button verify = (Button) findViewById(R.id.verify);
@@ -46,8 +64,8 @@ public class FindPw extends AppCompatActivity {
                     toast.show();
                 } else {
                     sendMail();
-                    Toast toast = Toast.makeText(FindPw.this, "인증번호를 발송하였습니다", Toast.LENGTH_SHORT);
-                    toast.show();
+                    //Toast toast = Toast.makeText(FindPw.this, "인증번호를 발송하였습니다", Toast.LENGTH_SHORT);
+                    //toast.show();
                 }
             }
         });
@@ -81,73 +99,50 @@ public class FindPw extends AppCompatActivity {
         passwdchange.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (email.getText().toString() == null || email.getText().toString().equals("")) {
-                    Toast toast = Toast.makeText(FindPw.this, "이메일을 입력해주세요", Toast.LENGTH_SHORT);
-                    toast.show();
-                } else if (check_code== 1 || check_code == 3 ) {
-                    Toast.makeText(FindPw.this, "이메일 인증을 해주세요", Toast.LENGTH_SHORT).show();
-                } else if (passwd.getText().toString() == null || passwd.getText().toString().equals("") ||
-                        passwdcheck.getText().toString() == null || passwdcheck.getText().toString().equals(""))
+        //        if (email.getText().toString() == null || email.getText().toString().equals("")) {
+        //            Toast toast = Toast.makeText(FindPw.this, "이메일을 입력해주세요", Toast.LENGTH_SHORT);
+        //            toast.show();
+        //        } else if (check_code== 1 || check_code == 3 ) {
+        //            Toast.makeText(FindPw.this, "이메일 인증을 해주세요", Toast.LENGTH_SHORT).show();
+        //        } else if (passwd.getText().toString() == null || passwd.getText().toString().equals("") ||
+        //                passwdcheck.getText().toString() == null || passwdcheck.getText().toString().equals(""))
+        //        {
+        //            Toast.makeText(FindPw.this, "비밀번호를 입력해주세요", Toast.LENGTH_SHORT).show();
+        //        }
+        //        else
                 {
-                    Toast.makeText(FindPw.this, "비밀번호를 입력해주세요", Toast.LENGTH_SHORT).show();
-                }
-                else {
                     if(passwd.getText().toString().equals(passwdcheck.getText().toString()))
                     {
                         AlertDialog.Builder dlg = new AlertDialog.Builder(FindPw.this);
-                        dlg.setTitle("비밀번호 변겅");
+                        dlg.setTitle("비밀번호 변경");
                         dlg.setMessage("비밀번호를 수정하시겠습니까?");
                         dlg.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                             @Override
                             public void onClick(DialogInterface dialog, int which) {
                                 userPW = passwd.getText().toString();
                                 userEmail = email.getText().toString();
-                                Response.Listener rListener = new Response.Listener<String>() {
-                                    @Override
-                                    public void onResponse(String response) {
-                                        try {
-                                            JSONObject jResponse = new JSONObject(response);
-                                            boolean newID = jResponse.getBoolean("newID");
 
-                                            if (newID) {	//아이디가 없으면
-                                                AlertDialog.Builder builder = new AlertDialog.Builder(FindPw.this);
-                                                AlertDialog dialog = builder.setMessage("존재하지 않는 아이디입니다.").setNegativeButton("확인", null).create();
-                                                dialog.show();
-                                            } else {	//아이디가 있으면
-                                                userPW = passwd.getText().toString();
-                                                userEmail = email.getText().toString();
-                                                Response.Listener r1Listener = new Response.Listener<String>() {
-                                                    @Override
-                                                    public void onResponse(String response1) {
-                                                        try {
+                                mFirebaseAuth = FirebaseAuth.getInstance();
 
-                                                        } catch (Exception e) {
-                                                            Log.d("mytest", e.toString());
-                                                        }
-                                                    }
-                                                };
-                                                PWChangeRequest vRequest1 = new PWChangeRequest(userPW,userEmail,r1Listener);
-                                                RequestQueue queue1 = Volley.newRequestQueue(FindPw.this);
-                                                queue1.add(vRequest1);
+//                                mDatabaseRef.child("UserAccount").child(userEmail).child("email").addListenerForSingleValueEvent(new ValueEventListener() {
+//                                    @Override
+//                                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+//                                        String value = snapshot.getValue(String.class);
+//                                        if (value != null) {
+//                                            Toast.makeText(FindPw.this, "이메일 있는거", Toast.LENGTH_SHORT).show();
+//                                        } else {
+//                                            Toast.makeText(FindPw.this, "이메일 없는거", Toast.LENGTH_SHORT).show();
+//                                        }
+//                                    }
+//
+//                                    @Override
+//                                    public void onCancelled(@NonNull DatabaseError databaseError) {
+//                                        // 디비를 가져오던중 에러 발생 시
+//                                        Log.e("MainActivity", String.valueOf(databaseError.toException())); // 에러문 출력
+//                                    }
+//                                });
 
-                                                AlertDialog.Builder bulider = new AlertDialog.Builder(FindPw.this);
-                                                AlertDialog dialog1 = bulider.setMessage("비밀번호가 변경되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
-                                                    @Override
-                                                    public void onClick(DialogInterface dialog1, int which) {
-                                                        finish();
-                                                    }
-                                                }).create();
-                                                dialog1.show();
-                                            }
-                                        } catch (Exception e) {
-                                            Log.d("mytest", e.toString());
-                                        }
-                                    }
-                                };
-                                ValidityRequest vRequest = new ValidityRequest(userEmail, rListener);
-                                RequestQueue queue = Volley.newRequestQueue(FindPw.this);
-                                queue.add(vRequest);
-
+                                finish();
                             }
                         });
                         dlg.setNegativeButton("취소", null);

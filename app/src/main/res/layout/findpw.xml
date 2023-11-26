@@ -91,7 +91,6 @@
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
         android:background="@drawable/btn_ok"
-        android:enabled="false"
         android:minHeight="40dp"
         android:text="비밀번호 변경"
         android:textColor="@color/black" />

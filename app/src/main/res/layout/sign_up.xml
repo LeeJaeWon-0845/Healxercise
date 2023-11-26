@@ -120,7 +120,6 @@
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
         android:background="@drawable/btn_ok"
-        android:enabled="false"
         android:minHeight="40dp"
         android:text="회원가입"
         android:textColor="@color/black" />
