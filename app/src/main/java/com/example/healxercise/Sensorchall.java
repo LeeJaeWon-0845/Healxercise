@@ -9,6 +9,7 @@ import android.os.Bundle;
 import android.os.Vibrator;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -19,6 +20,7 @@ public class Sensorchall extends AppCompatActivity {
     private int proximityCount = 0;
     private Vibrator vibrator;
     float proximityMaximumRange;
+    ImageView backBtn;
     Button minusOneBtn, minusTenBtn, plusOneBtn, plusTenBtn;
 
     private boolean isNear = false;
@@ -37,6 +39,8 @@ public class Sensorchall extends AppCompatActivity {
         minusTenBtn = findViewById(R.id.minusTenBtn);
         plusOneBtn = findViewById(R.id.plusOneBtn);
         plusTenBtn = findViewById(R.id.plusTenBtn);
+
+        backBtn = findViewById(R.id.toolbar_back_post);
 
         manager = (SensorManager) this.getSystemService(SENSOR_SERVICE);
         proximity = manager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
@@ -83,6 +87,12 @@ public class Sensorchall extends AppCompatActivity {
                     proximityCount = 100;
                 }
                 sitUpCountTV.setText(proximityCount + " / 100");
+            }
+        });
+        backBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
             }
         });
 
