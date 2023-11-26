@@ -16,7 +16,7 @@
 
     <EditText
         android:id="@+id/newname"
-        android:layout_width="250dp"
+        android:layout_width="230dp"
         android:layout_height="wrap_content"
         android:padding="10dp"
         android:hint="새로운 닉네임 입력"
@@ -26,9 +26,9 @@
         android:layout_width="100dp"
         android:layout_height="40dp"
         android:background="@drawable/btn_ok"
+        android:layout_marginStart="10dp"
         android:text="중복 확인"
-        android:textStyle="bold"
-        android:layout_gravity="center"/>
+        android:textStyle="bold" />
 
     </LinearLayout>
 
@@ -38,7 +38,6 @@
         android:layout_height="40dp"
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
-        android:enabled="false"
         android:text="닉네임 변경"
         android:background="@drawable/btn_ok"
         android:textColor="@color/black"/>
