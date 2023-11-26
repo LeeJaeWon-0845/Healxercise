@@ -7,16 +7,19 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Bundle;
 import android.os.Vibrator;
+import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.res.ResourcesCompat;
 
 public class Sensorchall extends AppCompatActivity {
-    TextView sitUpConuntTV;
+    TextView sitUpCountTV;
     private int proximityCount = 0;
     private Vibrator vibrator;
     float proximityMaximumRange;
+    Button minusOneBtn, minusTenBtn, plusOneBtn, plusTenBtn;
 
     private boolean isNear = false;
 
@@ -29,7 +32,11 @@ public class Sensorchall extends AppCompatActivity {
 
         vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
 
-        sitUpConuntTV = findViewById(R.id.sitUpCount);
+        sitUpCountTV = findViewById(R.id.sitUpCount);
+        minusOneBtn = findViewById(R.id.minusOneBtn);
+        minusTenBtn = findViewById(R.id.minusTenBtn);
+        plusOneBtn = findViewById(R.id.plusOneBtn);
+        plusTenBtn = findViewById(R.id.plusTenBtn);
 
         manager = (SensorManager) this.getSystemService(SENSOR_SERVICE);
         proximity = manager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
@@ -38,6 +45,46 @@ public class Sensorchall extends AppCompatActivity {
             proximityMaximumRange = proximity.getMaximumRange();
 
         }
+        minusOneBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                proximityCount -= 1;
+                if (proximityCount < 0) {
+                    proximityCount = 0;
+                }
+                sitUpCountTV.setText(proximityCount + " / 100");
+            }
+        });
+        minusTenBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                proximityCount -= 10;
+                if (proximityCount < 0) {
+                    proximityCount = 0;
+                }
+                sitUpCountTV.setText(proximityCount + " / 100");
+            }
+        });
+        plusOneBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                proximityCount += 1;
+                if (proximityCount > 100) {
+                    proximityCount = 100;
+                }
+                sitUpCountTV.setText(proximityCount + " / 100");
+            }
+        });
+        plusTenBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                proximityCount += 10;
+                if (proximityCount > 100) {
+                    proximityCount = 100;
+                }
+                sitUpCountTV.setText(proximityCount + " / 100");
+            }
+        });
 
     }
 
@@ -50,12 +97,14 @@ public class Sensorchall extends AppCompatActivity {
 
 
     }
+
     protected void onPause() {
         super.onPause();
 
         manager.unregisterListener(listener);
         //액티비티가 동작 중일 때만 센서를 사용하기 위해 꺼지기 직전인 onPause()에서 메소드 센서 해제
     }
+
     SensorEventListener listener = new SensorEventListener() {
         @Override
         public void onSensorChanged(SensorEvent sensorEvent) {
@@ -67,10 +116,10 @@ public class Sensorchall extends AppCompatActivity {
                         proximityCount++;
 
                         //sitUpConuntTV.setBackgroundColor(
-                       //         ResourcesCompat.getColor(getResources(),
-                       //                 android.R.color.holo_red_dark, null));
+                        //         ResourcesCompat.getColor(getResources(),
+                        //                 android.R.color.holo_red_dark, null));
                         vibrator.vibrate(500);
-                        sitUpConuntTV.setText(proximityCount + " / 100");
+                        sitUpCountTV.setText(proximityCount + " / 100");
                     }
                     isNear = true;
                 } else {
@@ -87,5 +136,6 @@ public class Sensorchall extends AppCompatActivity {
 
         }
     };
+
 
 }
