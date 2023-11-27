@@ -1,5 +1,6 @@
 package com.example.healxercise;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.res.ResourcesCompat;
@@ -24,6 +25,12 @@ import android.widget.ImageView;
 import com.android.volley.RequestQueue;
 import com.android.volley.Response;
 import com.android.volley.toolbox.Volley;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.AuthResult;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 import com.kakao.sdk.auth.model.OAuthToken;
 import com.kakao.sdk.user.UserApiClient;
 import com.kakao.sdk.user.model.User;
@@ -43,7 +50,9 @@ import kotlin.jvm.functions.Function2;
 
 public class MainActivity extends AppCompatActivity {
     public ImageView login_kakao;
-    EditText edID, edPW;
+    private EditText edID, edPW;
+    private FirebaseAuth mFirebaseAuth;
+    private DatabaseReference mDatabaseRef;
     public static String nickname;
     public static String email;
     public static boolean kakaoState = false;
@@ -59,6 +68,9 @@ public class MainActivity extends AppCompatActivity {
         Button btnSignUp = (Button) findViewById(R.id.btnSignUp);
         Button btnFindPw = (Button) findViewById(R.id.btnFindPw);
         Button btnLogin = (Button) findViewById(R.id.btnLogin);
+
+        mFirebaseAuth = FirebaseAuth.getInstance();
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
 
         edID = findViewById(R.id.edID);
         edPW = findViewById(R.id.edPW);
@@ -80,53 +92,36 @@ public class MainActivity extends AppCompatActivity {
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(MainActivity.this, MainPage.class);
-                startActivity(intent);
 
+                String id = edID.getText().toString();
+                String pw = edPW.getText().toString();
+                email = id;
 
-//                String id, pw;
-//                id = edID.getText().toString();
-//                email = id;
-//                pw = edPW.getText().toString();
-//
-//                if (id.length() == 0 || pw.length() == 0) {
-//                    AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-//                    AlertDialog dialog = builder.setMessage("아이디와 비밀번호를 입력해주세요").setNegativeButton("확인", null).create();
-//                    dialog.show();
-//                } else {
-//                    Response.Listener rListener = new Response.Listener<String>() {
-//                        @Override
-//                        public void onResponse(String response) {
-//                            try {
-//                                JSONObject jResponse = new JSONObject(response);
-//                                String existID = jResponse.getString("nickname");
-//                                nickname = existID;
-//                                Log.d("nickname : ", nickname);
-//
-//                                if ((existID != "null")&&((edPW.getText().toString().equals("0")))) {
-//                                    Intent intent = new Intent(MainActivity.this, MainPage.class);
-//                                    startActivity(intent);
-//
-//                                } else {
-//                                    AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
-//                                    AlertDialog dialog = builder.setMessage("아이디 또는 비밀번호가 존재하지 않습니다.").setNegativeButton("확인", null).create();
-//                                    dialog.show();
-//                                }
-//                            } catch (Exception e) {
-//                                Log.d("mytest", e.toString());
-//                            }
-//                        }
-//                    };
-//                    UserValidity vRequest = new UserValidity(id, pw, rListener);
-//                    RequestQueue queue = Volley.newRequestQueue(MainActivity.this);
-//                    queue.add(vRequest);
-//
-//                }
-//                edID.setText("");
-//                edPW.setText("");
+                if (id.length() == 0 || pw.length() == 0) {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+                    AlertDialog dialog = builder.setMessage("아이디와 비밀번호를 입력해주세요").setNegativeButton("확인", null).create();
+                    dialog.show();
+                } else {
+                    mFirebaseAuth.signInWithEmailAndPassword(id,pw).addOnCompleteListener(MainActivity.this, new OnCompleteListener<AuthResult>() {
+                        @Override
+                        public void onComplete(@NonNull Task<AuthResult> task) {
+                            if(task.isSuccessful()){
+                                //로그인 성공!!
+                                Intent intent = new Intent(MainActivity.this, MainPage.class);
+                                startActivity(intent);
+                                finish(); // 현재 액티비티 파괴
+                            }else{
+                                AlertDialog.Builder builder = new AlertDialog.Builder(MainActivity.this);
+                                AlertDialog dialog = builder.setMessage("아이디 또는 비밀번호가 존재하지 않습니다.").setNegativeButton("확인", null).create();
+                                dialog.show();
+                            }
+                        }
+                    });
+                }
+                edID.setText("");
+                edPW.setText("");
             }
         });
-
 
         login_kakao = findViewById(R.id.btn_kakaoLogin);
 
