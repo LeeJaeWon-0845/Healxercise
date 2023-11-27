@@ -83,7 +83,7 @@ public class welcome extends AppCompatActivity {
                         }
                     }, 1000);
                     inHeight.setEnabled(true);
-                    inHeight.setEnabled(true);
+                    inWeight.setEnabled(true);
                     inGender.setEnabled(true);
                 }
             }
