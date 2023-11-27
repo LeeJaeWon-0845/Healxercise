@@ -17,6 +17,11 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
 import java.util.ArrayList;
 
 public class ChallengeDialog extends AppCompatActivity {
@@ -26,6 +31,8 @@ public class ChallengeDialog extends AppCompatActivity {
     private Context context;
 
     private Button startChallengeBtn;
+    private FirebaseAuth mFirebaseAuth; //파이어베이스 인증
+    private DatabaseReference mDatabaseRef; //실시간
 
     public void onResume() {
         super.onResume();
@@ -35,6 +42,9 @@ public class ChallengeDialog extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.challeng_dalog);
+
+        mFirebaseAuth = FirebaseAuth.getInstance();
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
 
 
         //Button startchall = findViewById(R.id.startchall);
@@ -56,6 +66,7 @@ public class ChallengeDialog extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 changeBackground(Linear_situp);
+                ChallengeFragment.challType = 1;
             }
         });
 
@@ -63,12 +74,14 @@ public class ChallengeDialog extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 changeBackground(Linear_squat);
+                ChallengeFragment.challType = 2;
             }
         });
         Linear_pushup.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 changeBackground(Linear_pushup);
+                ChallengeFragment.challType = 3;
             }
         });
 
@@ -77,10 +90,13 @@ public class ChallengeDialog extends AppCompatActivity {
             public void onCheckedChanged(RadioGroup group, int checkedId) {
                 if (checkedId == R.id.daysoption1) {
                     Toast.makeText(getApplicationContext(), "7일 선택", Toast.LENGTH_SHORT).show();
+                    ChallengeFragment.challDate = 7;
                 } else if (checkedId == R.id.daysoption2) {
                     Toast.makeText(getApplicationContext(), "30일 선택", Toast.LENGTH_SHORT).show();
+                    ChallengeFragment.challDate = 30;
                 } else if (checkedId == R.id.daysoption3) {
                     Toast.makeText(getApplicationContext(), "100일 선택", Toast.LENGTH_SHORT).show();
+                    ChallengeFragment.challDate = 100;
                 }
             }
         });
@@ -95,9 +111,21 @@ public class ChallengeDialog extends AppCompatActivity {
                 // 다이얼로그 창닫기
             }
         });*/
+        String u_nickname = "jaewon";
         startChallengeBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                FirebaseUser user = mFirebaseAuth.getCurrentUser();
+
+                UserChallenge account = new UserChallenge();
+                account.setNickname(u_nickname);
+                account.setChallType(ChallengeFragment.challType);
+                account.setCurrentCount(0);
+                account.setProgressDate(0);
+                account.setTotalDate(ChallengeFragment.challDate);
+
+                // setValue : db에 insert
+                mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").setValue(account);
                 finish();
             }
         });

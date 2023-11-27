@@ -9,11 +9,12 @@
         android:id="@+id/toolbar"
         layout="@layout/toolbar_mypage" />
     <ImageView
+        android:id="@+id/challImg"
         android:layout_width="match_parent"
         android:layout_height="200dp"
         android:layout_gravity="center"
         android:layout_marginTop="20dp"
-        android:src="@drawable/pushups" />
+        android:src="@drawable/wimg" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -69,6 +70,7 @@
                     android:dividerHeight="0dp"/>
 
                 <Button
+                    android:id="@+id/giveUpChall"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="end"
