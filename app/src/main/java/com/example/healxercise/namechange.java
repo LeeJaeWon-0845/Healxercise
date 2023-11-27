@@ -16,6 +16,11 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserProfileChangeRequest;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -24,10 +29,14 @@ import com.google.firebase.database.ValueEventListener;
 
 public class namechange extends AppCompatActivity {
     private DatabaseReference mDatabaseRef;
+    private FirebaseAuth auth;
     int check = 3;
+
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
         setContentView(R.layout.namechange);
+
+        auth = FirebaseAuth.getInstance();
 
         mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
 
@@ -44,13 +53,12 @@ public class namechange extends AppCompatActivity {
         doublecheck.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                SignUp.userNickname =  newname.getText().toString();
+                SignUp.userNickname = newname.getText().toString();
 
                 if (SignUp.userNickname.equals("")) {
                     Toast toast = Toast.makeText(namechange.this, "닉네임을 입력하세요", Toast.LENGTH_LONG);
                     toast.show();
-                }
-                else {
+                } else {
                     mDatabaseRef.child("UserAccount").child(newname.getText().toString()).child("nickname").addListenerForSingleValueEvent(new ValueEventListener() {
                         @Override
                         public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -81,7 +89,7 @@ public class namechange extends AppCompatActivity {
             public void onClick(View v) {
                 if (newname.getText().toString() == null || newname.getText().toString().equals("")) {
                     Toast.makeText(namechange.this, "닉네임을 입력해주세요", Toast.LENGTH_SHORT).show();
-                }  else if (check== 1 || check == 3 ) {
+                } else if (check == 1 || check == 3) {
                     Toast.makeText(namechange.this, "닉네임 중복 검사를 해주세요", Toast.LENGTH_SHORT).show();
                 } else {
                     AlertDialog.Builder dlg = new AlertDialog.Builder(namechange.this);
@@ -89,15 +97,29 @@ public class namechange extends AppCompatActivity {
                     dlg.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            String currentNickname = "123"; // 현재 사용자의 닉네임 가져오기
+                            FirebaseUser user = auth.getCurrentUser();
                             String newNickname = newname.getText().toString();
 
-                            mDatabaseRef.child("UserAccount").child(currentNickname).child("nickname").setValue(newNickname);
+                            UserProfileChangeRequest nicknameupdates = new UserProfileChangeRequest.Builder().setDisplayName(newNickname).build();
 
-                            finish();
+                            if (user != null) {
+                                user.updateProfile(nicknameupdates).addOnCompleteListener(new OnCompleteListener<Void>() {
+                                    @Override
+                                    public void onComplete(@NonNull Task<Void> task) {
+                                        Log.d("Debug", "Firebase 작업 완료");
+                                        if (task.isSuccessful()) {
+                                            Toast.makeText(getApplicationContext(), newNickname + "닉네임이 변경되었습니다.", Toast.LENGTH_SHORT).show();
+                                        } else {
+                                            Toast.makeText(getApplicationContext(), "닉네임이 변경에 실패했습니다.", Toast.LENGTH_SHORT).show();
+                                        }
+                                    }
+                                });
+                            }
+                                //mDatabaseRef.child("UserAccount").child(currentNickname).child("nickname").setValue(newNickname);
+                                finish();
                         }
                     });
-                    dlg.setNegativeButton("취소",null);
+                    dlg.setNegativeButton("취소", null);
                     dlg.show();
                 }
             }

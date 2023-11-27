@@ -17,16 +17,19 @@
         android:layout_gravity="center_vertical"
         android:src="@drawable/logo_healxercise"/>
 
-    <Button
+    <TextView
         android:id="@+id/toolbar_nickname"
-        android:layout_width="wrap_content"
+        android:layout_width="80dp"
         android:layout_height="35dp"
         android:layout_gravity="end"
         android:layout_marginVertical="10dp"
         android:layout_marginEnd="25dp"
-        android:background="@drawable/white"
+        android:padding="5dp"
+        android:background="@drawable/chart_btn2"
         android:text="1234님"
         android:textSize="18dp"
         android:textStyle="bold"
-        android:textColor="@color/black" />
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        tools:ignore="RtlCompat" />
 </androidx.appcompat.widget.Toolbar>

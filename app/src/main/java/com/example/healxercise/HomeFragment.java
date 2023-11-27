@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -20,6 +21,7 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -33,6 +35,15 @@ import com.github.mikephil.charting.components.YAxis;
 import com.github.mikephil.charting.data.Entry;
 import com.github.mikephil.charting.data.LineData;
 import com.github.mikephil.charting.data.LineDataSet;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -40,6 +51,8 @@ import java.util.List;
 public class HomeFragment extends Fragment {
     private LineChart lineChart;
     private LinearLayout ClickedLayout;
+
+    private DatabaseReference databaseReference;
 
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -67,6 +80,42 @@ public class HomeFragment extends Fragment {
 //        itemAdapter = new ItemAdapter(images);
 //
 //        viewPager2.setAdapter(itemAdapter);
+
+        TextView nicktoolbar = getActivity().findViewById(R.id.toolbar_title);
+
+        FirebaseAuth mAuth = FirebaseAuth.getInstance();
+        FirebaseUser currentUser = mAuth.getCurrentUser();
+
+        String uid;
+        if (currentUser != null) {
+            uid = currentUser.getUid();
+
+            DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference("UserAccount").child(uid);
+
+            databaseReference.addListenerForSingleValueEvent(new ValueEventListener() {
+                @Override
+                public void onDataChange(@NonNull DataSnapshot snapshot) {
+                    if (snapshot.exists()) {
+
+                        String email = snapshot.child("email").getValue(String.class);
+                        String password = snapshot.child("password").getValue(String.class);
+
+                        nicktoolbar.setText(email);
+
+                        Log.e("HomeFragment", "Email: " + email);
+                    } else {
+                        Log.e("HomeFragment", "Data snapshot does not exist for UID: " + uid);
+                    }
+                }
+
+                @Override
+                public void onCancelled(@NonNull DatabaseError error) {
+                    Log.e("HomeFragment", "Error getting data", error.toException());
+                }
+            });
+        } else {
+            Log.e("HomeFragment", "Current user is null");
+        }
 
         lineChart = (LineChart) view.findViewById(R.id.chart);
 
