@@ -43,12 +43,14 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         TextView title = view.findViewById(R.id.toolbar_title);
 
         title.setText("챌린지");
+        Intent intent = new Intent(getContext(),ChallengeDialog.class);
+        startActivity(intent);
 
-        dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog, null);
-        AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());
-        dlg.setView(dialogView);
-        dlg.setPositiveButton("확인", null);
-        dlg.show();
+//        dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog, null);
+//        AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());
+//        dlg.setView(dialogView);
+//        dlg.setPositiveButton("확인", null);
+//        dlg.show();
 
 //        getSupportActionBar().setDisplayHomeAsUpEnabled(true); //툴바 뒤로가기
 

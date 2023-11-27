@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-<!--    <style name="Theme.Healxercise" parent="Theme.MaterialComponents.DayNight.DarkActionBar">-->
+    <!--    <style name="Theme.Healxercise" parent="Theme.MaterialComponents.DayNight.DarkActionBar">-->
     <style name="Theme.Healxercise" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Primary brand color. -->
         <item name="colorPrimary">#2196F3</item>
@@ -13,7 +13,7 @@
         <!-- Status bar color. -->
         <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
         <!-- Customize your theme here. -->
-<!--        <item name="toolbarStyle">@style/CustomToolBar</item>-->
+        <!--        <item name="toolbarStyle">@style/CustomToolBar</item>-->
         <item name="android:textViewStyle">@style/customTextViewFontStyle</item>
         <item name="android:buttonStyle">@style/customButtonFontStyle</item>
         <item name="android:editTextStyle">@style/customEditTextFontStyle</item>
@@ -25,10 +25,22 @@
     <style name="Theme.App.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/white</item>
         <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_healxer_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.Healxercise</item>  # Required.
+        <item name="postSplashScreenTheme">@style/Theme.Healxercise</item>
+        # Required.
     </style>
-<!--    <style name="CustomToolBar" parent="@style/Widget.AppCompat.Toolbar">-->
-<!--        <item name="titleTextColor">@color/black</item>-->
-<!--        <item name="android:elevation">0dp</item>-->
-<!--    </style>-->
+
+    <style name="Transparent" parent="@style/Theme.AppCompat"> <!--Titlebar 없애는 옵션 true : Titlebar x false : Titlebar o -->
+        <item name="windowNoTitle">false</item> <!-- 투명정도를 나타내는 색-->
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation
+        </item> <!-- android:backgroundDimEnabled true - 반투명 검정 / false - 완전 투명 -->
+        <item name="android:backgroundDimEnabled">true</item>
+    </style>
+
+    <!--    <style name="CustomToolBar" parent="@style/Widget.AppCompat.Toolbar">-->
+    <!--        <item name="titleTextColor">@color/black</item>-->
+    <!--        <item name="android:elevation">0dp</item>-->
+    <!--    </style>-->
 </resources>

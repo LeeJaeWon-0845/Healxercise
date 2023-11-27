@@ -139,6 +139,9 @@
             android:label="진행중인 챌린지" />
         <activity android:name=".Sensorchall"
             android:label="진행중인 챌린지" />
+        <activity android:name=".ChallengeDialog"
+            android:theme="@style/Transparent"
+            />
         <activity android:name=".welcome"
             android:label="가입 후 정보 입력 페이지" />
         <activity android:name=".mychallenge"

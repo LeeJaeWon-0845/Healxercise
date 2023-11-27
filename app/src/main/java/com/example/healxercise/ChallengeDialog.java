@@ -25,6 +25,7 @@ public class ChallengeDialog extends AppCompatActivity {
 
     private Context context;
 
+    private Button startChallengeBtn;
 
     public void onResume() {
         super.onResume();
@@ -43,6 +44,8 @@ public class ChallengeDialog extends AppCompatActivity {
 
         RadioGroup radioGroupOptions = findViewById(R.id.radioGroupOptions);
         RadioButton daysoption1 = findViewById(R.id.daysoption1);
+
+        Button startChallengeBtn = findViewById(R.id.startchall);
 
         daysoption1.setChecked(true);
 
@@ -92,6 +95,12 @@ public class ChallengeDialog extends AppCompatActivity {
                 // 다이얼로그 창닫기
             }
         });*/
+        startChallengeBtn.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                finish();
+            }
+        });
 
     }
 
