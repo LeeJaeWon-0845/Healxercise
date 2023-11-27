@@ -142,6 +142,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                             @Override
                             public void onSuccess(Void aVoid) {
                                 Toast.makeText(getContext(), "챌린지 포기", Toast.LENGTH_SHORT).show();
+                                HomeFragment homeFragment = new HomeFragment(); // HomeFragment는 실제 프래그먼트 클래스명으로 변경해야 합니다.
+                                getActivity().getSupportFragmentManager().beginTransaction().replace(container.getId(), homeFragment).commit();
 
                             }
                         }).addOnFailureListener(new OnFailureListener() {
