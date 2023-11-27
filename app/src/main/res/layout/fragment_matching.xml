@@ -41,29 +41,29 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/matchingView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
         <devs.mulham.horizontalcalendar.HorizontalCalendarView
             android:id="@+id/matchCalView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
             android:background="@color/white"
             app:selectorColor="?colorPrimary"
             app:textColorNormal="@color/black"
             app:textColorSelected="?colorPrimary" />
-        </LinearLayout>
 
         <ListView
             android:id="@+id/listview"
             android:layout_width="match_parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/matchCalView"
             android:layout_height="530dp"
             android:layout_marginTop="10dp"
             android:divider="@null"
@@ -73,15 +73,15 @@
             android:id="@+id/addButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginVertical="10dp"
-            android:layout_marginEnd="30dp"
-            android:layout_gravity="end"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_margin="10dp"
             android:backgroundTint="?colorPrimary"
             android:src="@drawable/baseline_add_24" />
 
-    </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <LinearLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/randomMatchingView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -97,5 +97,16 @@
             map:cameraTargetLng="126.925"
             map:cameraZoom="15" />
 
-    </LinearLayout>
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/currLocButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            android:layout_marginRight="10dp"
+            android:layout_marginBottom="100dp"
+            android:backgroundTint="?colorPrimary"
+            android:src="@drawable/baseline_location_on_white_24" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </LinearLayout>

@@ -2,11 +2,17 @@ package com.example.healxercise;
 
 import static android.content.Context.MODE_PRIVATE;
 
+import static androidx.core.content.ContextCompat.getSystemService;
+
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.location.Location;
+import android.location.LocationManager;
+import android.location.LocationRequest;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,19 +28,25 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
+import com.google.android.gms.maps.CameraUpdate;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.MapFragment;
 import com.google.android.gms.maps.OnMapReadyCallback;
 import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
+import com.google.android.gms.maps.model.CameraPosition;
 import com.google.android.gms.maps.model.GroundOverlayOptions;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.Calendar;
+import java.util.Locale;
 import java.util.Map;
 
 import devs.mulham.horizontalcalendar.HorizontalCalendar;
@@ -64,10 +76,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     private GoogleMap mMap;
 
     Button selectMatchButton, randomMatchButton; //매치 선택 버튼
-
-    LinearLayout matchingView, randomMatchingView;
-
-    FloatingActionButton meetCreate; //매치 생성 버튼
+    ConstraintLayout matchingView, randomMatchingView;
+    FloatingActionButton meetCreate, currLoc; //매치 생성 버튼, 현재 위치 버튼
     public static ListView listView; //매치 리스트
     public static MatchingFragment fragment;
     int year, month, day;
@@ -96,7 +106,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         }
 
         //지도 프래그먼트를 바인딩
-//        matchMap = getChildFragmentManager().findFragmentById(R.id.matchMap);
+        //matchMap = getChildFragmentManager().findFragmentById(R.id.matchMap);
         //this.mypageFragment.getChildFragmentManager().beginTransaction().hide(matchMap).commit();
 
         //어댑터에 아이템 적용
@@ -109,16 +119,16 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                 "2023/10/25", "18:00", "20", "러닝", "상"));
         adapter.addItem(new MatchingListItem("양화대교 5KM 러닝", "서울틀별시 영등포구 양화동 1-43",
                 "2023/10/25", "18:00", "20", "러닝", "하"));
-
     }
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_matching, container, false);
 
         ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, MODE_PRIVATE);
-
         MapFragment mapFragment = (MapFragment) getActivity().getFragmentManager().findFragmentById(R.id.randomMap);
         mapFragment.getMapAsync(this);
+
 
         //바인딩 선언
         meetCreate = view.findViewById(R.id.addButton);
@@ -126,6 +136,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         randomMatchButton = view.findViewById(R.id.randomMatchButton);
         matchingView = view.findViewById(R.id.matchingView);
         randomMatchingView = view.findViewById(R.id.randomMatchingView);
+        currLoc = view.findViewById(R.id.currLocButton);
 
         selectMatchButton.setOnClickListener(button -> {
             matchingView.setVisibility(View.VISIBLE);
@@ -136,6 +147,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             matchingView.setVisibility(View.GONE);
             randomMatchingView.setVisibility(View.VISIBLE);
         });
+
         listView = view.findViewById(R.id.listview);
         listView.setAdapter(adapter);
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
@@ -186,6 +198,13 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             }
         });
 
+        currLoc.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                //TODO. 현재 위치를 추적하는 버튼
+            }
+        });
+
         return view;
     }
 
@@ -195,5 +214,25 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         LatLng location = new LatLng(37.584, 126.925);
         mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location, 15));
         mMap.getUiSettings().setZoomControlsEnabled(true);
+
+        FusedLocationProviderClient mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this.getContext());
+
+        //현재위치 핸들링을 위한 동적 권한 수락 요청
+        if(ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED){
+            ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION},MODE_PRIVATE);
+        } else {
+            mMap.setMyLocationEnabled(true);
+            mMap.getUiSettings().setMyLocationButtonEnabled(true);
+            Log.d("D:", "됨");
+        }
+
+        mFusedLocationClient.getLastLocation().addOnSuccessListener(this.getActivity(), new OnSuccessListener<Location>() {
+            @Override
+            public void onSuccess(Location location) {
+                Double wayLatitude = location.getLatitude();
+                Double wayLongitude = location.getLongitude();
+                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(location.getLatitude(), location.getLongitude()), 15));
+            }
+        });
     }
 }
