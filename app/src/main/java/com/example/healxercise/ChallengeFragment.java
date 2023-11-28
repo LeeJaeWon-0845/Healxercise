@@ -263,6 +263,12 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
             holder.textView.setText(item.getDay() + "일차");
             holder.circleProgressBar.setProgress(item.getProgress());
 
+            if (position != progressDate) {
+                // 비활성화를 수행하는 코드
+                row.setEnabled(false);
+                row.setOnClickListener(null);  // 클릭 이벤트 비활성화
+            }
+
             return row;
         }
 
