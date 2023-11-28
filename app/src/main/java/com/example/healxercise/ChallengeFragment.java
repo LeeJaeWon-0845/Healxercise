@@ -43,6 +43,9 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     public static int challDate = 7;
     public static int challType = 1;
 
+    public static int proximityCount;
+    public static int progressDate;
+
     String u_nickname = "jaewon";
 
     ImageView challImg;
@@ -70,6 +73,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                 if (value != null) {
                     challType = value.getChallType();
                     challDate = value.getTotalDate();
+                    proximityCount = value.getCurrentCount();
+                    progressDate = value.getProgressDate();
                 } else {
                     Intent intent = new Intent(getContext(), ChallengeDialog.class);
                     startActivity(intent);
@@ -82,6 +87,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                 Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
             }
         });
+
     }
 
     @Override
@@ -96,8 +102,23 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         }
         data.clear();
 
-        data.add(new mydata(1,10));
-        data.add(new mydata(2,40));
+        for (int i = 0; i < challDate; i++) {
+            // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
+            if (i < progressDate){
+                data.add(new mydata(i + 1, 100));
+            }
+            else if(i == progressDate){
+                data.add(new mydata(i + 1, proximityCount));
+            }
+            else{
+                data.add(new mydata(i + 1, 0));
+            }
+
+        }
+        adapter.notifyDataSetChanged();
+        setListViewHeightBasedOnChildren(listView);
+        //        data.add(new mydata(1,10));
+//        data.add(new mydata(2,40));
 
 
 //        for (int i = 0; i < challDate; i++) {
@@ -105,8 +126,6 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 //        }
 //        adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
 //        listView.setAdapter(adapter);
-        adapter.notifyDataSetChanged();
-        setListViewHeightBasedOnChildren(listView);
     }
 
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -130,10 +149,10 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         listView = view.findViewById(R.id.chall_list);
         data = new ArrayList<>();
 
-        for (int i = 0; i < challDate; i++) {
-            // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
-            data.add(new mydata(i+1,0));
-        }
+//        for (int i = 0; i < challDate; i++) {
+//            // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
+//            data.add(new mydata(i+1,0));
+//        }
 
         adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
         listView.setAdapter(adapter);
@@ -154,15 +173,6 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 //        adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
 //        listView.setAdapter(adapter);
 //        setListViewHeightBasedOnChildren(listView);
-
-//        data.add("1일차");
-//        data.add("2일차");
-//        data.add("3일차");
-//        data.add("4일차");
-//        data.add("5일차");
-//        data.add("6일차");
-//        data.add("7일차");
-//        data.add("8일차");
 
 
         giveUpChall.setOnClickListener(new View.OnClickListener() {
@@ -260,14 +270,6 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         }
     }
 
-
-    //    public boolean onOptionsItemSelected(MenuItem item) {
-//        switch (item.getItemId()) {
-//            case android.R.id.home :
-//                finish();
-//        }
-//        return super.onOptionsItemSelected(item);
-//    }
     public static void setListViewHeightBasedOnChildren(ListView listView) {
         ListAdapter listAdapter = listView.getAdapter();
         if (listAdapter == null) {
@@ -287,6 +289,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         listView.setLayoutParams(params);
         listView.requestLayout();
     }
+
     public class mydata {
         private int day;
         private int progress;

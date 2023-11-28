@@ -146,6 +146,7 @@ public class Sensorchall extends AppCompatActivity {
             public void onClick(View view) {
                 valueRef.child("currentCount").setValue(proximityCount);
                 if (proximityCount == 100) {
+                    valueRef.child("currentCount").setValue(0);
                     valueRef.child("progressDate").setValue(++progressDate);
                 }
                 finish();
