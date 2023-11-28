@@ -43,10 +43,12 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     public static int challDate = 7;
     public static int challType = 1;
 
+    String u_nickname = "jaewon";
+
     ImageView challImg;
     ListView listView;
     CustomAdapter adapter;
-    ArrayList<String> data;
+    ArrayList<mydata> data;
 
     Button giveUpChall;
 
@@ -56,7 +58,30 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
     public void onAttach(Context context) {
         super.onAttach(context);
+//        challDate = 7;
+//        challType = 1;
         chal = (AppCompatActivity) context;
+        mFirebaseAuth = FirebaseAuth.getInstance();
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
+        mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                UserChallenge value = snapshot.getValue(UserChallenge.class);
+                if (value != null) {
+                    challType = value.getChallType();
+                    challDate = value.getTotalDate();
+                } else {
+                    Intent intent = new Intent(getContext(), ChallengeDialog.class);
+                    startActivity(intent);
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+                // 디비를 가져오던중 에러 발생 시
+                Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
+            }
+        });
     }
 
     @Override
@@ -70,11 +95,17 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
             challImg.setImageResource(R.drawable.pushups);
         }
         data.clear();
-        for (int i = 0; i < challDate; i++) {
-            data.add((i + 1) + "일차");
-        }
-        adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
-        listView.setAdapter(adapter);
+
+        data.add(new mydata(1,10));
+        data.add(new mydata(2,40));
+
+
+//        for (int i = 0; i < challDate; i++) {
+//            data.add((i + 1) + "일차");
+//        }
+//        adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
+//        listView.setAdapter(adapter);
+        adapter.notifyDataSetChanged();
         setListViewHeightBasedOnChildren(listView);
     }
 
@@ -85,8 +116,6 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         challImg = view.findViewById(R.id.challImg);
 
         giveUpChall = view.findViewById(R.id.giveUpChall);
-        mFirebaseAuth = FirebaseAuth.getInstance();
-        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
 
         title.setText("챌린지");
 
@@ -101,6 +130,31 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         listView = view.findViewById(R.id.chall_list);
         data = new ArrayList<>();
 
+        for (int i = 0; i < challDate; i++) {
+            // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
+            data.add(new mydata(i+1,0));
+        }
+
+        adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
+        listView.setAdapter(adapter);
+        setListViewHeightBasedOnChildren(listView);
+
+
+//        if (challType == 1) {
+//            challImg.setImageResource(R.drawable.situps);
+//        } else if (challType == 2) {
+//            challImg.setImageResource(R.drawable.squats);
+//        } else if (challType == 3) {
+//            challImg.setImageResource(R.drawable.pushups);
+//        }
+//        data.clear();
+//        for (int i = 0; i < challDate; i++) {
+//            data.add((i + 1) + "일차");
+//        }
+//        adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
+//        listView.setAdapter(adapter);
+//        setListViewHeightBasedOnChildren(listView);
+
 //        data.add("1일차");
 //        data.add("2일차");
 //        data.add("3일차");
@@ -109,26 +163,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 //        data.add("6일차");
 //        data.add("7일차");
 //        data.add("8일차");
-        String u_nickname = "jaewon";
-        mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").child("challType").addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                Integer value = snapshot.getValue(Integer.class);
-                if (value != null) {
-                    //값이 있으면
-                    // 값 가져오기
-                } else {
-                    Intent intent = new Intent(getContext(), ChallengeDialog.class);
-                    startActivity(intent);
-                }
-            }
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-                // 디비를 가져오던중 에러 발생 시
-                Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
-            }
-        });
+
         giveUpChall.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -181,12 +217,12 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         return String.format(DEFAULT_PATTERN, (int) ((float) progress / (float) max * 100));
     }
 
-    public class CustomAdapter extends ArrayAdapter<String> {
+    public class CustomAdapter extends ArrayAdapter<mydata> {
         private Context context;
         private int layoutResourceId;
-        private ArrayList<String> data;
+        private ArrayList<mydata> data;
 
-        public CustomAdapter(Context context, int layoutResourceId, ArrayList<String> data) {
+        public CustomAdapter(Context context, int layoutResourceId, ArrayList<mydata> data) {
             super(context, layoutResourceId, data);
             this.context = context;
             this.layoutResourceId = layoutResourceId;
@@ -211,9 +247,9 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                 holder = (CustomAdapter.ViewHolder) row.getTag();
             }
 
-            String item = data.get(position);
-            holder.textView.setText(item);
-            holder.circleProgressBar.setProgress(0);
+            mydata item = data.get(position);
+            holder.textView.setText(item.getDay() + "일차");
+            holder.circleProgressBar.setProgress(item.getProgress());
 
             return row;
         }
@@ -223,6 +259,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
             CircleProgressBar circleProgressBar;
         }
     }
+
 
     //    public boolean onOptionsItemSelected(MenuItem item) {
 //        switch (item.getItemId()) {
@@ -250,6 +287,25 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         listView.setLayoutParams(params);
         listView.requestLayout();
     }
+    public class mydata {
+        private int day;
+        private int progress;
 
+        public mydata(int day, int progress) {
+            this.day = day;
+            this.progress = progress;
+        }
 
+        public int getDay() {
+            return day;
+        }
+
+        public int getProgress() {
+            return progress;
+        }
+
+        public void setProgress(int progress) {
+            this.progress = progress;
+        }
+    }
 }
