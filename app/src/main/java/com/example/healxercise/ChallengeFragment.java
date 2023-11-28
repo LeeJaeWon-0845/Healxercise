@@ -49,6 +49,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     String u_nickname = "jaewon";
 
     ImageView challImg;
+    TextView currentDateTV;
     ListView listView;
     CustomAdapter adapter;
     ArrayList<mydata> data;
@@ -87,6 +88,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                 Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
             }
         });
+
+
 
     }
 
@@ -130,11 +133,14 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         View view = inflater.inflate(R.layout.fragment_challenge, container, false);
 
         TextView title = view.findViewById(R.id.toolbar_title);
+
+        currentDateTV = view.findViewById(R.id.currentDateTV);
         challImg = view.findViewById(R.id.challImg);
 
         giveUpChall = view.findViewById(R.id.giveUpChall);
 
         title.setText("챌린지");
+        currentDateTV.setText((progressDate+1)+"일차");
 
 //        dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog, null);
 //        AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());

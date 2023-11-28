@@ -39,18 +39,23 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
             <TextView
-                android:layout_width="wrap_content"
+                android:id="@+id/currentDateTV"
+                android:layout_width="60dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="15dp"
+                android:textSize="17dp"
                 android:text="1일차"
+                android:textStyle="bold"
                 android:textColor="@color/black" />
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="250dp"
-                android:layout_marginTop="20dp"
+                android:layout_marginStart="230dp"
+                android:layout_marginTop="15dp"
+                android:textSize="17dp"
                 android:text="0 %"
+                android:textStyle="bold"
                 android:textColor="@color/black" />
         </LinearLayout>
         <ScrollView
