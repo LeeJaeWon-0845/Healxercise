@@ -13,6 +13,7 @@ import android.location.LocationManager;
 import android.location.LocationRequest;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.InflateException;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -44,8 +45,12 @@ import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
@@ -70,6 +75,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     private String mParam1;
     private String mParam2;
 
+    static View view;
+
     public static MatchingListItemAdapter adapter;
 
     public static MypageFragment mypageFragment;
@@ -78,10 +85,13 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     Button selectMatchButton, randomMatchButton; //매치 선택 버튼
     ConstraintLayout matchingView, randomMatchingView;
     FloatingActionButton meetCreate, currLoc; //매치 생성 버튼, 현재 위치 버튼
+    HorizontalCalendar horizontalCalendar;
     public static ListView listView; //매치 리스트
     public static MatchingFragment fragment;
     int year, month, day;
 
+    private FirebaseDatabase mFirebaseDB = FirebaseDatabase.getInstance(); //파이어베이스 DB
+    private DatabaseReference mDatabaseRef = mFirebaseDB.getReference();//실시간
     public MatchingFragment(MypageFragment mypageFragment) {
         // Required empty public constructor
         this.mypageFragment = mypageFragment;
@@ -123,12 +133,15 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_matching, container, false);
+        try {
+            view = inflater.inflate(R.layout.fragment_matching, container, false);
+        }catch (InflateException e){
+            // 구글맵 View가 이미 inflate되어 있는 상태이므로, 에러를 무시합니다.
+        }
 
         ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, MODE_PRIVATE);
         MapFragment mapFragment = (MapFragment) getActivity().getFragmentManager().findFragmentById(R.id.randomMap);
         mapFragment.getMapAsync(this);
-
 
         //바인딩 선언
         meetCreate = view.findViewById(R.id.addButton);
@@ -171,24 +184,26 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         Calendar endDate = Calendar.getInstance();
         endDate.add(Calendar.MONTH,1);
 
-        HorizontalCalendar horizontalCalendar = new HorizontalCalendar.Builder( view.getRootView(), R.id.matchCalView)
-                .range(startDate, endDate)
-                .datesNumberOnScreen(7)
-                .build();
+        // Check if horizontalCalendar is already initialized
+        if (horizontalCalendar != null) {
+            horizontalCalendar.goToday(false);
+        } else {
+            // Create a new HorizontalCalendar
+            horizontalCalendar = new HorizontalCalendar.Builder(view.getRootView(), R.id.matchCalView)
+                    .range(startDate, endDate)
+                    .datesNumberOnScreen(7)
+                    .build();
 
-        year = startDate.get(Calendar.YEAR);
-        month = startDate.get(Calendar.MONTH)+2;
-        day = startDate.get(Calendar.DAY_OF_MONTH);
+            horizontalCalendar.setCalendarListener(new HorizontalCalendarListener() {
+                @Override
+                public void onDateSelected(Calendar date, int position) {
+                    year = date.get(Calendar.YEAR);
+                    month = date.get(Calendar.MONTH) + 1;
+                    day = date.get(Calendar.DAY_OF_MONTH);
+                }
+            });
+        }
 
-        horizontalCalendar.setCalendarListener(new HorizontalCalendarListener() {
-            @Override
-            public void onDateSelected(Calendar date, int position) {
-
-                year = date.get(Calendar.YEAR);
-                month = date.get(Calendar.MONTH)+1;
-                day = date.get(Calendar.DAY_OF_MONTH);
-            }
-        });
 
         meetCreate.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -202,19 +217,16 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             @Override
             public void onClick(View view) {
                 //TODO. 현재 위치를 추적하는 버튼
+
             }
         });
-
         return view;
     }
 
     @Override
     public void onMapReady(@NonNull GoogleMap googleMap) {
         mMap = googleMap;
-        LatLng location = new LatLng(37.584, 126.925);
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location, 15));
         mMap.getUiSettings().setZoomControlsEnabled(true);
-
         FusedLocationProviderClient mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this.getContext());
 
         //현재위치 핸들링을 위한 동적 권한 수락 요청
@@ -223,16 +235,89 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         } else {
             mMap.setMyLocationEnabled(true);
             mMap.getUiSettings().setMyLocationButtonEnabled(true);
-            Log.d("D:", "됨");
         }
 
         mFusedLocationClient.getLastLocation().addOnSuccessListener(this.getActivity(), new OnSuccessListener<Location>() {
             @Override
             public void onSuccess(Location location) {
-                Double wayLatitude = location.getLatitude();
-                Double wayLongitude = location.getLongitude();
-                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(location.getLatitude(), location.getLongitude()), 15));
+                if(location == null) {
+                    location.setLatitude(37.584);
+                    location.setLongitude(126.925);
+                }
+                else {
+                    Double wayLatitude = location.getLatitude();
+                    Double wayLongitude = location.getLongitude();
+
+                    //(37.584, 126.925);
+                    //(location.getLatitude(), location.getLongitude());
+                    mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(location.getLatitude(), location.getLongitude()), 15));
+                    saveLocation("Nickname", wayLatitude, wayLongitude);
+                }
             }
         });
+    }
+
+    public void saveLocation(String name, Double lat, Double lnt) {
+        UserLocation userLocation = new UserLocation(name, lat, lnt);
+        Log.d("value check", mDatabaseRef.child("Healxercise").child("Location").child(name).toString());
+        mDatabaseRef.child("Healxercise").child("Location").child(name).setValue(userLocation);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (view != null) {
+            ViewGroup parent = (ViewGroup) view.getParent();
+            if (parent != null) {
+                parent.removeView(view);
+            }
+        }
+    }
+}
+
+class UserLocation {
+    String name;
+    Double lantitude;
+    Double longitude;
+
+    public UserLocation() {} //생성자 메소드
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Double getLantitude() {
+        return lantitude;
+    }
+
+    public void setLantitude(Double lantitude) {
+        this.lantitude = lantitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public UserLocation(String name, Double lantitude, Double longitude) {
+        this.name = name;
+        this.lantitude = lantitude;
+        this.longitude = longitude;
+    }
+
+    public Map<String, Object> toMap() {
+        HashMap<String, Object> result = new HashMap<>();
+        result.put("name", name);
+        result.put("lantitude", lantitude);
+        result.put("longitude", longitude);
+
+        return result;
     }
 }
