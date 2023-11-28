@@ -50,6 +50,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
     ImageView challImg;
     TextView currentDateTV;
+    TextView currentProgressPer;
     ListView listView;
     CustomAdapter adapter;
     ArrayList<mydata> data;
@@ -135,12 +136,14 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         TextView title = view.findViewById(R.id.toolbar_title);
 
         currentDateTV = view.findViewById(R.id.currentDateTV);
+        currentProgressPer = view.findViewById(R.id.currentProgressPer);
         challImg = view.findViewById(R.id.challImg);
 
         giveUpChall = view.findViewById(R.id.giveUpChall);
 
         title.setText("챌린지");
         currentDateTV.setText((progressDate+1)+"일차");
+        currentProgressPer.setText(calProgressPer()+"%");
 
 //        dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog, null);
 //        AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());
@@ -324,5 +327,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         public void setProgress(int progress) {
             this.progress = progress;
         }
+    }
+    public Double calProgressPer(){
+        return (((100*progressDate)+proximityCount)*100)/(challDate*100.0);
     }
 }
