@@ -104,13 +104,11 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
         for (int i = 0; i < challDate; i++) {
             // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
-            if (i < progressDate){
+            if (i < progressDate) {
                 data.add(new mydata(i + 1, 100));
-            }
-            else if(i == progressDate){
+            } else if (i == progressDate) {
                 data.add(new mydata(i + 1, proximityCount));
-            }
-            else{
+            } else {
                 data.add(new mydata(i + 1, 0));
             }
 
@@ -215,6 +213,10 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                //포지션 및 id는 리스트뷰 순서를 나타냄 0부터
+                if (position != progressDate) {
+                    return;
+                }
                 Intent intent = new Intent(requireActivity(), Sensorchall.class);
                 startActivity(intent);
             }
