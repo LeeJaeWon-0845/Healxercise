@@ -81,7 +81,8 @@ public class HomeFragment extends Fragment {
 //
 //        viewPager2.setAdapter(itemAdapter);
 
-        TextView nicktoolbar = getActivity().findViewById(R.id.toolbar_title);
+        //TODO. 고치기
+        //TextView nicktoolbar = getActivity().findViewById(R.id.toolbar_title);
 
         FirebaseAuth mAuth = FirebaseAuth.getInstance();
         FirebaseUser currentUser = mAuth.getCurrentUser();
@@ -100,7 +101,8 @@ public class HomeFragment extends Fragment {
                         String email = snapshot.child("email").getValue(String.class);
                         String password = snapshot.child("password").getValue(String.class);
 
-                        nicktoolbar.setText(email);
+                        //TODO. 고치기
+                        //nicktoolbar.setText(email);
 
                         Log.e("HomeFragment", "Email: " + email);
                     } else {

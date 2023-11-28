@@ -13,6 +13,7 @@ import android.location.LocationManager;
 import android.location.LocationRequest;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.InflateException;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -74,6 +75,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     private String mParam1;
     private String mParam2;
 
+    static View view;
+
     public static MatchingListItemAdapter adapter;
 
     public static MypageFragment mypageFragment;
@@ -82,6 +85,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     Button selectMatchButton, randomMatchButton; //매치 선택 버튼
     ConstraintLayout matchingView, randomMatchingView;
     FloatingActionButton meetCreate, currLoc; //매치 생성 버튼, 현재 위치 버튼
+    HorizontalCalendar horizontalCalendar;
     public static ListView listView; //매치 리스트
     public static MatchingFragment fragment;
     int year, month, day;
@@ -129,13 +133,15 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_matching, container, false);
-
+        try {
+            view = inflater.inflate(R.layout.fragment_matching, container, false);
+        }catch (InflateException e){
+            // 구글맵 View가 이미 inflate되어 있는 상태이므로, 에러를 무시합니다.
+        }
 
         ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, MODE_PRIVATE);
         MapFragment mapFragment = (MapFragment) getActivity().getFragmentManager().findFragmentById(R.id.randomMap);
         mapFragment.getMapAsync(this);
-
 
         //바인딩 선언
         meetCreate = view.findViewById(R.id.addButton);
@@ -178,24 +184,26 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         Calendar endDate = Calendar.getInstance();
         endDate.add(Calendar.MONTH,1);
 
-        HorizontalCalendar horizontalCalendar = new HorizontalCalendar.Builder( view.getRootView(), R.id.matchCalView)
-                .range(startDate, endDate)
-                .datesNumberOnScreen(7)
-                .build();
+        // Check if horizontalCalendar is already initialized
+        if (horizontalCalendar != null) {
+            horizontalCalendar.goToday(false);
+        } else {
+            // Create a new HorizontalCalendar
+            horizontalCalendar = new HorizontalCalendar.Builder(view.getRootView(), R.id.matchCalView)
+                    .range(startDate, endDate)
+                    .datesNumberOnScreen(7)
+                    .build();
 
-        year = startDate.get(Calendar.YEAR);
-        month = startDate.get(Calendar.MONTH)+2;
-        day = startDate.get(Calendar.DAY_OF_MONTH);
+            horizontalCalendar.setCalendarListener(new HorizontalCalendarListener() {
+                @Override
+                public void onDateSelected(Calendar date, int position) {
+                    year = date.get(Calendar.YEAR);
+                    month = date.get(Calendar.MONTH) + 1;
+                    day = date.get(Calendar.DAY_OF_MONTH);
+                }
+            });
+        }
 
-        horizontalCalendar.setCalendarListener(new HorizontalCalendarListener() {
-            @Override
-            public void onDateSelected(Calendar date, int position) {
-
-                year = date.get(Calendar.YEAR);
-                month = date.get(Calendar.MONTH)+1;
-                day = date.get(Calendar.DAY_OF_MONTH);
-            }
-        });
 
         meetCreate.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -212,7 +220,6 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
 
             }
         });
-
         return view;
     }
 
@@ -228,7 +235,6 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         } else {
             mMap.setMyLocationEnabled(true);
             mMap.getUiSettings().setMyLocationButtonEnabled(true);
-            Log.d("D:", "됨");
         }
 
         mFusedLocationClient.getLastLocation().addOnSuccessListener(this.getActivity(), new OnSuccessListener<Location>() {
@@ -241,8 +247,6 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                 else {
                     Double wayLatitude = location.getLatitude();
                     Double wayLongitude = location.getLongitude();
-                    Log.d("lat:", wayLatitude.toString());
-                    Log.d("lon:", wayLongitude.toString());
 
                     //(37.584, 126.925);
                     //(location.getLatitude(), location.getLongitude());
@@ -257,6 +261,17 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         UserLocation userLocation = new UserLocation(name, lat, lnt);
         Log.d("value check", mDatabaseRef.child("Healxercise").child("Location").child(name).toString());
         mDatabaseRef.child("Healxercise").child("Location").child(name).setValue(userLocation);
+    }
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        if (view != null) {
+            ViewGroup parent = (ViewGroup) view.getParent();
+            if (parent != null) {
+                parent.removeView(view);
+            }
+        }
     }
 }
 
