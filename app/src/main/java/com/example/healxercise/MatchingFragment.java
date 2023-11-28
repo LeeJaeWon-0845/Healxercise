@@ -44,8 +44,12 @@ import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
@@ -82,6 +86,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     public static MatchingFragment fragment;
     int year, month, day;
 
+    private FirebaseDatabase mFirebaseDB = FirebaseDatabase.getInstance(); //파이어베이스 DB
+    private DatabaseReference mDatabaseRef = mFirebaseDB.getReference();//실시간
     public MatchingFragment(MypageFragment mypageFragment) {
         // Required empty public constructor
         this.mypageFragment = mypageFragment;
@@ -124,6 +130,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_matching, container, false);
+
 
         ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, MODE_PRIVATE);
         MapFragment mapFragment = (MapFragment) getActivity().getFragmentManager().findFragmentById(R.id.randomMap);
@@ -202,6 +209,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             @Override
             public void onClick(View view) {
                 //TODO. 현재 위치를 추적하는 버튼
+
             }
         });
 
@@ -211,10 +219,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     @Override
     public void onMapReady(@NonNull GoogleMap googleMap) {
         mMap = googleMap;
-        LatLng location = new LatLng(37.584, 126.925);
-        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(location, 15));
         mMap.getUiSettings().setZoomControlsEnabled(true);
-
         FusedLocationProviderClient mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this.getContext());
 
         //현재위치 핸들링을 위한 동적 권한 수락 요청
@@ -229,10 +234,75 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         mFusedLocationClient.getLastLocation().addOnSuccessListener(this.getActivity(), new OnSuccessListener<Location>() {
             @Override
             public void onSuccess(Location location) {
-                Double wayLatitude = location.getLatitude();
-                Double wayLongitude = location.getLongitude();
-                mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(location.getLatitude(), location.getLongitude()), 15));
+                if(location == null) {
+                    location.setLatitude(37.584);
+                    location.setLongitude(126.925);
+                }
+                else {
+                    Double wayLatitude = location.getLatitude();
+                    Double wayLongitude = location.getLongitude();
+                    Log.d("lat:", wayLatitude.toString());
+                    Log.d("lon:", wayLongitude.toString());
+
+                    //(37.584, 126.925);
+                    //(location.getLatitude(), location.getLongitude());
+                    mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(location.getLatitude(), location.getLongitude()), 15));
+                    saveLocation("Nickname", wayLatitude, wayLongitude);
+                }
             }
         });
+    }
+
+    public void saveLocation(String name, Double lat, Double lnt) {
+        UserLocation userLocation = new UserLocation(name, lat, lnt);
+        Log.d("value check", mDatabaseRef.child("Healxercise").child("Location").child(name).toString());
+        mDatabaseRef.child("Healxercise").child("Location").child(name).setValue(userLocation);
+    }
+}
+
+class UserLocation {
+    String name;
+    Double lantitude;
+    Double longitude;
+
+    public UserLocation() {} //생성자 메소드
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public Double getLantitude() {
+        return lantitude;
+    }
+
+    public void setLantitude(Double lantitude) {
+        this.lantitude = lantitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
+    }
+
+    public void setLongitude(Double longitude) {
+        this.longitude = longitude;
+    }
+
+    public UserLocation(String name, Double lantitude, Double longitude) {
+        this.name = name;
+        this.lantitude = lantitude;
+        this.longitude = longitude;
+    }
+
+    public Map<String, Object> toMap() {
+        HashMap<String, Object> result = new HashMap<>();
+        result.put("name", name);
+        result.put("lantitude", lantitude);
+        result.put("longitude", longitude);
+
+        return result;
     }
 }
