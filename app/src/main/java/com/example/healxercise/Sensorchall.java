@@ -1,32 +1,44 @@
 package com.example.healxercise;
 
 import android.content.Context;
+import android.content.Intent;
 import android.hardware.Sensor;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Bundle;
 import android.os.Vibrator;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.res.ResourcesCompat;
 
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+
 public class Sensorchall extends AppCompatActivity {
     TextView sitUpCountTV;
-    private int proximityCount = 0;
+    private int proximityCount ;
+    private int progressDate ;
+    private DatabaseReference mDatabaseRef; //실시간
     private Vibrator vibrator;
     float proximityMaximumRange;
-    ImageView backBtn;
-    Button minusOneBtn, minusTenBtn, plusOneBtn, plusTenBtn;
+    ImageView backBtn, challImg;
+    Button minusOneBtn, minusTenBtn, plusOneBtn, plusTenBtn, doneChall;
 
     private boolean isNear = false;
 
     SensorManager manager;
     Sensor proximity;
+    String u_nickname = "jaewon";
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,15 +52,49 @@ public class Sensorchall extends AppCompatActivity {
         plusOneBtn = findViewById(R.id.plusOneBtn);
         plusTenBtn = findViewById(R.id.plusTenBtn);
 
+        doneChall = findViewById(R.id.donechall);
+
         backBtn = findViewById(R.id.toolbar_back_post);
+        challImg = findViewById(R.id.challImg);
 
         manager = (SensorManager) this.getSystemService(SENSOR_SERVICE);
         proximity = manager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
 
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
+        DatabaseReference valueRef = mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge");
+
+        mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                UserChallenge value = snapshot.getValue(UserChallenge.class);
+                if (value != null) {
+                    proximityCount = value.getCurrentCount();
+                    progressDate = value.getProgressDate();
+                    if(proximityCount==100){
+                        proximityCount=0;
+                    }
+                    sitUpCountTV.setText(proximityCount + " / 100");
+                }
+            }
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+                // 디비를 가져오던중 에러 발생 시
+                Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
+            }
+        });
+
+        if (ChallengeFragment.challType == 1) {
+            challImg.setImageResource(R.drawable.situps);
+        } else if (ChallengeFragment.challType == 2) {
+            challImg.setImageResource(R.drawable.squats);
+        } else if (ChallengeFragment.challType == 3) {
+            challImg.setImageResource(R.drawable.pushups);
+        }
+
         if (proximity != null) {
             proximityMaximumRange = proximity.getMaximumRange();
-
         }
+
         minusOneBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -92,6 +138,17 @@ public class Sensorchall extends AppCompatActivity {
         backBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                finish();
+            }
+        });
+        doneChall.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                valueRef.child("currentCount").setValue(proximityCount);
+                if (proximityCount == 100) {
+                    valueRef.child("currentCount").setValue(0);
+                    valueRef.child("progressDate").setValue(++progressDate);
+                }
                 finish();
             }
         });

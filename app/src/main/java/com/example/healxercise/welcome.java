@@ -23,6 +23,8 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
+import java.time.LocalDate;
+
 public class welcome extends AppCompatActivity {
 
     private FirebaseAuth mFirebaseAuth; //파이어베이스 인증
@@ -99,6 +101,9 @@ public class welcome extends AppCompatActivity {
                 String u_heightStr = inHeight.getText().toString();
                 Float u_height = Float.parseFloat(u_heightStr);
 
+                String u_weightStr = inHeight.getText().toString();
+                Float u_weight = Float.parseFloat(u_weightStr);
+
                 mFirebaseAuth.createUserWithEmailAndPassword(u_email, u_passwd).addOnCompleteListener(welcome.this, new OnCompleteListener<AuthResult>() {
 
                     @Override
@@ -115,8 +120,18 @@ public class welcome extends AppCompatActivity {
                             account.setGender(Boolean.valueOf(u_gender));
                             account.setHeight(u_height);
 
+                            UserPhysicalInfo physicalInfo = new UserPhysicalInfo();
+
+                            physicalInfo.setWeight(u_weight);
+                            physicalInfo.setFatMass(Float.valueOf(0));
+                            physicalInfo.setMuscleMass(Float.valueOf(0));
+                            physicalInfo.setTheDate(LocalDate.now());
+                            physicalInfo.setEmail(user.getEmail());
+
                             // setValue : db에 insert
                             mDatabaseRef.child("UserAccount").child(u_nickname).setValue(account);
+                            mDatabaseRef.child("UserAccount").child(u_nickname).child("UserPhysicalInfo").setValue(physicalInfo);
+
 
                             AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
                             AlertDialog dialog1 = bulider.setMessage("회원가입 되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
