@@ -43,11 +43,17 @@ import com.google.android.gms.maps.model.GroundOverlayOptions;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
+import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
+import com.kakao.sdk.user.model.User;
 
 import java.util.Calendar;
 import java.util.HashMap;
@@ -91,7 +97,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     int year, month, day;
 
     private FirebaseDatabase mFirebaseDB = FirebaseDatabase.getInstance(); //파이어베이스 DB
-    private DatabaseReference mDatabaseRef = mFirebaseDB.getReference();//실시간
+    private DatabaseReference mDatabaseRef = mFirebaseDB.getReference("Healxercise").child("Location");//실시간
     public MatchingFragment(MypageFragment mypageFragment) {
         // Required empty public constructor
         this.mypageFragment = mypageFragment;
@@ -114,10 +120,6 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
         }
-
-        //지도 프래그먼트를 바인딩
-        //matchMap = getChildFragmentManager().findFragmentById(R.id.matchMap);
-        //this.mypageFragment.getChildFragmentManager().beginTransaction().hide(matchMap).commit();
 
         //어댑터에 아이템 적용
         adapter =new MatchingListItemAdapter();
@@ -204,7 +206,6 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             });
         }
 
-
         meetCreate.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -217,7 +218,30 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             @Override
             public void onClick(View view) {
                 //TODO. 현재 위치를 추적하는 버튼
+                mDatabaseRef.addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        //사용자 목록을 받아옴
+                        for(DataSnapshot userSnapshot : snapshot.getChildren()) {
+                            //현재 사용자와 이름이 다를 시
+                            String name = userSnapshot.getKey().toString();
+                            if(!name.equals("Nickname")) {
+                                //사용자의 위치를 받아오기
+                                UserLocation value = userSnapshot.getValue(UserLocation.class);
+                                Log.d("User Location", value.getLantitude().toString());
+                            }
+                        }
+                        String user = snapshot.getKey().toString();
+                        UserLocation value = snapshot.child("Nickname").getValue(UserLocation.class);
+                        String lan = value.getLantitude().toString();
+                        Log.d("Lan", lan);
+                    }
 
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        Log.w("snapshot", error.toException());
+                    }
+                });
             }
         });
         return view;
@@ -259,8 +283,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
 
     public void saveLocation(String name, Double lat, Double lnt) {
         UserLocation userLocation = new UserLocation(name, lat, lnt);
-        Log.d("value check", mDatabaseRef.child("Healxercise").child("Location").child(name).toString());
-        mDatabaseRef.child("Healxercise").child("Location").child(name).setValue(userLocation);
+        mDatabaseRef.child(name).setValue(userLocation);
     }
 
     @Override
@@ -272,6 +295,21 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                 parent.removeView(view);
             }
         }
+    }
+
+    private double haversine(double lat1, double lon1, double lat2, double lon2) {
+        final int R = 6371; // 지구 반경 (단위: km)
+
+        double dLat = Math.toRadians(lat2 - lat1);
+        double dLon = Math.toRadians(lon2 - lon1);
+
+        double a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(Math.toRadians(lat1)) * Math.cos(Math.toRadians(lat2)) *
+                        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+        return R * c;
     }
 }
 
