@@ -15,6 +15,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.util.Base64;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
@@ -25,16 +26,31 @@ import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.FrameLayout;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.toolbox.Volley;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.material.navigation.NavigationBarView;
+import com.google.firebase.Firebase;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
 
+import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -42,7 +58,11 @@ public class PostScreen extends AppCompatActivity {
 
     EditText postTitle, postDetail;
     Button galleryBtn, uploadBtn;
+    ImageButton exit;
     ImageView uploadImage;
+    Uri uri;
+    byte[] byteArray;
+    int i = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,8 +73,7 @@ public class PostScreen extends AppCompatActivity {
         galleryBtn = findViewById(R.id.galleryBtn);
         uploadBtn = findViewById(R.id.uploadBtn);
         uploadImage = findViewById(R.id.uploadImage);
-
-
+        exit = findViewById(R.id.toolbar_exit);
         galleryBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -64,6 +83,12 @@ public class PostScreen extends AppCompatActivity {
             }
         });
 
+        exit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
 
 
 
@@ -71,13 +96,53 @@ public class PostScreen extends AppCompatActivity {
         uploadBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                //업로드하기
-                //Toast.makeText(getApplicationContext(), "업로드 했습니다", Toast.LENGTH_SHORT).show();
-                finish();
+                String title = postTitle.getText().toString();
+                String detail = postDetail.getText().toString();
+
+
+                //=============================================================================
+                String nickname = MainActivity.nickname;
+
+
+                //MainPage.nickname, MainPage.email
+                //=============================================================================
+
+                long now = System.currentTimeMillis();
+                Date date = new Date(now);
+                SimpleDateFormat theDate = new SimpleDateFormat("yyyy-MM-dd");
+                SimpleDateFormat theHour = new SimpleDateFormat("hh");
+                SimpleDateFormat theMinute = new SimpleDateFormat("mm");
+                String postDate = theDate.format(date);
+                String postHour = theHour.format(date);
+                String postMinute = theMinute.format(date);
+
+
+                if(title.length() != 0 && detail.length()!=0 && i==1){
+
+                    DatabaseReference ref1= FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(nickname).child("Post");
+
+
+                    String postId = ref1.push().getKey();
+                    StorageReference ref2 = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child(nickname).child("Post").child(postId);
+                    UploadTask uploadTask = ref2.putFile(uri);
+                    uploadTask.addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+                        @Override
+                        public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+                            Log.d("성공~","했다 ㅋㅋ");
+                            PostClass postClass = new PostClass(title, detail, postDate, postHour, postMinute, postId);
+                            ref1.child(postId).setValue(postClass);
+                            finish();
+                        }
+                    });
+                    //PostClass postClass = new PostClass(title, detail, postDate, postHour, postMinute, postId);
+                    // ref1.child(postId).setValue(postClass);
+
+                }
+                else
+                    Toast.makeText(getApplicationContext(), "제목, 내용, 사진을 입력해주세요", Toast.LENGTH_SHORT).show();
+
             }
         });
-
-
     }
 
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -86,8 +151,9 @@ public class PostScreen extends AppCompatActivity {
         switch(requestCode) {
             case 1:
                 if (resultCode == RESULT_OK) {
-                    Uri uri = data.getData();
+                    uri = data.getData();
                     uploadImage.setImageURI(uri);
+                    i=1;
                 }
                 break;
         }

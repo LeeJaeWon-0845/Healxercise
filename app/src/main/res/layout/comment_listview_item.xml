@@ -15,7 +15,7 @@
         app:cardCornerRadius="10dp">
 
         <ImageView
-            android:id="@+id/comentpp"
+            android:id="@+id/commentpp"
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:src="@drawable/penguin"
@@ -36,7 +36,7 @@
             android:id="@+id/commentNickname"
             android:text="1234님"
             android:textStyle="bold"
-           />
+            />
 
         <TextView
             android:layout_width="match_parent"
