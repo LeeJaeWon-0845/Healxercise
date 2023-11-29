@@ -70,36 +70,13 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 //        challDate = 7;
 //        challType = 1;
         chal = (AppCompatActivity) context;
-        mFirebaseAuth = FirebaseAuth.getInstance();
-        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
-        mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                UserChallenge value = snapshot.getValue(UserChallenge.class);
-                if (value != null) {
-                    challType = value.getChallType();
-                    challDate = value.getTotalDate();
-                    proximityCount = value.getCurrentCount();
-                    progressDate = value.getProgressDate();
-                } else {
-                    Intent intent = new Intent(getContext(), ChallengeDialog.class);
-                    startActivity(intent);
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError databaseError) {
-                // 디비를 가져오던중 에러 발생 시
-                Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
-            }
-        });
-
-
+        updateChallData();
     }
 
     @Override
     public void onResume() {
         super.onResume();
+        updateChallData();
         if (challType == 1) {
             challImg.setImageResource(R.drawable.situps);
         } else if (challType == 2) {
@@ -107,6 +84,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         } else if (challType == 3) {
             challImg.setImageResource(R.drawable.pushups);
         }
+        currentProgressPer.setText("Total  " + String.format("%.1f", calProgressPer()) + "%");
+        currentDateTV.setText((progressDate + 1) + "일차");
         data.clear();
 
         for (int i = 0; i < challDate; i++) {
@@ -114,15 +93,23 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
             if (i < progressDate) {
                 data.add(new mydata(i + 1, 100));
             } else if (i == progressDate) {
+                if(proximityCount==100){
+                    data.add(new mydata(i + 1, 0));
+                    continue;
+                }
                 data.add(new mydata(i + 1, proximityCount));
             } else {
                 data.add(new mydata(i + 1, 0));
             }
 
         }
-        adapter.notifyDataSetChanged();
+//        adapter.notifyDataSetChanged();
+//        setListViewHeightBasedOnChildren(listView);
+
+        adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
+        listView.setAdapter(adapter);
         setListViewHeightBasedOnChildren(listView);
-        currentProgressPer.setText("Total  "+String.format("%.1f", calProgressPer())+ "%");
+
 
         //        data.add(new mydata(1,10));
 //        data.add(new mydata(2,40));
@@ -142,23 +129,23 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
         currentDateTV = view.findViewById(R.id.currentDateTV);
         currentProgressPer = view.findViewById(R.id.currentProgressPer);
-       // currentProgressbar = view.findViewById(R.id.currentProgressbar);
+        // currentProgressbar = view.findViewById(R.id.currentProgressbar);
         challImg = view.findViewById(R.id.challImg);
 
         giveUpChall = view.findViewById(R.id.giveUpChall);
 
         title.setText("챌린지");
-        currentDateTV.setText((progressDate + 1) + "일차");
-        currentProgressPer.setText("Total  "+calProgressPer() + "%");
+        //currentDateTV.setText((progressDate + 1) + "일차");
+        //currentProgressPer.setText("Total  " + calProgressPer() + "%");
 //        currentProgressbar.setIndeterminate(false);
 //        percentage = (int)Math.round(calProgressPer());
 //        //currentProgressbar.setProgress(20);
 //       // if(percentage<100&& percentage>0){
 //            currentProgressbar.setProgress(percentage);
-      //  }
-       // else{
+        //  }
+        // else{
         //    Toast.makeText(getContext(), (int) Math.round(calProgressPer()) + "안댐", Toast.LENGTH_SHORT).show();
-       // }
+        // }
 //        currentProgressbar.setProgress((int) Math.round(calProgressPer()));
 //        currentProgressbar.getProgressDrawable().setColorFilter(
 //                getResources().getColor(R.color.black),
@@ -175,11 +162,6 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
         listView = view.findViewById(R.id.chall_list);
         data = new ArrayList<>();
-
-//        for (int i = 0; i < challDate; i++) {
-//            // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
-//            data.add(new mydata(i+1,0));
-//        }
 
         adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
         listView.setAdapter(adapter);
@@ -215,6 +197,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                             @Override
                             public void onSuccess(Void aVoid) {
                                 Toast.makeText(getContext(), "챌린지 포기", Toast.LENGTH_SHORT).show();
+                                proximityCount = 0;
+                                progressDate = 0;
                                 HomeFragment homeFragment = new HomeFragment(); // HomeFragment는 실제 프래그먼트 클래스명으로 변경해야 합니다.
                                 getActivity().getSupportFragmentManager().beginTransaction().replace(container.getId(), homeFragment).commit();
 
@@ -350,6 +334,35 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     }
 
     public double calProgressPer() {
+        if(proximityCount==0)
+        {
+            return (((100 * progressDate)) * 100) / (challDate * 100.0);
+        }
         return (((100 * progressDate) + proximityCount) * 100) / (challDate * 100.0);
+    }
+
+    public void updateChallData() {
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
+        mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                UserChallenge value = snapshot.getValue(UserChallenge.class);
+                if (value != null) {
+                    challType = value.getChallType();
+                    challDate = value.getTotalDate();
+                    proximityCount = value.getCurrentCount();
+                    progressDate = value.getProgressDate();
+                } else {
+                    Intent intent = new Intent(getContext(), ChallengeDialog.class);
+                    startActivity(intent);
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+                // 디비를 가져오던중 에러 발생 시
+                Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
+            }
+        });
     }
 }
