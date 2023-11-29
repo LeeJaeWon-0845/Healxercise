@@ -10,310 +10,261 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/inputDateText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="날짜 입력"
-                android:textColor="@color/black"
-                android:textSize="25dp"
-                android:textStyle="bold"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/dateText"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginTop="5dp"
-                android:text="날짜를 선택해주세요"
-                android:textSize="18dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/inputDateText" />
+                android:layout_marginVertical="5dp"
+                android:background="@drawable/whitebox"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="15dp">
 
-            <TextView
-                android:id="@+id/inputTimeText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="시간 입력"
-                android:textColor="@color/black"
-                android:textSize="25dp"
-                android:textStyle="bold"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/dateText" />
+                <TextView
+                    android:id="@+id/inputDateText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="날짜 입력"
+                    android:textColor="@color/black"
+                    android:textSize="20dp"
+                    android:textStyle="bold" />
 
-            <TimePicker
-                android:id="@+id/timepicker"
-                android:layout_width="wrap_content"
-                android:layout_height="100dp"
-                android:timePickerMode="spinner"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/inputTimeText" />
+                <TextView
+                    android:id="@+id/dateText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="날짜를 선택해주세요"
+                    android:textSize="18dp" />
+            </LinearLayout>
 
-            <!--            <androidx.appcompat.widget.AppCompatButton-->
-            <!--                android:id="@+id/datePicker"-->
-            <!--                android:layout_width="0dp"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:text="날짜선택"-->
-            <!--                android:background="@color/bright_gray"-->
-            <!--                app:layout_constraintHorizontal_weight="1"-->
-            <!--                app:layout_constraintStart_toEndOf="@id/dateText"-->
-            <!--                app:layout_constraintTop_toTopOf="@id/dateText"-->
-            <!--                app:layout_constraintBottom_toBottomOf="@id/dateText"-->
-            <!--                app:layout_constraintEnd_toStartOf="@+id/inputTime"/>-->
-
-            <!--            <Spinner-->
-            <!--                android:id="@+id/inputTime"-->
-            <!--                android:layout_width="0dp"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:contentDescription="시간 선택"-->
-            <!--                app:layout_constraintHorizontal_weight="1"-->
-            <!--                app:layout_constraintTop_toTopOf="@id/dateText"-->
-            <!--                app:layout_constraintBottom_toBottomOf="@id/dateText"-->
-            <!--                app:layout_constraintEnd_toEndOf="parent"-->
-            <!--                app:layout_constraintStart_toEndOf="@id/datePicker"/>-->
-
-            <TextView
-                android:id="@+id/inputWorkoutText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="운동 종류"
-                android:textColor="@color/black"
-                android:textSize="25dp"
-                android:textStyle="bold"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/timepicker" />
-
-            <EditText
-                android:id="@+id/inputWorkout"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:hint="운동 종류 입력"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/inputWorkoutText" />
-
-            <TextView
-                android:id="@+id/lvlText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="난이도"
-                android:textColor="@color/black"
-                android:textSize="25dp"
-                android:textStyle="bold"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/inputWorkout" />
-
-            <RadioGroup
-                android:id="@+id/lvlButtonGroup"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="10dp"
-                android:layout_marginRight="10dp"
+                android:layout_marginVertical="5dp"
+                android:background="@drawable/whitebox"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="15dp">
+
+                <TextView
+                    android:id="@+id/inputTimeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="시간 입력"
+                    android:textColor="@color/black"
+                    android:textSize="20dp"
+                    android:textStyle="bold" />
+
+                <TimePicker
+                    android:id="@+id/timepicker"
+                    android:layout_width="wrap_content"
+                    android:layout_height="100dp"
+                    android:layout_gravity="center"
+                    android:timePickerMode="spinner" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="5dp"
+                android:background="@drawable/whitebox"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="15dp">
+
+                <TextView
+                    android:id="@+id/inputWorkoutText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="운동 종류"
+                    android:textColor="@color/black"
+                    android:textSize="20dp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/inputWorkout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="운동 종류 입력" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="5dp"
+                android:background="@drawable/whitebox"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="15dp">
+
+                <TextView
+                    android:id="@+id/lvlText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="난이도"
+                    android:textColor="@color/black"
+                    android:textSize="20dp"
+                    android:textStyle="bold" />
+
+                <RadioGroup
+                    android:id="@+id/lvlButtonGroup"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/lvlHigh"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/radius"
+                        android:gravity="center"
+                        android:text="상"
+                        android:textSize="20dp"
+                        android:textStyle="bold" />
+
+
+                    <RadioButton
+                        android:id="@+id/lvlMid"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/radius"
+                        android:gravity="center"
+                        android:text="중"
+                        android:textSize="20dp"
+                        android:textStyle="bold" />
+
+
+                    <RadioButton
+                        android:id="@+id/lvlLow"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_margin="5dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/radius"
+                        android:gravity="center"
+                        android:padding="0dp"
+                        android:text="하"
+                        android:textSize="20dp"
+                        android:textStyle="bold" />
+
+                </RadioGroup>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="5dp"
+                android:background="@drawable/whitebox"
+                android:elevation="5dp"
                 android:orientation="horizontal"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/lvlText">
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="15dp">
 
-                <RadioButton
-                    android:id="@+id/lvlLow"
-                    android:layout_width="0dp"
+                <TextView
+                    android:id="@+id/numberText"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/radius"
-                    android:gravity="center"
-                    android:padding="0dp"
-                    android:text="하"
+                    android:text="최대 인원"
+                    android:textColor="@color/black"
                     android:textSize="20dp"
                     android:textStyle="bold" />
 
-                <RadioButton
-                    android:id="@+id/lvlMid"
-                    android:layout_width="0dp"
+                <Spinner
+                    android:id="@+id/inputNumber"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/radius"
-                    android:gravity="center"
-                    android:text="중"
+                    android:layout_marginLeft="50dp"
+                    android:contentDescription="인원 선택"
+                    app:layout_constraintBottom_toBottomOf="@+id/numberText"
+                    app:layout_constraintStart_toEndOf="@+id/numberText"
+                    app:layout_constraintTop_toTopOf="@+id/numberText" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="5dp"
+                android:background="@drawable/whitebox"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="15dp">
+
+                <TextView
+                    android:id="@+id/titleText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="제목"
+                    android:textColor="@color/black"
                     android:textSize="20dp"
                     android:textStyle="bold" />
 
-                <RadioButton
-                    android:id="@+id/lvlHigh"
-                    android:layout_width="0dp"
+                <EditText
+                    android:id="@+id/inputTitle"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/radius"
-                    android:gravity="center"
-                    android:text="상"
+                    android:hint="제목을 입력하세요"
+                    app:layout_constraintTop_toBottomOf="@+id/titleText" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginVertical="5dp"
+                android:background="@drawable/whitebox"
+                android:elevation="5dp"
+                android:orientation="vertical"
+                android:paddingHorizontal="15dp"
+                android:paddingVertical="15dp">
+
+                <TextView
+                    android:id="@+id/locationText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="장소"
+                    android:textColor="@color/black"
                     android:textSize="20dp"
                     android:textStyle="bold" />
 
-            </RadioGroup>
+                <TextView
+                    android:id="@+id/inputLocation"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="장소를 입력하세요"
+                    android:textSize="18dp"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintRight_toRightOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/locationText" />
+            </LinearLayout>
 
-            <TextView
-                android:id="@+id/numberText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="최대 인원"
-                android:textColor="@color/black"
-                android:textSize="25dp"
-                android:textStyle="bold"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/lvlButtonGroup" />
-
-            <Spinner
-                android:id="@+id/inputNumber"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginLeft="50dp"
-                android:contentDescription="인원 선택"
-                app:layout_constraintTop_toTopOf="@+id/numberText"
-                app:layout_constraintBottom_toBottomOf="@+id/numberText"
-                app:layout_constraintStart_toEndOf="@+id/numberText" />
-
-            <TextView
-                android:id="@+id/titleText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="제목"
-                android:textColor="@color/black"
-                android:textSize="25dp"
-                android:textStyle="bold"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/numberText" />
-
-            <EditText
-                android:id="@+id/inputTitle"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:hint="제목을 입력하세요"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/titleText" />
-
-            <TextView
-                android:id="@+id/locationText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="장소"
-                android:textColor="@color/black"
-                android:textSize="25dp"
-                android:textStyle="bold"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/inputTitle" />
-
-
-            <TextView
-                android:id="@+id/inputLocation"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="장소를 입력하세요"
-                android:textSize="18dp"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintRight_toRightOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/locationText" />
-
-            <!--            <TextView-->
-            <!--                android:id="@+id/courseText"-->
-            <!--                android:layout_width="wrap_content"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:layout_marginTop="10dp"-->
-            <!--                android:text="코스"-->
-            <!--                android:textSize="20dp"-->
-            <!--                android:textStyle="bold"-->
-            <!--                app:layout_constraintLeft_toLeftOf="parent"-->
-            <!--                app:layout_constraintTop_toBottomOf="@+id/inputLocation" />-->
-
-            <!--            <RadioGroup-->
-            <!--                android:id="@+id/courseButtonGroup"-->
-            <!--                android:layout_width="match_parent"-->
-            <!--                android:layout_height="wrap_content"-->
-            <!--                android:layout_marginLeft="10dp"-->
-            <!--                android:layout_marginRight="10dp"-->
-            <!--                android:orientation="horizontal"-->
-            <!--                app:layout_constraintLeft_toLeftOf="parent"-->
-            <!--                app:layout_constraintRight_toRightOf="parent"-->
-            <!--                app:layout_constraintTop_toBottomOf="@+id/courseText">-->
-
-            <!--                <RadioButton-->
-            <!--                    android:id="@+id/course1"-->
-            <!--                    android:layout_width="0dp"-->
-            <!--                    android:layout_height="wrap_content"-->
-            <!--                    android:layout_margin="5dp"-->
-            <!--                    android:layout_weight="1"-->
-            <!--                    android:background="@drawable/curved"-->
-            <!--                    android:gravity="center"-->
-            <!--                    android:text="1번"-->
-            <!--                    android:textSize="20dp"-->
-            <!--                    android:textStyle="bold" />-->
-
-            <!--                <RadioButton-->
-            <!--                    android:id="@+id/course2"-->
-            <!--                    android:layout_width="0dp"-->
-            <!--                    android:layout_height="wrap_content"-->
-            <!--                    android:layout_margin="5dp"-->
-            <!--                    android:layout_weight="1"-->
-            <!--                    android:background="@drawable/curved"-->
-            <!--                    android:gravity="center"-->
-            <!--                    android:text="2번"-->
-            <!--                    android:textSize="20dp"-->
-            <!--                    android:textStyle="bold" />-->
-
-            <!--                <RadioButton-->
-            <!--                    android:id="@+id/course3"-->
-            <!--                    android:layout_width="0dp"-->
-            <!--                    android:layout_height="wrap_content"-->
-            <!--                    android:layout_margin="5dp"-->
-            <!--                    android:layout_weight="1"-->
-            <!--                    android:background="@drawable/curved"-->
-            <!--                    android:gravity="center"-->
-            <!--                    android:text="3번"-->
-            <!--                    android:textSize="20dp"-->
-            <!--                    android:textStyle="bold" />-->
-
-            <!--                <RadioButton-->
-            <!--                    android:id="@+id/course4"-->
-            <!--                    android:layout_width="0dp"-->
-            <!--                    android:layout_height="wrap_content"-->
-            <!--                    android:layout_margin="5dp"-->
-            <!--                    android:layout_weight="1"-->
-            <!--                    android:background="@drawable/curved"-->
-            <!--                    android:gravity="center"-->
-            <!--                    android:text="4번"-->
-            <!--                    android:textSize="20dp"-->
-            <!--                    android:textStyle="bold" />-->
-
-            <!--            </RadioGroup>-->
-            <androidx.appcompat.widget.AppCompatButton
+            <Button
                 android:id="@+id/createMeetBtn"
-                android:layout_width="400dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="10dp"
-                android:background="#9AE0FF"
+                android:background="@drawable/btn_ok"
                 android:text="생성하기"
                 android:textColor="@color/black"
                 android:textSize="20dp"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/inputLocation" />
+                 />
 
-            <androidx.appcompat.widget.AppCompatButton
+            <Button
                 android:id="@+id/cancelMeetBtn"
-                android:layout_width="400dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="10dp"
@@ -321,8 +272,7 @@
                 android:text="취소하기"
                 android:textColor="@color/black"
                 android:textSize="20dp"
-                app:layout_constraintLeft_toLeftOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/createMeetBtn" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                 />
+        </LinearLayout>
     </ScrollView>
 </LinearLayout>
