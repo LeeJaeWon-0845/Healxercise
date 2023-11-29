@@ -55,7 +55,7 @@ import java.util.Date;
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class PostScreen extends AppCompatActivity {
-
+    DeepFineIndicator indicator = new DeepFineIndicator();
     EditText postTitle, postDetail;
     Button galleryBtn, uploadBtn;
     ImageButton exit;
@@ -96,6 +96,7 @@ public class PostScreen extends AppCompatActivity {
         uploadBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                indicator.showDialog(PostScreen.this);
                 String title = postTitle.getText().toString();
                 String detail = postDetail.getText().toString();
 
@@ -132,15 +133,17 @@ public class PostScreen extends AppCompatActivity {
                             PostClass postClass = new PostClass(title, detail, postDate, postHour, postMinute, postId);
                             ref1.child(postId).setValue(postClass);
                             finish();
+                            indicator.hideLoading();
                         }
                     });
                     //PostClass postClass = new PostClass(title, detail, postDate, postHour, postMinute, postId);
                     // ref1.child(postId).setValue(postClass);
 
                 }
-                else
+                else {
                     Toast.makeText(getApplicationContext(), "제목, 내용, 사진을 입력해주세요", Toast.LENGTH_SHORT).show();
-
+                    indicator.hideLoading();
+                }
             }
         });
     }

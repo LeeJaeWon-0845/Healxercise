@@ -11,4 +11,6 @@
     <color name="gray">#FFA3A3A3</color>
     <color name="dark_gray">#FF808080</color>
     <color name="transparent">#1A000000</color>
+
+    <color name="blue_0089ff">#0089ff</color>
 </resources>
