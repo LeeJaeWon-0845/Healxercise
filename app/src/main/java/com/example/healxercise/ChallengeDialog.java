@@ -137,6 +137,7 @@ public class ChallengeDialog extends AppCompatActivity {
             public void onClick(View view) {
                 Intent intent = new Intent(ChallengeDialog.this, MainPage.class);
                 startActivity(intent);
+                finish();
             }
         });
 

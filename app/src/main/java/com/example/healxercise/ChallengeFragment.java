@@ -338,7 +338,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     }
 
     public double calProgressPer() {
-        if (proximityCount == 0) {
+        if (proximityCount == 100) {
             return (((100 * progressDate)) * 100) / (challDate * 100.0);
         }
         return (((100 * progressDate) + proximityCount) * 100) / (challDate * 100.0);
