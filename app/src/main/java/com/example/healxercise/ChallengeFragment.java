@@ -47,14 +47,14 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     public static int proximityCount;
     public static int progressDate;
 
-    //public static int percentage;
+    public static int percentage;
 
     public static String u_nickname = "jaewon";
 
     ImageView challImg;
     TextView currentDateTV;
     TextView currentProgressPer;
-    //ProgressBar currentProgressbar;
+    ProgressBar currentProgressbar;
     ListView listView;
     CustomAdapter adapter;
     ArrayList<mydata> data;
@@ -86,6 +86,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         }
         currentProgressPer.setText("Total  " + String.format("%.1f", calProgressPer()) + "%");
         currentDateTV.setText((progressDate + 1) + "일차");
+        percentage = (int) Math.round(calProgressPer());
+        currentProgressbar.setProgress(percentage);
         data.clear();
 
         for (int i = 0; i < challDate; i++) {
@@ -93,7 +95,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
             if (i < progressDate) {
                 data.add(new mydata(i + 1, 100));
             } else if (i == progressDate) {
-                if(proximityCount==100){
+                if (proximityCount == 100) {
                     data.add(new mydata(i + 1, 0));
                     continue;
                 }
@@ -129,7 +131,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
         currentDateTV = view.findViewById(R.id.currentDateTV);
         currentProgressPer = view.findViewById(R.id.currentProgressPer);
-        // currentProgressbar = view.findViewById(R.id.currentProgressbar);
+        currentProgressbar = view.findViewById(R.id.currentProgressbar);
         challImg = view.findViewById(R.id.challImg);
 
         giveUpChall = view.findViewById(R.id.giveUpChall);
@@ -138,10 +140,9 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         //currentDateTV.setText((progressDate + 1) + "일차");
         //currentProgressPer.setText("Total  " + calProgressPer() + "%");
 //        currentProgressbar.setIndeterminate(false);
-//        percentage = (int)Math.round(calProgressPer());
 //        //currentProgressbar.setProgress(20);
 //       // if(percentage<100&& percentage>0){
-//            currentProgressbar.setProgress(percentage);
+
         //  }
         // else{
         //    Toast.makeText(getContext(), (int) Math.round(calProgressPer()) + "안댐", Toast.LENGTH_SHORT).show();
@@ -199,6 +200,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                                 Toast.makeText(getContext(), "챌린지 포기", Toast.LENGTH_SHORT).show();
                                 proximityCount = 0;
                                 progressDate = 0;
+                                percentage = 0;
                                 HomeFragment homeFragment = new HomeFragment(); // HomeFragment는 실제 프래그먼트 클래스명으로 변경해야 합니다.
                                 getActivity().getSupportFragmentManager().beginTransaction().replace(container.getId(), homeFragment).commit();
 
@@ -334,8 +336,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     }
 
     public double calProgressPer() {
-        if(proximityCount==0)
-        {
+        if (proximityCount == 0) {
             return (((100 * progressDate)) * 100) / (challDate * 100.0);
         }
         return (((100 * progressDate) + proximityCount) * 100) / (challDate * 100.0);
