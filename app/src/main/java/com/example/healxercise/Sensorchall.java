@@ -26,8 +26,8 @@ import com.google.firebase.database.ValueEventListener;
 
 public class Sensorchall extends AppCompatActivity {
     TextView sitUpCountTV;
-    private int proximityCount ;
-    private int progressDate ;
+    //private int proximityCount ;
+    //private int progressDate ;
     private DatabaseReference mDatabaseRef; //실시간
     private Vibrator vibrator;
     float proximityMaximumRange;
@@ -68,12 +68,12 @@ public class Sensorchall extends AppCompatActivity {
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 UserChallenge value = snapshot.getValue(UserChallenge.class);
                 if (value != null) {
-                    proximityCount = value.getCurrentCount();
-                    progressDate = value.getProgressDate();
-                    if(proximityCount==100){
-                        proximityCount=0;
+                    ChallengeFragment.proximityCount = value.getCurrentCount();
+                    ChallengeFragment.progressDate = value.getProgressDate();
+                    if(ChallengeFragment.proximityCount==100){
+                        ChallengeFragment.proximityCount=0;
                     }
-                    sitUpCountTV.setText(proximityCount + " / 100");
+                    sitUpCountTV.setText(ChallengeFragment.proximityCount + " / 100");
                 }
             }
             @Override
@@ -98,41 +98,41 @@ public class Sensorchall extends AppCompatActivity {
         minusOneBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                proximityCount -= 1;
-                if (proximityCount < 0) {
-                    proximityCount = 0;
+                ChallengeFragment.proximityCount -= 1;
+                if (ChallengeFragment.proximityCount < 0) {
+                    ChallengeFragment.proximityCount = 0;
                 }
-                sitUpCountTV.setText(proximityCount + " / 100");
+                sitUpCountTV.setText(ChallengeFragment.proximityCount + " / 100");
             }
         });
         minusTenBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                proximityCount -= 10;
-                if (proximityCount < 0) {
-                    proximityCount = 0;
+                ChallengeFragment.proximityCount -= 10;
+                if (ChallengeFragment.proximityCount < 0) {
+                    ChallengeFragment.proximityCount = 0;
                 }
-                sitUpCountTV.setText(proximityCount + " / 100");
+                sitUpCountTV.setText(ChallengeFragment.proximityCount + " / 100");
             }
         });
         plusOneBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                proximityCount += 1;
-                if (proximityCount > 100) {
-                    proximityCount = 100;
+                ChallengeFragment.proximityCount += 1;
+                if (ChallengeFragment.proximityCount > 100) {
+                    ChallengeFragment.proximityCount = 100;
                 }
-                sitUpCountTV.setText(proximityCount + " / 100");
+                sitUpCountTV.setText(ChallengeFragment.proximityCount + " / 100");
             }
         });
         plusTenBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                proximityCount += 10;
-                if (proximityCount > 100) {
-                    proximityCount = 100;
+                ChallengeFragment.proximityCount += 10;
+                if (ChallengeFragment.proximityCount > 100) {
+                    ChallengeFragment.proximityCount = 100;
                 }
-                sitUpCountTV.setText(proximityCount + " / 100");
+                sitUpCountTV.setText(ChallengeFragment.proximityCount + " / 100");
             }
         });
         backBtn.setOnClickListener(new View.OnClickListener() {
@@ -144,10 +144,10 @@ public class Sensorchall extends AppCompatActivity {
         doneChall.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                valueRef.child("currentCount").setValue(proximityCount);
-                if (proximityCount == 100) {
+                valueRef.child("currentCount").setValue(ChallengeFragment.proximityCount);
+                if (ChallengeFragment.proximityCount == 100) {
                     valueRef.child("currentCount").setValue(0);
-                    valueRef.child("progressDate").setValue(++progressDate);
+                    valueRef.child("progressDate").setValue(++ChallengeFragment.progressDate);
                 }
                 finish();
             }
@@ -180,13 +180,13 @@ public class Sensorchall extends AppCompatActivity {
 
                 if (distance < proximityMaximumRange) {
                     if (!isNear) {
-                        proximityCount++;
+                        ChallengeFragment.proximityCount++;
 
                         //sitUpConuntTV.setBackgroundColor(
                         //         ResourcesCompat.getColor(getResources(),
                         //                 android.R.color.holo_red_dark, null));
                         vibrator.vibrate(500);
-                        sitUpCountTV.setText(proximityCount + " / 100");
+                        sitUpCountTV.setText(ChallengeFragment.proximityCount + " / 100");
                     }
                     isNear = true;
                 } else {
