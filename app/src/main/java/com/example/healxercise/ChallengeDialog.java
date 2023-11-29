@@ -27,6 +27,7 @@ import java.util.ArrayList;
 public class ChallengeDialog extends AppCompatActivity {
 
     private LinearLayout ClickedLayout_ch;
+    private LinearLayout outsideLayout;
 
     private Context context;
 
@@ -51,6 +52,8 @@ public class ChallengeDialog extends AppCompatActivity {
         LinearLayout Linear_situp = findViewById(R.id.Linear_situp);
         LinearLayout Linear_squat = findViewById(R.id.Linear_squat);
         LinearLayout Linear_pushup = findViewById(R.id.Linear_pushup);
+
+        outsideLayout = findViewById(R.id.outsideLayout);
 
         RadioGroup radioGroupOptions = findViewById(R.id.radioGroupOptions);
         RadioButton daysoption1 = findViewById(R.id.daysoption1);
@@ -127,6 +130,13 @@ public class ChallengeDialog extends AppCompatActivity {
                 // setValue : db에 insert
                 mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").setValue(account);
                 finish();
+            }
+        });
+        outsideLayout.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(ChallengeDialog.this, MainPage.class);
+                startActivity(intent);
             }
         });
 
