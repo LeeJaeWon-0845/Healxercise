@@ -15,6 +15,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.ListAdapter;
 import android.widget.ListView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -46,11 +47,14 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     public static int proximityCount;
     public static int progressDate;
 
+    //public static int percentage;
+
     String u_nickname = "jaewon";
 
     ImageView challImg;
     TextView currentDateTV;
     TextView currentProgressPer;
+    //ProgressBar currentProgressbar;
     ListView listView;
     CustomAdapter adapter;
     ArrayList<mydata> data;
@@ -89,7 +93,6 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                 Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
             }
         });
-
 
 
     }
@@ -137,13 +140,28 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
         currentDateTV = view.findViewById(R.id.currentDateTV);
         currentProgressPer = view.findViewById(R.id.currentProgressPer);
+       // currentProgressbar = view.findViewById(R.id.currentProgressbar);
         challImg = view.findViewById(R.id.challImg);
 
         giveUpChall = view.findViewById(R.id.giveUpChall);
 
         title.setText("챌린지");
-        currentDateTV.setText((progressDate+1)+"일차");
-        currentProgressPer.setText(calProgressPer()+"%");
+        currentDateTV.setText((progressDate + 1) + "일차");
+        currentProgressPer.setText("Total  "+calProgressPer() + "%");
+//        currentProgressbar.setIndeterminate(false);
+//        percentage = (int)Math.round(calProgressPer());
+//        //currentProgressbar.setProgress(20);
+//       // if(percentage<100&& percentage>0){
+//            currentProgressbar.setProgress(percentage);
+      //  }
+       // else{
+        //    Toast.makeText(getContext(), (int) Math.round(calProgressPer()) + "안댐", Toast.LENGTH_SHORT).show();
+       // }
+//        currentProgressbar.setProgress((int) Math.round(calProgressPer()));
+//        currentProgressbar.getProgressDrawable().setColorFilter(
+//                getResources().getColor(R.color.black),
+//                android.graphics.PorterDuff.Mode.SRC_IN
+//        );
 
 //        dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog, null);
 //        AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());
@@ -328,7 +346,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
             this.progress = progress;
         }
     }
-    public Double calProgressPer(){
-        return (((100*progressDate)+proximityCount)*100)/(challDate*100.0);
+
+    public double calProgressPer() {
+        return (((100 * progressDate) + proximityCount) * 100) / (challDate * 100.0);
     }
 }
