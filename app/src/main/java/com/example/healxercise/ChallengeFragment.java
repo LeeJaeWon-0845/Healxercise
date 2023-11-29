@@ -358,6 +358,9 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                 } else {
                     Intent intent = new Intent(getContext(), ChallengeDialog.class);
                     startActivity(intent);
+//                    Intent i = new Intent(getContext(), ChallengeDialog.class);
+//                    i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+//                    startActivity(i);
                 }
             }
 
