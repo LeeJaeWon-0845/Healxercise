@@ -26,6 +26,7 @@ public class MatchingCreate extends AppCompatActivity {
     private static final int REQUEST_ADDRESS = 1;
 
     TextView dateText,inputLoc;
+    TextView title;
     TimePicker inputTime;
     Button create, cancel;
     EditText inputWork, inputTitle;
@@ -37,6 +38,9 @@ public class MatchingCreate extends AppCompatActivity {
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.matching_create);
+
+        title = findViewById(R.id.toolbar_title);
+        title.setText("매칭생성");
 
         final String[] matchingnumber = {"3","4","5","6","7","8","9","10"};
 
