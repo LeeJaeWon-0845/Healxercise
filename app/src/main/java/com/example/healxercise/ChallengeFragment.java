@@ -85,26 +85,50 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
             challImg.setImageResource(R.drawable.pushups);
         }
         currentProgressPer.setText("Total  " + String.format("%.1f", calProgressPer()) + "%");
-        currentDateTV.setText((progressDate + 1) + "일차");
+        currentDateTV.setText((progressDate + 1) + "일차 / " + challDate + "일차");
+        if (progressDate == challDate) {
+            currentDateTV.setText((progressDate) + "일차 / " + challDate + "일차");
+        }
         percentage = (int) Math.round(calProgressPer());
         currentProgressbar.setProgress(percentage);
         data.clear();
 
-        for (int i = 0; i < challDate; i++) {
-            // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
-            if (i < progressDate) {
-                data.add(new mydata(i + 1, 100));
-            } else if (i == progressDate) {
-                if (proximityCount == 100) {
+        if (progressDate < 7) {
+            for (int i = 0; i < 7; i++) {
+                // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
+                if (i == challDate)
+                    break;
+                if (i < progressDate) {
+                    data.add(new mydata(i + 1, 100));
+                } else if (i == progressDate) {
+                    if (proximityCount == 100) {
+                        data.add(new mydata(i + 1, 0));
+                        continue;
+                    }
+                    data.add(new mydata(i + 1, proximityCount));
+                } else {
                     data.add(new mydata(i + 1, 0));
-                    continue;
                 }
-                data.add(new mydata(i + 1, proximityCount));
-            } else {
-                data.add(new mydata(i + 1, 0));
             }
-
+        } else {
+            for (int i = 0; i < progressDate + 1; i++) {
+                // 변경된 부분: 데이터 모델을 생성하여 리스트에 추가
+                if (i == challDate)
+                    break;
+                if (i < progressDate) {
+                    data.add(new mydata(i + 1, 100));
+                } else if (i == progressDate) {
+                    if (proximityCount == 100) {
+                        data.add(new mydata(i + 1, 0));
+                        continue;
+                    }
+                    data.add(new mydata(i + 1, proximityCount));
+                } else {
+                    data.add(new mydata(i + 1, 0));
+                }
+            }
         }
+
 //        adapter.notifyDataSetChanged();
 //        setListViewHeightBasedOnChildren(listView);
 
