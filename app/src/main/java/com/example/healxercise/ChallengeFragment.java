@@ -49,7 +49,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
     //public static int percentage;
 
-    String u_nickname = "jaewon";
+    public static String u_nickname = "jaewon";
 
     ImageView challImg;
     TextView currentDateTV;
@@ -122,6 +122,8 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         }
         adapter.notifyDataSetChanged();
         setListViewHeightBasedOnChildren(listView);
+        currentProgressPer.setText("Total  "+String.format("%.1f", calProgressPer())+ "%");
+
         //        data.add(new mydata(1,10));
 //        data.add(new mydata(2,40));
 

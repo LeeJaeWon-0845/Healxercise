@@ -119,6 +119,8 @@ public class HomeFragment extends Fragment {
             Log.e("HomeFragment", "Current user is null");
         }
 
+        loadChallData();
+
         lineChart = (LineChart) view.findViewById(R.id.chart);
 
         MyMarkerView marker = new MyMarkerView(view.getContext(), R.layout.markerviewtext);
@@ -361,6 +363,7 @@ public class HomeFragment extends Fragment {
         });
         return view;
     }
+
     public void changeBackground(LinearLayout clickedLayout) {
         if (ClickedLayout != null) {
             ClickedLayout.setBackgroundResource(R.drawable.chart_btn2);
@@ -368,5 +371,27 @@ public class HomeFragment extends Fragment {
         clickedLayout.setBackgroundResource(R.drawable.chart_btn);
 
         ClickedLayout = clickedLayout;
+    }
+
+    public void loadChallData() {
+        DatabaseReference mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
+        mDatabaseRef.child("UserAccount").child(ChallengeFragment.u_nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                UserChallenge value = snapshot.getValue(UserChallenge.class);
+                if (value != null) {
+                    ChallengeFragment.challType = value.getChallType();
+                    ChallengeFragment.challDate = value.getTotalDate();
+                    ChallengeFragment.proximityCount = value.getCurrentCount();
+                    ChallengeFragment.progressDate = value.getProgressDate();
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError databaseError) {
+                // 디비를 가져오던중 에러 발생 시
+                Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
+            }
+        });
     }
 }
