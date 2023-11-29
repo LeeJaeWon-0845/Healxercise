@@ -1,72 +1,98 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_margin="10dp">
+    android:layout_margin="10dp"
+    android:orientation="vertical">
 
     <ImageView
         android:id="@+id/meetMap"
         android:layout_width="match_parent"
         android:layout_height="225dp"
         android:src="@drawable/mapimage"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent" />
+        />
 
     <TextView
         android:id="@+id/meetDetTitle"
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textAlignment="center"
-        android:text="한강 러닝"
-        android:textSize="20dp"
-        android:textColor="@color/black"
-        android:textStyle="bold"
         android:layout_margin="10dp"
-        app:layout_constraintTop_toBottomOf="@+id/meetMap"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"/>
+        android:background="@drawable/whitebox"
+        android:text="한강 러닝"
+        android:textAlignment="center"
+        android:textColor="@color/black"
+        android:textSize="20dp"
+        android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/meetDetLocation"
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="집합장소\n서울특별시 영등포구 양화동 1-43"
-        android:textColor="@color/black"
-        android:textStyle="bold"
-        android:background="@drawable/radius"
-        android:textSize="20dp"
-        android:layout_marginTop="10dp"
-        android:padding="7dp"
-        app:layout_constraintTop_toBottomOf="@+id/meetDetTitle"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent" />
+        android:layout_marginVertical="5dp"
+        android:background="@drawable/whitebox"
+        android:elevation="5dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="15dp">
 
-    <TextView
-        android:id="@+id/meetDetTime"
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="집합장소"
+            android:textColor="@color/black"
+            android:textSize="19dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/meetDetLocation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="서울특별시 영등포구 양화동 1-43"
+            android:textColor="@color/black"
+            android:textSize="17dp" />
+    </LinearLayout>
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="일시\n2023-05-25 18:00"
-        android:textColor="@color/black"
-        android:textStyle="bold"
-        android:background="@drawable/radius"
-        android:textSize="20dp"
-        android:layout_marginTop="10dp"
-        android:padding="7dp"
-        app:layout_constraintTop_toBottomOf="@+id/meetDetLocation"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent" />
+        android:layout_marginVertical="5dp"
+        android:background="@drawable/whitebox"
+        android:elevation="5dp"
+        android:orientation="vertical"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="15dp">
 
-    <androidx.appcompat.widget.AppCompatButton
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="일시"
+            android:textColor="@color/black"
+            android:textSize="19dp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/meetDetTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="2023-05-25 18:00"
+            android:textColor="@color/black"
+            android:textSize="17dp" />
+    </LinearLayout>
+
+
+    <Button
         android:id="@+id/meetJoin"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:backgroundTint="#9AE0FF"
+        android:background="@drawable/btn_ok"
         android:text="신청하기"
-        android:textStyle="bold"
-        android:textSize="20dp"
         android:textColor="@color/black"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent" />
+        android:textSize="20dp"
+        android:textStyle="bold"
+        android:layout_marginTop="200dp"
+        android:layout_gravity="bottom"
+        />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
