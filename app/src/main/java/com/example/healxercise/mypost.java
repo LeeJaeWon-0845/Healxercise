@@ -34,9 +34,9 @@ public class mypost extends AppCompatActivity {
         adapter = new PostingListAdapter();
         postlist.setAdapter(adapter);
 
-        adapter.addItem(new PostingListItem("바나나 헬스장에서 같이 운동하실분.","내일 7시에 갈 예정인데 혹시 나랑같이 운동할사람 있나 등할거임","10/09 12:21",R.drawable.gym_health));
-        adapter.addItem(new PostingListItem("오늘 저녁 7시에 한강 뛸사람~!","ㅈㄱㄴ","10/09 09:50",R.drawable.river));
-        adapter.addItem(new PostingListItem("프로틴 요즘 뭐가 좋나요?","운동은 하고 있고 일반식 먹고있는데 근육이 잘안붙는거 같아서요 추천할만한거 있나요?","10/08 22:35",R.drawable.protein));
+//        adapter.addItem(new PostingListItem("바나나 헬스장에서 같이 운동하실분.","내일 7시에 갈 예정인데 혹시 나랑같이 운동할사람 있나 등할거임","10/09 12:21",R.drawable.gym_health));
+//        adapter.addItem(new PostingListItem("오늘 저녁 7시에 한강 뛸사람~!","ㅈㄱㄴ","10/09 09:50",R.drawable.river));
+//        adapter.addItem(new PostingListItem("프로틴 요즘 뭐가 좋나요?","운동은 하고 있고 일반식 먹고있는데 근육이 잘안붙는거 같아서요 추천할만한거 있나요?","10/08 22:35",R.drawable.protein));
 
         back.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -80,10 +80,10 @@ public class mypost extends AppCompatActivity {
             ImageView postingImage = convertView.findViewById(R.id.postingImage);
             LinearLayout linearLayout = convertView.findViewById(R.id.postingLayout);
 
-            postingTitle.setText(postingListItem.getPostingTitle());
-            postingContent.setText(postingListItem.getPostingContent());
-            postingDate.setText(postingListItem.getPostingDate());
-            postingImage.setImageResource(postingListItem.getPostingImage());
+//            postingTitle.setText(postingListItem.getPostingTitle());
+//            postingContent.setText(postingListItem.getPostingContent());
+//            postingDate.setText(postingListItem.getPostingDate());
+//            postingImage.setImageResource(postingListItem.getPostingImage());
 
             linearLayout.setOnClickListener(new View.OnClickListener() {
                 @Override

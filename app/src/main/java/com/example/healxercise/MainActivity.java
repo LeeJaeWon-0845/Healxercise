@@ -53,7 +53,7 @@ public class MainActivity extends AppCompatActivity {
     private EditText edID, edPW;
     private FirebaseAuth mFirebaseAuth;
     private DatabaseReference mDatabaseRef;
-    public static String nickname;
+    public static String nickname="jaewon";
     public static String email;
     public static boolean kakaoState = false;
     byte[] byteArray;

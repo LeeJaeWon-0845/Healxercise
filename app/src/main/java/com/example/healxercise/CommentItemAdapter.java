@@ -41,7 +41,7 @@ public class CommentItemAdapter extends RecyclerView.Adapter<CommentItemViewHold
     public CommentItemViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         LayoutInflater layoutInflater = (LayoutInflater) parent.getContext().getSystemService(Context.LAYOUT_INFLATER_SERVICE);
         View view = layoutInflater.inflate(R.layout.comment_listview_item, parent, false);
-        return new CommentItemViewHolder(view);
+        return new CommentItemViewHolder(view, view.getContext());
     }
 
     @Override

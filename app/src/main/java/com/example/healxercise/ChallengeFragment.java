@@ -70,7 +70,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 //        challDate = 7;
 //        challType = 1;
         chal = (AppCompatActivity) context;
-        updateChallData();
+        //updateChallData();
     }
 
     @Override
@@ -201,9 +201,11 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                                 proximityCount = 0;
                                 progressDate = 0;
                                 percentage = 0;
-                                HomeFragment homeFragment = new HomeFragment(); // HomeFragment는 실제 프래그먼트 클래스명으로 변경해야 합니다.
-                                getActivity().getSupportFragmentManager().beginTransaction().replace(container.getId(), homeFragment).commit();
+                                challDate = 7;
+                                challType = 1;
 
+                                Intent intent = new Intent(getActivity(), MainPage.class);
+                                startActivity(intent);
                             }
                         }).addOnFailureListener(new OnFailureListener() {
                             @Override
