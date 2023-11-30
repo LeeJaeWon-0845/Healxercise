@@ -128,7 +128,7 @@ public class ChallengeDialog extends AppCompatActivity {
                 account.setTotalDate(ChallengeFragment.challDate);
 
                 // setValue : db에 insert
-                mDatabaseRef.child("UserAccount").child(HomeFragment.uid).child("Challenge").setValue(account);
+                mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("Challenge").setValue(account);
                 finish();
             }
         });

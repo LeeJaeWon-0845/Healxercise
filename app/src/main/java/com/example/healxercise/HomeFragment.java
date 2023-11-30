@@ -56,9 +56,9 @@ public class HomeFragment extends Fragment {
 
     TextView nickTxtView;
 
-    public static String nickname;
+    public static String nickname="";
     public String email;
-    public static String uid;
+    //public static String uid;
 
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -94,7 +94,7 @@ public class HomeFragment extends Fragment {
         FirebaseAuth mAuth = FirebaseAuth.getInstance();
         FirebaseUser currentUser = mAuth.getCurrentUser();
 
-        uid = currentUser.getUid();
+        String uid = currentUser.getUid();
 
         if (currentUser != null) {
             email = currentUser.getEmail();
@@ -427,7 +427,7 @@ public class HomeFragment extends Fragment {
 
     public void loadChallData() {
         DatabaseReference mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
-        mDatabaseRef.child("UserAccount").child(uid).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
+        mDatabaseRef.child("UserAccount").child(nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 UserChallenge value = snapshot.getValue(UserChallenge.class);
