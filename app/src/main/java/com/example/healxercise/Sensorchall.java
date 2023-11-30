@@ -38,7 +38,7 @@ public class Sensorchall extends AppCompatActivity {
 
     SensorManager manager;
     Sensor proximity;
-    String u_nickname = "jaewon";
+    //String u_nickname = "jaewon";
 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -61,9 +61,9 @@ public class Sensorchall extends AppCompatActivity {
         proximity = manager.getDefaultSensor(Sensor.TYPE_PROXIMITY);
 
         mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
-        DatabaseReference valueRef = mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge");
+        DatabaseReference valueRef = mDatabaseRef.child("UserAccount").child(HomeFragment.uid).child("Challenge");
 
-        mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
+        mDatabaseRef.child("UserAccount").child(HomeFragment.uid).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 UserChallenge value = snapshot.getValue(UserChallenge.class);

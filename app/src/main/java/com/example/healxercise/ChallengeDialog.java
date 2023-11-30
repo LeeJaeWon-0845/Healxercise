@@ -121,14 +121,14 @@ public class ChallengeDialog extends AppCompatActivity {
                 FirebaseUser user = mFirebaseAuth.getCurrentUser();
 
                 UserChallenge account = new UserChallenge();
-                account.setNickname(u_nickname);
+                //account.setNickname(u_nickname);
                 account.setChallType(ChallengeFragment.challType);
                 account.setCurrentCount(0);
                 account.setProgressDate(0);
                 account.setTotalDate(ChallengeFragment.challDate);
 
                 // setValue : db에 insert
-                mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").setValue(account);
+                mDatabaseRef.child("UserAccount").child(HomeFragment.uid).child("Challenge").setValue(account);
                 finish();
             }
         });

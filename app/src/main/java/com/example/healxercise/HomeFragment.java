@@ -57,6 +57,7 @@ public class HomeFragment extends Fragment {
     TextView nickTxtView;
 
     public static String nickname;
+    public static String uid;
 
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -92,7 +93,7 @@ public class HomeFragment extends Fragment {
         FirebaseAuth mAuth = FirebaseAuth.getInstance();
         FirebaseUser currentUser = mAuth.getCurrentUser();
 
-        String uid;
+
         if (currentUser != null) {
             uid = currentUser.getUid();
 
@@ -114,7 +115,7 @@ public class HomeFragment extends Fragment {
 //                        Log.e("HomeFragment", "불러온 닉네임 " + nickname);
 //
 //                        Log.e("HomeFragment", "Email: " + email);
-                        nickTxtView.setText(nickname+"님");
+                        nickTxtView.setText(nickname+" 님");
                     } else {
                         Log.e("HomeFragment", "Data snapshot does not exist for UID: " + uid);
                     }
@@ -385,7 +386,7 @@ public class HomeFragment extends Fragment {
 
     public void loadChallData() {
         DatabaseReference mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
-        mDatabaseRef.child("UserAccount").child(ChallengeFragment.u_nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
+        mDatabaseRef.child("UserAccount").child(uid).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 UserChallenge value = snapshot.getValue(UserChallenge.class);

@@ -49,7 +49,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
     public static int percentage;
 
-    public static String u_nickname = "jaewon";
+    //public static String u_nickname = "jaewon";
 
     ImageView challImg;
     TextView currentDateTV;
@@ -218,7 +218,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                 dlg.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
-                        mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
+                        mDatabaseRef.child("UserAccount").child(HomeFragment.uid).child("Challenge").removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
                             @Override
                             public void onSuccess(Void aVoid) {
                                 Toast.makeText(getContext(), "챌린지 포기", Toast.LENGTH_SHORT).show();
@@ -370,7 +370,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
     public void updateChallData() {
         mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
-        mDatabaseRef.child("UserAccount").child(u_nickname).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
+        mDatabaseRef.child("UserAccount").child(HomeFragment.uid).child("Challenge").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 UserChallenge value = snapshot.getValue(UserChallenge.class);
