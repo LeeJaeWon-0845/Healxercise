@@ -128,8 +128,12 @@ public class welcome extends AppCompatActivity {
                             physicalInfo.setTheDate(LocalDate.now());
                             physicalInfo.setEmail(user.getEmail());
 
+                            UserNicknameList nickList = new UserNicknameList();
+                            nickList.setNickname(u_nickname);
+
                             // setValue : db에 insert
                             mDatabaseRef.child("UserAccount").child(user.getUid()).setValue(account);
+                            mDatabaseRef.child("UserNicknameList").setValue(nickList);
                             mDatabaseRef.child("UserAccount").child(user.getUid()).child("UserPhysicalInfo").setValue(physicalInfo);
 
 
