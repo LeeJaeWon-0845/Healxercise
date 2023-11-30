@@ -7,10 +7,12 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.TextView;
 
+import org.w3c.dom.Text;
+
 import java.util.ArrayList;
 
 public class MatchingListItemAdapter extends BaseAdapter {
-    ArrayList<MatchingListItem> meetItems = new ArrayList<MatchingListItem> ();
+    ArrayList<MatchingListItem> meetItems = new ArrayList<MatchingListItem>();
     Context context;
 
     @Override
@@ -44,10 +46,12 @@ public class MatchingListItemAdapter extends BaseAdapter {
         TextView dateText = convertView.findViewById(R.id.meetDate);
         TextView lvlText = convertView.findViewById(R.id.meetLvl);
         TextView schdlText = convertView.findViewById(R.id.meetSchedule);
+        TextView meetTime = convertView.findViewById(R.id.meetTime);
 
         titleText.setText(listItem.getTitle());
-        dateText.setText(listItem.getDate());
+        dateText.setText(listItem.getTheDate());
         lvlText.setText(listItem.getLevel());
+        meetTime.setText(listItem.getTheHour() + ":" + listItem.getTheMinute());
         schdlText.setText("신청 중");
 
         return convertView; //convertView View 객체를 리턴합니다.

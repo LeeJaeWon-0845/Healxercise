@@ -105,15 +105,17 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         }
 
         //어댑터에 아이템 적용
-        adapter =new MatchingListItemAdapter();
-        adapter.addItem(new MatchingListItem("같이 러닝할 사람", "서울틀별시 영등포구 양화동 1-43",
-                "2023/10/20", "18:00", "20", "러닝", "중"));
-        adapter.addItem(new MatchingListItem("축구 멤버 모집", "서울틀별시 영등포구 양화동 1-43",
-                "2023/10/25", "18:00", "20", "러닝", "하"));
-        adapter.addItem(new MatchingListItem("동작대교 10KM 러닝", "서울틀별시 영등포구 양화동 1-43",
-                "2023/10/25", "18:00", "20", "러닝", "상"));
-        adapter.addItem(new MatchingListItem("양화대교 5KM 러닝", "서울틀별시 영등포구 양화동 1-43",
-                "2023/10/25", "18:00", "20", "러닝", "하"));
+          adapter =new MatchingListItemAdapter();
+
+        adapter.addItem(new MatchingListItem("2019-11-11", "03","13","축구","상","3","함께해요","우리집","이게나야","임의매칭아디이다"));
+//        adapter.addItem(new MatchingListItem("같이 러닝할 사람", "서울틀별시 영등포구 양화동 1-43",
+//                "2023/10/20", "18:00", "20", "러닝", "중"));
+//        adapter.addItem(new MatchingListItem("축구 멤버 모집", "서울틀별시 영등포구 양화동 1-43",
+//                "2023/10/25", "18:00", "20", "러닝", "하"));
+//        adapter.addItem(new MatchingListItem("동작대교 10KM 러닝", "서울틀별시 영등포구 양화동 1-43",
+//                "2023/10/25", "18:00", "20", "러닝", "상"));
+//        adapter.addItem(new MatchingListItem("양화대교 5KM 러닝", "서울틀별시 영등포구 양화동 1-43",
+//                "2023/10/25", "18:00", "20", "러닝", "하"));
     }
 
     @Override

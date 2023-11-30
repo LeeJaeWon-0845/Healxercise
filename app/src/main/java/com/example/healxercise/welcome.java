@@ -2,11 +2,17 @@ package com.example.healxercise;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,13 +22,22 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
+import com.google.firebase.storage.UploadTask;
 
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.time.LocalDate;
 
 public class welcome extends AppCompatActivity {
@@ -135,16 +150,53 @@ public class welcome extends AppCompatActivity {
                             mDatabaseRef.child("UserNicknameList").child(u_nickname).setValue(nickList);
                             mDatabaseRef.child("UserAccount").child(u_nickname).child("UserPhysicalInfo").setValue(physicalInfo);
 
+                            StorageReference ppRef = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child("ProfileImage").child(u_nickname);
 
-                            AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
-                            AlertDialog dialog1 = bulider.setMessage("회원가입 되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
+
+                            LinearLayout linearLayout = new LinearLayout(welcome.this);
+                            linearLayout.setOrientation(LinearLayout.VERTICAL);
+                            ImageView imageView = new ImageView(welcome.this);
+                            imageView.setImageResource(R.drawable.profile_image);
+                            BitmapDrawable bitmapDrawable = (BitmapDrawable) imageView.getDrawable();
+                            Bitmap bitmap = bitmapDrawable.getBitmap();
+
+                            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                            bitmap.compress(Bitmap.CompressFormat.PNG, 100,baos);
+                            byte[] data = baos.toByteArray();
+
+                            UploadTask uploadTask= ppRef.putBytes(data);
+
+                            uploadTask.addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
                                 @Override
-                                public void onClick(DialogInterface dialog1, int which) {
-                                    Intent intent = new Intent(welcome.this, MainActivity.class);
-                                    startActivity(intent);
+                                public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+                                    AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
+                                    AlertDialog dialog1 = bulider.setMessage("회원가입 되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
+                                        @Override
+                                        public void onClick(DialogInterface dialog1, int which) {
+                                            Intent intent = new Intent(welcome.this, MainActivity.class);
+                                            startActivity(intent);
+                                        }
+                                    }).create();
+                                    dialog1.show();
                                 }
-                            }).create();
-                            dialog1.show();
+                            }).addOnFailureListener(new OnFailureListener() {
+                                @Override
+                                public void onFailure(@NonNull Exception e) {
+
+                                }
+                            });
+
+
+
+//                            AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
+//                            AlertDialog dialog1 = bulider.setMessage("회원가입 되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
+//                                @Override
+//                                public void onClick(DialogInterface dialog1, int which) {
+//                                    Intent intent = new Intent(welcome.this, MainActivity.class);
+//                                    startActivity(intent);
+//                                }
+//                            }).create();
+//                            dialog1.show();
                         } else {
                             Toast.makeText(welcome.this, "회원가입에 실패했습니다.", Toast.LENGTH_LONG).show();
                         }

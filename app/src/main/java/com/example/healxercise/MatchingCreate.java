@@ -6,6 +6,7 @@ import static com.example.healxercise.MatchingFragment.listView;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
@@ -16,9 +17,15 @@ import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.TimePicker;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
+import org.checkerframework.checker.units.qual.C;
 
 import java.util.Calendar;
 
@@ -33,6 +40,8 @@ public class MatchingCreate extends AppCompatActivity {
     Spinner inputNumber;
     RadioGroup level;
     RadioButton lvlVal;
+    String theDate, theHour, theMinute;
+    int hour=12, minute=00;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -59,6 +68,7 @@ public class MatchingCreate extends AppCompatActivity {
 
         inputLoc.setText("주소 입력");
 
+
         dateText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -72,6 +82,7 @@ public class MatchingCreate extends AppCompatActivity {
                             public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
                                 String selectedDate = year + "년 " + (month + 1) + "월 " + dayOfMonth + "일";
                                 dateText.setText(selectedDate);
+                                theDate = year+"-"+month+"-"+dayOfMonth;
                             }
                         },
                         Calendar.getInstance().get(Calendar.YEAR),
@@ -83,13 +94,80 @@ public class MatchingCreate extends AppCompatActivity {
             }
         });
 
+        inputTime.setOnTimeChangedListener(new TimePicker.OnTimeChangedListener() {
+            @Override
+            public void onTimeChanged(TimePicker timePicker, int i, int i1) {
+                hour = i;
+                theHour = String.valueOf(hour);
+                minute = i1;
+                theMinute = String.valueOf(minute);
+            }
+        });
+
         create.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if(theDate == null)
+                {
+                    Toast.makeText(MatchingCreate.this, "날짜를 입력해 주세요", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                if (theHour ==null || theMinute == null)
+                {
+                    Toast.makeText(MatchingCreate.this, "시간을 입력해주세요", Toast.LENGTH_SHORT).show();
+                }
+                if(inputWork.getText().toString().length() ==0)
+                {
+                    Toast.makeText(MatchingCreate.this, "운동 종류를 입력해주세요", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
                 lvlVal = findViewById(level.getCheckedRadioButtonId());
-                adapter.addItem(new MatchingListItem(inputTitle.getText().toString(), inputLoc.getText().toString(),
-                        dateText.getText().toString(), "18:00", inputNumber.getSelectedItem().toString(),
-                        inputWork.getText().toString(), lvlVal.getText().toString()));
+                if(lvlVal==null)
+                {
+                    Toast.makeText(MatchingCreate.this, "난이도를 입력해주세요", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                String peopleNum = inputNumber.getSelectedItem().toString();
+
+                if(inputTitle.getText().toString().length() == 0)
+                {
+                    Toast.makeText(MatchingCreate.this, "제목을 입력해주세요", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                if(inputLoc.getText().toString().equals("주소 입력"))
+                {
+                    Toast.makeText(MatchingCreate.this, "장소를 선택해주세요", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                //필요한거 날짜, 시간, 종류, 난이도, 인원, 제목, 장소,만든놈닉네임
+
+
+                Log.d("날짜는 : ",theDate);
+                Log.d("시간은 : ",theHour+":"+theMinute);
+                Log.d("종류는 : ",inputWork.getText().toString());
+                Log.d("난이도는 : ",lvlVal.getText().toString());
+                Log.d("인원은 : ",String.valueOf(peopleNum));
+                Log.d("제목은 : ",inputTitle.getText().toString());
+                Log.d("장소는 : ",inputLoc.getText().toString());
+                Log.d("생성자 닉 : ",HomeFragment.nickname);
+
+
+
+//                adapter.addItem(new MatchingListItem(inputTitle.getText().toString(), inputLoc.getText().toString(),
+//                        dateText.getText().toString(), "18:00", inputNumber.getSelectedItem().toString(),
+//                        inputWork.getText().toString(), lvlVal.getText().toString()));
+
+                DatabaseReference ref1= FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Matching");
+
+                String matchingId = ref1.push().getKey();
+
+                MatchingListItem matchingListItem = new MatchingListItem(theDate, theHour, theMinute, inputWork.getText().toString(), lvlVal.getText().toString(), String.valueOf(peopleNum), inputTitle.getText().toString(),inputLoc.getText().toString(),HomeFragment.nickname, matchingId);
+                ref1.child(matchingId).setValue(matchingListItem);
+
                 listView.setAdapter(adapter);
                 finish();
             }
