@@ -57,6 +57,7 @@ public class HomeFragment extends Fragment {
     TextView nickTxtView;
 
     public static String nickname;
+    public String email;
     public static String uid;
 
     public void onAttach(Context context) {
@@ -93,39 +94,80 @@ public class HomeFragment extends Fragment {
         FirebaseAuth mAuth = FirebaseAuth.getInstance();
         FirebaseUser currentUser = mAuth.getCurrentUser();
 
+        uid = currentUser.getUid();
 
         if (currentUser != null) {
-            uid = currentUser.getUid();
+            email = currentUser.getEmail();
+            DatabaseReference databaseReference1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount");
 
-
-            DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(uid);
-
-            databaseReference.addListenerForSingleValueEvent(new ValueEventListener() {
+            databaseReference1.addListenerForSingleValueEvent(new ValueEventListener() { //UserAccount를 가져옴
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    UserAccount value = snapshot.getValue(UserAccount.class);
-                    if (value != null) {
+                    for(DataSnapshot userSnapshot : snapshot.getChildren())
+                    {
+                        //UserAccount의 자식들인 닉네임을 하나씩 검사 각 닉네임은userSnapshot에 담긴다
+                        String nickname1= userSnapshot.getKey();   //닉네임을 가져온다
 
-                        String email = value.getEmail();
-                        String password = value.getPassword();
-                        nickname = value.getNickname();
+                        //해당 닉네임의 유저 정보를 가져온다
+                        DatabaseReference emailRef = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(nickname1);
+                        emailRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                            @Override
+                            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                                String unknownEmail = snapshot.child("email").getValue(String.class);
+                                if(email.equals(unknownEmail))
+                                {
+                                     nickname = snapshot.child("nickname").getValue(String.class);
+                                     //uid = snapshot.child("idToken").getValue(String.class);
+                                     Log.d("test", "현재 회원의 nickname은"+nickname+"이고 uid는" + uid);
+                                   //Toast.makeText(getContext(), "현재 회원의 nickname은"+nickname+"이고 uid는" + uid, Toast.LENGTH_SHORT).show();
+                                }
 
-                        //TODO. 고치기
-                        //nicktoolbar.setText(email);
-//                        Log.e("HomeFragment", "불러온 닉네임 " + nickname);
-//
-//                        Log.e("HomeFragment", "Email: " + email);
-                        nickTxtView.setText(nickname+" 님");
-                    } else {
-                        Log.e("HomeFragment", "Data snapshot does not exist for UID: " + uid);
+                            }
+
+                            @Override
+                            public void onCancelled(@NonNull DatabaseError error) {
+
+                            }
+                        });
                     }
                 }
 
                 @Override
                 public void onCancelled(@NonNull DatabaseError error) {
-                    Log.e("HomeFragment", "Error getting data", error.toException());
+
                 }
             });
+//            uid = currentUser.getUid();
+//
+//
+//            DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(uid);
+//
+//            databaseReference.addListenerForSingleValueEvent(new ValueEventListener() {
+//                @Override
+//                public void onDataChange(@NonNull DataSnapshot snapshot) {
+//                    UserAccount value = snapshot.getValue(UserAccount.class);
+//                    if (value != null) {
+//
+//                        String email = value.getEmail();
+//                        String password = value.getPassword();
+//                        nickname = value.getNickname();
+//
+//                        //TODO. 고치기
+//                        //nicktoolbar.setText(email);
+////                        Log.e("HomeFragment", "불러온 닉네임 " + nickname);
+////
+////                        Log.e("HomeFragment", "Email: " + email);
+//                        nickTxtView.setText(nickname+" 님");
+//                    } else {
+//                        Log.e("HomeFragment", "Data snapshot does not exist for UID: " + uid);
+//                    }
+//                }
+//
+//                @Override
+//                public void onCancelled(@NonNull DatabaseError error) {
+//                    Log.e("HomeFragment", "Error getting data", error.toException());
+//                }
+//            });
         } else {
             Log.e("HomeFragment", "Current user is null");
         }
