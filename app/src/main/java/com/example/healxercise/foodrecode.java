@@ -10,6 +10,9 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+
 import java.util.Calendar;
 
 import devs.mulham.horizontalcalendar.HorizontalCalendar;
@@ -22,6 +25,8 @@ public class foodrecode extends AppCompatActivity {
     int year, month, day;
 
     ImageView gallery1,gallery2,gallery3,gallery4;
+    private FirebaseDatabase mFirebaseDB = FirebaseDatabase.getInstance(); //파이어베이스 DB
+    private DatabaseReference mDatabaseRef = mFirebaseDB.getReference("Healxercise").child("Food");//실시간
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -102,7 +107,6 @@ public class foodrecode extends AppCompatActivity {
                 startActivityForResult(intent, 4);
             }
         });
-
     }
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -134,11 +138,6 @@ public class foodrecode extends AppCompatActivity {
                 break;
         }
     }
-//    public boolean onOptionsItemSelected(MenuItem item) {
-//        switch (item.getItemId()) {
-//            case android.R.id.home :
-//                finish();
-//        }
-//        return super.onOptionsItemSelected(item);
-//    }
+
+
 }
