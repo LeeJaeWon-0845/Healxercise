@@ -2,15 +2,11 @@ package com.example.healxercise;
 
 import static android.content.Context.MODE_PRIVATE;
 
-import static androidx.core.content.ContextCompat.getSystemService;
-
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
-import android.location.LocationManager;
-import android.location.LocationRequest;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.InflateException;
@@ -19,45 +15,31 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.Button;
-import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.maps.CameraUpdate;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.MapFragment;
 import com.google.android.gms.maps.OnMapReadyCallback;
-import com.google.android.gms.maps.SupportMapFragment;
-import com.google.android.gms.maps.model.BitmapDescriptorFactory;
-import com.google.android.gms.maps.model.CameraPosition;
-import com.google.android.gms.maps.model.GroundOverlayOptions;
 import com.google.android.gms.maps.model.LatLng;
-import com.google.android.gms.maps.model.Marker;
 import com.google.android.gms.maps.model.MarkerOptions;
-import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.OnSuccessListener;
-import com.google.android.gms.tasks.Task;
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
-import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-import com.kakao.sdk.user.model.User;
 
 import java.util.Calendar;
 import java.util.HashMap;
-import java.util.Locale;
 import java.util.Map;
 
 import devs.mulham.horizontalcalendar.HorizontalCalendar;
@@ -95,6 +77,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     public static ListView listView; //매치 리스트
     public static MatchingFragment fragment;
     int year, month, day;
+    String myNick;
 
     private FirebaseDatabase mFirebaseDB = FirebaseDatabase.getInstance(); //파이어베이스 DB
     private DatabaseReference mDatabaseRef = mFirebaseDB.getReference("Healxercise").child("Location");//실시간
@@ -140,7 +123,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         }catch (InflateException e){
             // 구글맵 View가 이미 inflate되어 있는 상태이므로, 에러를 무시합니다.
         }
-
+        myNick = HomeFragment.nickname.toString();
         ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, MODE_PRIVATE);
         MapFragment mapFragment = (MapFragment) getActivity().getFragmentManager().findFragmentById(R.id.randomMap);
         mapFragment.getMapAsync(this);
@@ -222,19 +205,48 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                     @Override
                     public void onDataChange(@NonNull DataSnapshot snapshot) {
                         //사용자 목록을 받아옴
+                        Location myLoc = new Location("Service Provider");
+                        Location oppoLoc = new Location("Service Provider");
+                        String oppoName = "";
+                        boolean myDataCheck = false, oppoDataCheck = false;
+
                         for(DataSnapshot userSnapshot : snapshot.getChildren()) {
-                            //현재 사용자와 이름이 다를 시
                             String name = userSnapshot.getKey().toString();
-                            if(!name.equals("Nickname")) {
+                            //내 데이터 검색
+                            if(name.equals(myNick)) {
+                                UserLocation mine = userSnapshot.getValue(UserLocation.class);
+                                myLoc.setLatitude(mine.getLatitude());
+                                myLoc.setLongitude(mine.getLongitude());
+                                myDataCheck = true;
+                            }
+                            //다른 사용자 데이터 검색
+                            else if(!name.equals(myNick)) {
                                 //사용자의 위치를 받아오기
                                 UserLocation value = userSnapshot.getValue(UserLocation.class);
-                                Log.d("User Location", value.getLantitude().toString());
+                                oppoName = value.getName();
+                                oppoLoc.setLatitude(value.getLatitude());
+                                oppoLoc.setLongitude(value.getLongitude());
+                                oppoDataCheck = true;
                             }
+                            //내 데이터와 상대의 데이터가 모두 채워졌다면
+                            if(myDataCheck && oppoDataCheck)
+                                break;
                         }
-                        String user = snapshot.getKey().toString();
-                        UserLocation value = snapshot.child("Nickname").getValue(UserLocation.class);
-                        String lan = value.getLantitude().toString();
-                        Log.d("Lan", lan);
+
+                        //마커 띄우기
+                        MarkerOptions myMarker = new MarkerOptions();
+                        myMarker.position(new LatLng(myLoc.getLatitude(), myLoc.getLongitude()));
+                        myMarker.title(myNick);
+                        mMap.addMarker(myMarker);
+
+                        MarkerOptions oppoMarker = new MarkerOptions();
+                        Log.e("yyj", String.valueOf(oppoLoc.getLatitude()));
+                        oppoMarker.position(new LatLng(oppoLoc.getLatitude(), oppoLoc.getLongitude()));
+                        oppoMarker.title(oppoName);
+                        Log.e("ww", String.valueOf(oppoMarker.getPosition()));
+                        mMap.addMarker(oppoMarker);
+
+                        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(myLoc.getLatitude(), myLoc.getLongitude()), 15));
                     }
 
                     @Override
@@ -275,7 +287,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                     //(37.584, 126.925);
                     //(location.getLatitude(), location.getLongitude());
                     mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(location.getLatitude(), location.getLongitude()), 15));
-                    saveLocation("Nickname", wayLatitude, wayLongitude);
+                    saveLocation(myNick, wayLatitude, wayLongitude);
                 }
             }
         });
@@ -315,7 +327,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
 
 class UserLocation {
     String name;
-    Double lantitude;
+    Double latitude;
     Double longitude;
 
     public UserLocation() {} //생성자 메소드
@@ -328,12 +340,12 @@ class UserLocation {
         this.name = name;
     }
 
-    public Double getLantitude() {
-        return lantitude;
+    public Double getLatitude() {
+        return latitude;
     }
 
-    public void setLantitude(Double lantitude) {
-        this.lantitude = lantitude;
+    public void setLatitude(Double latitude) {
+        this.latitude = latitude;
     }
 
     public Double getLongitude() {
@@ -344,16 +356,16 @@ class UserLocation {
         this.longitude = longitude;
     }
 
-    public UserLocation(String name, Double lantitude, Double longitude) {
+    public UserLocation(String name, Double latitude, Double longitude) {
         this.name = name;
-        this.lantitude = lantitude;
+        this.latitude = latitude;
         this.longitude = longitude;
     }
 
     public Map<String, Object> toMap() {
         HashMap<String, Object> result = new HashMap<>();
         result.put("name", name);
-        result.put("lantitude", lantitude);
+        result.put("latitude", latitude);
         result.put("longitude", longitude);
 
         return result;
