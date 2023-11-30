@@ -69,6 +69,9 @@
             android:name=".PostScreen"
             android:label="게시글작성" />
         <activity
+            android:name=".PostEditScreen"
+            android:label="게시글수정" />
+        <activity
             android:name=".mymatching"
             android:label="내 매칭 보기" />
         <activity

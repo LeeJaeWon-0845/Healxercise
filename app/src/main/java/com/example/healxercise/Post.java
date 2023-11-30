@@ -133,7 +133,7 @@ public class Post extends AppCompatActivity {
                                         name.setText(postNickname+"님");
                                         time.setText(theDate+" "+theHour+":"+theMinute);
 
-                                        if(postNickname.equals(MainActivity.nickname))
+                                        if(postNickname.equals(HomeFragment.nickname))
                                         {
                                             edit.setVisibility(View.VISIBLE);
                                             delete.setVisibility(View.VISIBLE);
@@ -253,7 +253,7 @@ public class Post extends AppCompatActivity {
                                         name.setText(postNickname+"님");
                                         time.setText(theDate+" "+theHour+":"+theMinute);
 
-                                        if(postNickname.equals(MainActivity.nickname))
+                                        if(postNickname.equals(HomeFragment.nickname))
                                         {
                                             edit.setVisibility(View.VISIBLE);
                                             delete.setVisibility(View.VISIBLE);
@@ -323,7 +323,7 @@ public class Post extends AppCompatActivity {
                                         }
                                         for (int j=0; j<(int)snapshot.getChildrenCount();j++)
                                         {
-                                            if(MainActivity.nickname.equals(array2[j]))
+                                            if(HomeFragment.nickname.equals(array2[j]))
                                             {
                                                 like.setImageResource(R.drawable.like_black);
                                                 check = true;
@@ -361,11 +361,11 @@ public class Post extends AppCompatActivity {
             public void onClick(View v) {
                 if(check)
                 {
-                    ref2.child(MainActivity.nickname).removeValue();
+                    ref2.child(HomeFragment.nickname).removeValue();
                 }else if(!check)
                 {
-                    LikeClass likeClass = new LikeClass(MainActivity.nickname, postId);
-                    ref2.child(MainActivity.nickname).setValue(likeClass);
+                    LikeClass likeClass = new LikeClass(HomeFragment.nickname, postId);
+                    ref2.child(HomeFragment.nickname).setValue(likeClass);
                 }
 
             }
@@ -398,13 +398,13 @@ public class Post extends AppCompatActivity {
                     commentDetail = commentEditText.getText().toString();
                     commentEditText.setText("");
 
-                    String commentNickname = MainActivity.nickname;
+                    //String commentNickname = MainActivity.nickname;
                     String commentId = ref1.push().getKey();
 
-                    CommentClass commentClass = new CommentClass(commentId, postId, MainActivity.nickname, commentDetail);
+                    CommentClass commentClass = new CommentClass(commentId, postId, HomeFragment.nickname, commentDetail);
                     ref1.child(commentId).setValue(commentClass);
 
-                    adapter.addItem(new CommentListItem(MainActivity.nickname ,commentDetail,commentId,postId));
+                    adapter.addItem(new CommentListItem(HomeFragment.nickname ,commentDetail,commentId,postId));
                 }
             }
         });
@@ -445,10 +445,10 @@ public class Post extends AppCompatActivity {
 //                        DatabaseReference ref4 = FirebaseDatabase.getInstance().getReference("Healxercise").child("Post").child("Like").child(postId);
 //                        ref4.removeValue();
 
-                        DatabaseReference ref1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(MainActivity.nickname).child("Post").child(postId);
+                        DatabaseReference ref1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Post").child(postId);
                         ref1.removeValue();
 
-                        StorageReference ref2 = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child(MainActivity.nickname).child("Post").child(postId);
+                        StorageReference ref2 = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Post").child(postId);
                         ref2.delete();
                         finish();
                     }

@@ -45,7 +45,7 @@ public class CommentItemViewHolder extends RecyclerView.ViewHolder {
         commentDetail.setText(item.getDetail());
 
 
-        if (!item.getCommentNickname().equals(MainActivity.nickname)){
+        if (!item.getCommentNickname().equals(HomeFragment.nickname)){
             commentDelete.setVisibility(View.GONE);
         }
 

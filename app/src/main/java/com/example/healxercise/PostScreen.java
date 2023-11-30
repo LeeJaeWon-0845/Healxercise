@@ -102,7 +102,7 @@ public class PostScreen extends AppCompatActivity {
 
 
                 //=============================================================================
-                String nickname = MainActivity.nickname;
+                String nickname = HomeFragment.nickname;
 
 
                 //MainPage.nickname, MainPage.email
