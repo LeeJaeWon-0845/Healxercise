@@ -56,7 +56,7 @@ public class HomeFragment extends Fragment {
 
     TextView nickTxtView;
 
-    public static String nickname="";
+    public static String nickname="";   // ""로 초기화 안하면 null child 에러남
     public String email;
     //public static String uid;
 
