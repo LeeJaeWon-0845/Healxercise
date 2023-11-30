@@ -129,8 +129,8 @@ public class welcome extends AppCompatActivity {
                             physicalInfo.setEmail(user.getEmail());
 
                             // setValue : db에 insert
-                            mDatabaseRef.child("UserAccount").child(u_nickname).setValue(account);
-                            mDatabaseRef.child("UserAccount").child(u_nickname).child("UserPhysicalInfo").setValue(physicalInfo);
+                            mDatabaseRef.child("UserAccount").child(user.getUid()).setValue(account);
+                            mDatabaseRef.child("UserAccount").child(user.getUid()).child("UserPhysicalInfo").setValue(physicalInfo);
 
 
                             AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);

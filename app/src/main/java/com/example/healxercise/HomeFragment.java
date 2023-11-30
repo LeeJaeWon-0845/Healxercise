@@ -54,6 +54,10 @@ public class HomeFragment extends Fragment {
 
     private DatabaseReference databaseReference;
 
+    TextView nickTxtView;
+
+    public static String nickname;
+
     public void onAttach(Context context) {
         super.onAttach(context);
     }
@@ -75,6 +79,7 @@ public class HomeFragment extends Fragment {
         LinearLayout fatCircle = (LinearLayout) view.findViewById(R.id.fat_circle);
         LinearLayout foodbtn = view.findViewById(R.id.foodbtn);
         LinearLayout exercisebtn = view.findViewById(R.id.exercisebtn);
+        nickTxtView = view.findViewById(R.id.toolbar_nickname);
 
 //        viewPager2 = view.findViewById(R.id.viewPager2);
 //        itemAdapter = new ItemAdapter(images);
@@ -91,20 +96,25 @@ public class HomeFragment extends Fragment {
         if (currentUser != null) {
             uid = currentUser.getUid();
 
-            DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference("UserAccount").child(uid);
+
+            DatabaseReference databaseReference = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(uid);
 
             databaseReference.addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    if (snapshot.exists()) {
+                    UserAccount value = snapshot.getValue(UserAccount.class);
+                    if (value != null) {
 
-                        String email = snapshot.child("email").getValue(String.class);
-                        String password = snapshot.child("password").getValue(String.class);
+                        String email = value.getEmail();
+                        String password = value.getPassword();
+                        nickname = value.getNickname();
 
                         //TODO. 고치기
                         //nicktoolbar.setText(email);
-
-                        Log.e("HomeFragment", "Email: " + email);
+//                        Log.e("HomeFragment", "불러온 닉네임 " + nickname);
+//
+//                        Log.e("HomeFragment", "Email: " + email);
+                        nickTxtView.setText(nickname+"님");
                     } else {
                         Log.e("HomeFragment", "Data snapshot does not exist for UID: " + uid);
                     }
