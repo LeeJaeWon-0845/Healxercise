@@ -121,7 +121,6 @@ public class welcome extends AppCompatActivity {
                             account.setHeight(u_height);
 
                             UserPhysicalInfo physicalInfo = new UserPhysicalInfo();
-
                             physicalInfo.setWeight(u_weight);
                             physicalInfo.setFatMass(Float.valueOf(0));
                             physicalInfo.setMuscleMass(Float.valueOf(0));
@@ -133,7 +132,7 @@ public class welcome extends AppCompatActivity {
 
                             // setValue : db에 insert
                             mDatabaseRef.child("UserAccount").child(user.getUid()).setValue(account);
-                            mDatabaseRef.child("UserNicknameList").setValue(nickList);
+                            mDatabaseRef.child("UserNicknameList").child(u_nickname).setValue(nickList);
                             mDatabaseRef.child("UserAccount").child(user.getUid()).child("UserPhysicalInfo").setValue(physicalInfo);
 
 
