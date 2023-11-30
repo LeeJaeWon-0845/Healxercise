@@ -38,6 +38,9 @@ public class MypageFragment extends Fragment {
         LinearLayout myimg = view.findViewById(R.id.myimg);
         LinearLayout password = view.findViewById(R.id.password);
         TextView btnlogout = view.findViewById(R.id.btnlogout);
+        TextView nickname = view.findViewById(R.id.nickname);
+
+        nickname.setText(HomeFragment.nickname+" 님");
         mychall.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
