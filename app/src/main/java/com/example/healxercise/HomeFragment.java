@@ -103,10 +103,9 @@ public class HomeFragment extends Fragment {
             databaseReference1.addListenerForSingleValueEvent(new ValueEventListener() { //UserAccount를 가져옴
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    for(DataSnapshot userSnapshot : snapshot.getChildren())
-                    {
+                    for (DataSnapshot userSnapshot : snapshot.getChildren()) {
                         //UserAccount의 자식들인 닉네임을 하나씩 검사 각 닉네임은userSnapshot에 담긴다
-                        String nickname1= userSnapshot.getKey();   //닉네임을 가져온다
+                        String nickname1 = userSnapshot.getKey();   //닉네임을 가져온다
 
                         //해당 닉네임의 유저 정보를 가져온다
                         DatabaseReference emailRef = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(nickname1);
@@ -114,12 +113,12 @@ public class HomeFragment extends Fragment {
                             @Override
                             public void onDataChange(@NonNull DataSnapshot snapshot) {
                                 String unknownEmail = snapshot.child("email").getValue(String.class);
-                                if(email.equals(unknownEmail))
-                                {
-                                     nickname = snapshot.child("nickname").getValue(String.class);
-                                     //uid = snapshot.child("idToken").getValue(String.class);
-                                     Log.d("test", "현재 회원의 nickname은"+nickname+"이고 uid는" + uid);
-                                   //Toast.makeText(getContext(), "현재 회원의 nickname은"+nickname+"이고 uid는" + uid, Toast.LENGTH_SHORT).show();
+                                if (email.equals(unknownEmail)) {
+                                    nickname = snapshot.child("nickname").getValue(String.class);
+                                    nickTxtView.setText(nickname + " 님");
+                                    //uid = snapshot.child("idToken").getValue(String.class);
+                                    Log.d("test", "현재 회원의 nickname은" + nickname + "이고 uid는" + uid);
+                                    //Toast.makeText(getContext(), "현재 회원의 nickname은"+nickname+"이고 uid는" + uid, Toast.LENGTH_SHORT).show();
                                 }
 
                             }
