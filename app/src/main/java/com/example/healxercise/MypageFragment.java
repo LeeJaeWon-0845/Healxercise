@@ -1,6 +1,7 @@
 package com.example.healxercise;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -15,10 +16,12 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 
+import com.google.firebase.auth.FirebaseAuth;
+
 import org.w3c.dom.Text;
 
 public class MypageFragment extends Fragment {
-
+    private FirebaseAuth mFirebaseAuth;
 
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -39,6 +42,7 @@ public class MypageFragment extends Fragment {
         LinearLayout password = view.findViewById(R.id.password);
         TextView btnlogout = view.findViewById(R.id.btnlogout);
         TextView nickname = view.findViewById(R.id.nickname);
+        mFirebaseAuth = FirebaseAuth.getInstance();
 
         nickname.setText(HomeFragment.nickname+" 님");
         mychall.setOnClickListener(new View.OnClickListener() {
@@ -89,7 +93,16 @@ public class MypageFragment extends Fragment {
                 AlertDialog.Builder dlg = new AlertDialog.Builder(getContext());
                 dlg.setTitle("로그아웃");
                 dlg.setMessage("로그아웃하시겠습니까?");
-                dlg.setPositiveButton("확인",null);
+                dlg.setPositiveButton("확인",new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        // 확인 버튼이 클릭되었을 때 처리할 코드를 여기에 작성합니다.
+                        mFirebaseAuth.signOut();
+                        Intent intent = new Intent(getContext(),MainActivity.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK | Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(intent);
+                    }
+                });
                 dlg.setNegativeButton("취소",null);
                 dlg.show();
             }
