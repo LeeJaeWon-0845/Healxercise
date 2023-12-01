@@ -57,6 +57,7 @@ public class CommunityFragment extends Fragment {
         super.onAttach(context);
         // cm = (AppCompatActivity) context;
     }
+
     public void onResume() {
         super.onResume();
         // cm.setTitle("커뮤니티");
@@ -68,9 +69,8 @@ public class CommunityFragment extends Fragment {
         ref_1.addListenerForSingleValueEvent(new ValueEventListener() { //
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                k=0;
-                for(DataSnapshot userSnapshot : snapshot.getChildren())
-                {
+                k = 0;
+                for (DataSnapshot userSnapshot : snapshot.getChildren()) {
                     String postNickname = userSnapshot.getKey(); // 유저 닉네임을 받아옴
                     DatabaseReference userPostRef = ref_1.child(postNickname).child("Post");
                     postArray = new String[100][7];
@@ -78,24 +78,22 @@ public class CommunityFragment extends Fragment {
                     userPostRef.addListenerForSingleValueEvent(new ValueEventListener() {
                         @Override
                         public void onDataChange(@NonNull DataSnapshot snapshot) {
-                            for (DataSnapshot postSnapshot : snapshot.getChildren())
-                            {
+                            for (DataSnapshot postSnapshot : snapshot.getChildren()) {
                                 String postId = postSnapshot.getKey();
                                 DatabaseReference postInfoRef = userPostRef.child(postId);
                                 postInfoRef.addListenerForSingleValueEvent(new ValueEventListener() {
                                     @Override
                                     public void onDataChange(@NonNull DataSnapshot snapshot) {
-                                        if(snapshot.exists())
-                                        {
-                                            postArray[k][0]=snapshot.child("postId").getValue(String.class);
-                                            postArray[k][1]=snapshot.child("postTitle").getValue(String.class);
-                                            postArray[k][2]=snapshot.child("postDetail").getValue(String.class);
-                                            postArray[k][3]=snapshot.child("postDate").getValue(String.class);
-                                            postArray[k][4]=snapshot.child("postHour").getValue(String.class);
-                                            postArray[k][5]=snapshot.child("postMinute").getValue(String.class);
-                                            postArray[k][6]=postNickname;
+                                        if (snapshot.exists()) {
+                                            postArray[k][0] = snapshot.child("postId").getValue(String.class);
+                                            postArray[k][1] = snapshot.child("postTitle").getValue(String.class);
+                                            postArray[k][2] = snapshot.child("postDetail").getValue(String.class);
+                                            postArray[k][3] = snapshot.child("postDate").getValue(String.class);
+                                            postArray[k][4] = snapshot.child("postHour").getValue(String.class);
+                                            postArray[k][5] = snapshot.child("postMinute").getValue(String.class);
+                                            postArray[k][6] = postNickname;
 
-                                            adapter.addItem(new PostingListItem(postArray[k][0],postArray[k][1],postArray[k][2],postArray[k][3],postArray[k][4],postArray[k][5],postArray[k][6]));
+                                            adapter.addItem(new PostingListItem(postArray[k][0], postArray[k][1], postArray[k][2], postArray[k][3], postArray[k][4], postArray[k][5], postArray[k][6]));
                                             list.setAdapter(adapter);
                                         }
                                     }
@@ -119,7 +117,6 @@ public class CommunityFragment extends Fragment {
             }
 
 
-
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
 
@@ -138,6 +135,7 @@ public class CommunityFragment extends Fragment {
     ListView list;
     int k;
     String postArray[][];
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_community, container, false);
@@ -157,7 +155,6 @@ public class CommunityFragment extends Fragment {
                 getActivity().startActivity(intent);
             }
         });
-
 
 
         return view;
@@ -201,7 +198,7 @@ class PostingListAdapter extends BaseAdapter {
 
         postingTitle.setText(postingListItem.getPostTitle());
         postingContent.setText(postingListItem.getPostDetail());
-        postingDate.setText(postingListItem.getPostDate()+" "+postingListItem.getPostHour()+":"+postingListItem.getPostMinute());
+        postingDate.setText(postingListItem.getPostDate() + " " + postingListItem.getPostHour() + ":" + postingListItem.getPostMinute());
 
         StorageReference postImage = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child(postingListItem.getPostNickname()).child("Post").child(postingListItem.getPostId());
 
@@ -223,7 +220,7 @@ class PostingListAdapter extends BaseAdapter {
             @Override
             public void onClick(View v) {
                 Intent intent = new Intent(context, Post.class);
-                intent.putExtra("postId",postingListItem.getPostId());
+                intent.putExtra("postId", postingListItem.getPostId());
                 context.startActivity(intent);
 
             }
@@ -244,19 +241,19 @@ class PostingListAdapter extends BaseAdapter {
 
 }
 
-class PostingListItem{
+class PostingListItem {
     private String postTitle;
     private String postDate; // yyyy-MM-dd
 
     private String postDetail;
-    private  String postHour;
-    private  String postMinute;
-    private  String postId;
+    private String postHour;
+    private String postMinute;
+    private String postId;
     private String postNickname;
     //아이디 타이틀 데이트 시 분 닉
 
 
-    public Date getDate(){
+    public Date getDate() {
         String strDate = getPostDate();
         String[] splittedDate = strDate.split("-");
         int hour = Integer.parseInt(getPostHour());
@@ -271,8 +268,14 @@ class PostingListItem{
 
         return date;
     }
-    public String getPostId(){return postId;}
-    public void setPostId(){this.postId = postId;}
+
+    public String getPostId() {
+        return postId;
+    }
+
+    public void setPostId() {
+        this.postId = postId;
+    }
 
     public String getPostTitle() {
         return postTitle;
@@ -289,6 +292,7 @@ class PostingListItem{
     public void setPostDetail(String postDetail) {
         this.postDetail = postDetail;
     }
+
     public String getPostDate() {
         return postDate;
     }
@@ -297,19 +301,32 @@ class PostingListItem{
         this.postDate = postDate;
     }
 
-    public String getPostHour(){return postHour;}
+    public String getPostHour() {
+        return postHour;
+    }
 
-    public void setPostHour(String postHour){this.postHour=postHour;}
+    public void setPostHour(String postHour) {
+        this.postHour = postHour;
+    }
 
-    public String getPostMinute(){return postMinute;}
-    public void setPostMinute(){this.postMinute=postMinute;}
+    public String getPostMinute() {
+        return postMinute;
+    }
 
-    public String getPostNickname(){return postNickname;}
+    public void setPostMinute() {
+        this.postMinute = postMinute;
+    }
 
-    public void setPostNickname(String postNickname){this.postNickname=postNickname;}
+    public String getPostNickname() {
+        return postNickname;
+    }
+
+    public void setPostNickname(String postNickname) {
+        this.postNickname = postNickname;
+    }
 
 
-    PostingListItem(String postId,String postTitle,String postDetail,String postDate, String postHour, String postMinute, String postNickname) {
+    PostingListItem(String postId, String postTitle, String postDetail, String postDate, String postHour, String postMinute, String postNickname) {
         this.postId = postId;
         this.postTitle = postTitle;
         this.postDetail = postDetail;

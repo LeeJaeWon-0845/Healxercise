@@ -37,6 +37,8 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
 import java.util.Calendar;
 import java.util.HashMap;
@@ -80,7 +82,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     String myNick;
 
     private FirebaseDatabase mFirebaseDB = FirebaseDatabase.getInstance(); //파이어베이스 DB
-    private DatabaseReference mDatabaseRef = mFirebaseDB.getReference("Healxercise").child("Location");//실시간
+    private DatabaseReference mDatabaseRef = mFirebaseDB.getReference("Healxercise").child("Location");
+    private StorageReference mStorageRef = FirebaseStorage.getInstance().getReference("Healxercise").child("Food");
     public MatchingFragment(MypageFragment mypageFragment) {
         // Required empty public constructor
         this.mypageFragment = mypageFragment;

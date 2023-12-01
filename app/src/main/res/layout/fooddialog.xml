@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
+    android:layout_width="600px"
     android:layout_height="wrap_content"
     android:layout_gravity="center"
     android:orientation="vertical"
     android:padding="10dp">
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
 
@@ -15,51 +15,58 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="5dp"
-            android:text="식사시간 : "
+            android:text="식사시간"
             android:textSize="20dp"
             android:textStyle="bold" />
 
-        <EditText
+        <Spinner
             android:id="@+id/foodTimeInput"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="5dp"
-            android:hint="식사시간" />
+            android:layout_margin="5dp" />
     </LinearLayout>
 
     <EditText
         android:id="@+id/foodExpInput"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="200dp"
+        android:gravity="top"
         android:hint="식단 입력" />
 
     <ImageView
         android:id="@+id/foodImage"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_gravity="center"
         android:layout_margin="5dp"
-        android:layout_gravity="center"/>
+        android:src="@drawable/baseline_camera_alt_24" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
+
         <Button
             android:id="@+id/cancelBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="거절"
             android:layout_margin="5dp"
-            android:background="@drawable/btn_normal"/>
+            android:layout_weight="1"
+            android:background="@drawable/btn_normal"
+            android:text="취소"
+            android:textSize="20dp"
+            android:textStyle="bold" />
+
         <Button
             android:id="@+id/submitBtn"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="수락"
             android:layout_margin="5dp"
-            android:background="@drawable/btn_normal"/>
+            android:layout_weight="1"
+            android:background="@drawable/btn_normal"
+            android:text="저장"
+            android:textSize="20dp"
+            android:textStyle="bold" />
     </LinearLayout>
 
 </LinearLayout>
