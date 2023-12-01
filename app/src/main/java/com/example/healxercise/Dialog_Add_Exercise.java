@@ -21,9 +21,13 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 
 import devs.mulham.horizontalcalendar.HorizontalCalendar;
 import devs.mulham.horizontalcalendar.utils.HorizontalCalendarListener;
@@ -33,6 +37,8 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
     TextView exerDetailTV;
     ImageButton addSetBtn, timer, closeDialog;
     ScrollView scroll;
+
+    private DatabaseReference mDatabaseRef; //실시간
 
     Button addExerciseBtn, resetExerciseBtn;
     static String exerTotalTxt = "";
@@ -44,6 +50,8 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.dialog_add_exercise);
 
+        mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
+
         exerNameEdit = findViewById(R.id.exerName_edit);
         inputCount = findViewById(R.id.inputCount);
         inputKilogram = findViewById(R.id.inputKilogram);
@@ -52,8 +60,14 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
         timer = findViewById(R.id.timer);
         closeDialog = findViewById(R.id.close_dialog);
         scroll = findViewById(R.id.scroll);
-        addExerciseBtn =findViewById(R.id.addExerciseBtn);
+        addExerciseBtn = findViewById(R.id.addExerciseBtn);
         resetExerciseBtn = findViewById(R.id.resetExerciseBtn);
+
+        long now = System.currentTimeMillis();
+        Date date = new Date(now);
+        SimpleDateFormat theDate = new SimpleDateFormat("yyyy-MM-dd");
+
+        exerDetailTV.setText(exerTotalTxt);
 
         addSetBtn.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -63,9 +77,9 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                 if (userInput_Count.equals("")) {
                     Toast.makeText(Dialog_Add_Exercise.this, "횟수를 입력해주세요.", Toast.LENGTH_SHORT).show();
                 } else if (!isNumeric(userInput_Count) || !isNumeric(userInput_Kilogram)) {
-                    Toast.makeText(Dialog_Add_Exercise.this, "숫자로 입력해주세요.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(Dialog_Add_Exercise.this, "숫자를 입력해주세요.", Toast.LENGTH_SHORT).show();
                 } else {
-                    exerTotalTxt += (++setCount+" 세트 " + userInput_Count + " 회 " + userInput_Kilogram + " Kg\n");
+                    exerTotalTxt += (++setCount + " 세트 " + userInput_Count + " 회 " + userInput_Kilogram + " Kg\n");
                     exerDetailTV.setText(exerTotalTxt);
                     scroll.fullScroll(ScrollView.FOCUS_DOWN);
                 }
@@ -75,7 +89,18 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
         addExerciseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                String exerDate = theDate.format(date);
 
+                if(exerNameEdit.getText().toString().equals("")||exerDetailTV.getText().toString().equals("")){
+                    Toast.makeText(Dialog_Add_Exercise.this, "운동과 운동 내용을 입력해주세요.", Toast.LENGTH_SHORT).show();
+                }else{
+                    UserExercise userExercise = new UserExercise();
+                    userExercise.setName(exerNameEdit.getText().toString());
+                    userExercise.setDetail(exerTotalTxt);
+
+                    mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("UserExercise").child(exerDate).child(exerNameEdit.getText().toString()).setValue(userExercise);
+                    finish();
+                }
             }
         });
         resetExerciseBtn.setOnClickListener(new View.OnClickListener() {
@@ -84,8 +109,8 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                 exerDetailTV.setText("");
                 inputKilogram.setText("");
                 inputCount.setText("");
-                setCount=0;
-                exerTotalTxt="";
+                setCount = 0;
+                exerTotalTxt = "";
             }
         });
         closeDialog.setOnClickListener(new View.OnClickListener() {
