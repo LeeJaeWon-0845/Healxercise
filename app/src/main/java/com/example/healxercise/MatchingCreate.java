@@ -32,7 +32,7 @@ import java.util.Calendar;
 public class MatchingCreate extends AppCompatActivity {
     private static final int REQUEST_ADDRESS = 1;
 
-    TextView dateText,inputLoc;
+    TextView dateText, inputLoc;
     TextView title;
     TimePicker inputTime;
     Button create, cancel;
@@ -41,7 +41,7 @@ public class MatchingCreate extends AppCompatActivity {
     RadioGroup level;
     RadioButton lvlVal;
     String theDate, theHour, theMinute;
-    int hour=12, minute=00;
+    int hour = 12, minute = 00;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
@@ -51,7 +51,7 @@ public class MatchingCreate extends AppCompatActivity {
         title = findViewById(R.id.toolbar_title);
         title.setText("매칭생성");
 
-        final String[] matchingnumber = {"3","4","5","6","7","8","9","10"};
+        final String[] matchingnumber = {"3", "4", "5", "6", "7", "8", "9", "10"};
 
         create = findViewById(R.id.createMeetBtn);
         cancel = findViewById(R.id.cancelMeetBtn);
@@ -82,7 +82,7 @@ public class MatchingCreate extends AppCompatActivity {
                             public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
                                 String selectedDate = year + "년 " + (month + 1) + "월 " + dayOfMonth + "일";
                                 dateText.setText(selectedDate);
-                                theDate = year+"-"+(month+1)+"-"+dayOfMonth;
+                                theDate = year + "-" + (month + 1) + "-" + dayOfMonth;
                             }
                         },
                         Calendar.getInstance().get(Calendar.YEAR),
@@ -107,65 +107,57 @@ public class MatchingCreate extends AppCompatActivity {
         create.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if(theDate == null)
-                {
+                if (theDate == null) {
                     Toast.makeText(MatchingCreate.this, "날짜를 입력해 주세요", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
-                if (theHour ==null || theMinute == null)
-                {
+                if (theHour == null || theMinute == null) {
                     Toast.makeText(MatchingCreate.this, "시간을 입력해주세요", Toast.LENGTH_SHORT).show();
                 }
-                if(inputWork.getText().toString().length() ==0)
-                {
+                if (inputWork.getText().toString().length() == 0) {
                     Toast.makeText(MatchingCreate.this, "운동 종류를 입력해주세요", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 lvlVal = findViewById(level.getCheckedRadioButtonId());
-                if(lvlVal==null)
-                {
+                if (lvlVal == null) {
                     Toast.makeText(MatchingCreate.this, "난이도를 입력해주세요", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 String peopleNum = inputNumber.getSelectedItem().toString();
 
-                if(inputTitle.getText().toString().length() == 0)
-                {
+                if (inputTitle.getText().toString().length() == 0) {
                     Toast.makeText(MatchingCreate.this, "제목을 입력해주세요", Toast.LENGTH_SHORT).show();
                     return;
                 }
-                if(inputLoc.getText().toString().equals("주소 입력"))
-                {
+                if (inputLoc.getText().toString().equals("주소 입력")) {
                     Toast.makeText(MatchingCreate.this, "장소를 선택해주세요", Toast.LENGTH_SHORT).show();
                     return;
                 }
 
                 //필요한거 날짜, 시간, 종류, 난이도, 인원, 제목, 장소,만든놈닉네임
 
-
-                Log.d("날짜는 : ",theDate);
-                Log.d("시간은 : ",theHour+":"+theMinute);
-                Log.d("종류는 : ",inputWork.getText().toString());
-                Log.d("난이도는 : ",lvlVal.getText().toString());
-                Log.d("인원은 : ",String.valueOf(peopleNum));
-                Log.d("제목은 : ",inputTitle.getText().toString());
-                Log.d("장소는 : ",inputLoc.getText().toString());
-                Log.d("생성자 닉 : ",HomeFragment.nickname);
-
+                Log.d("날짜는 : ", theDate);
+                Log.d("시간은 : ", theHour + ":" + theMinute);
+                Log.d("종류는 : ", inputWork.getText().toString());
+                Log.d("난이도는 : ", lvlVal.getText().toString());
+                Log.d("인원은 : ", String.valueOf(peopleNum));
+                Log.d("제목은 : ", inputTitle.getText().toString());
+                Log.d("장소는 : ", inputLoc.getText().toString());
+                Log.d("생성자 닉 : ", HomeFragment.nickname);
 
 
 //                adapter.addItem(new MatchingListItem(inputTitle.getText().toString(), inputLoc.getText().toString(),
 //                        dateText.getText().toString(), "18:00", inputNumber.getSelectedItem().toString(),
 //                        inputWork.getText().toString(), lvlVal.getText().toString()));
 
-                DatabaseReference ref1= FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Matching");
+                DatabaseReference ref1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Matching");
 
                 String matchingId = ref1.push().getKey();
 
-                MatchingListItem matchingListItem = new MatchingListItem(theDate, theHour, theMinute, inputWork.getText().toString(), lvlVal.getText().toString(), String.valueOf(peopleNum), inputTitle.getText().toString(),inputLoc.getText().toString(),HomeFragment.nickname, matchingId);
+                MatchingListItem matchingListItem = new MatchingListItem(theDate, theHour, theMinute, inputWork.getText().toString(), lvlVal.getText().toString(), String.valueOf(peopleNum), inputTitle.getText().toString(), inputLoc.getText().toString(), HomeFragment.nickname, matchingId);
                 ref1.child(matchingId).setValue(matchingListItem);
 
                 ref1.child(matchingId).child("HeadCount").child(HomeFragment.nickname).setValue(HomeFragment.nickname);
@@ -178,7 +170,7 @@ public class MatchingCreate extends AppCompatActivity {
         inputLoc.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent (MatchingCreate.this,Googlemap_matching.class);
+                Intent intent = new Intent(MatchingCreate.this, Googlemap_matching.class);
                 startActivityForResult(intent, REQUEST_ADDRESS);
             }
         });
@@ -190,6 +182,7 @@ public class MatchingCreate extends AppCompatActivity {
             }
         });
     }
+
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 

@@ -2,16 +2,19 @@ package com.example.healxercise;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.webkit.MimeTypeMap;
 import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
 import android.widget.Button;
@@ -56,6 +59,7 @@ public class foodrecode extends AppCompatActivity {
     Dialog foodSave;
     Button foodBtn;
     Uri uri;
+    String imgUrl;
     private ActivityResultLauncher<Intent> activityResultLauncher;
     private FirebaseDatabase mFirebaseDB = FirebaseDatabase.getInstance(); //파이어베이스 DB
     private DatabaseReference mDatabaseRef = mFirebaseDB.getReference("Healxercise").child("Food");
@@ -65,7 +69,7 @@ public class foodrecode extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        myNick = HomeFragment.nickname.toString();
+        myNick = HomeFragment.nickname;
         setContentView(R.layout.foodrecord);
 
         foodBtn = findViewById(R.id.saveDietBtn);
@@ -125,6 +129,7 @@ public class foodrecode extends AppCompatActivity {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                     uri = result.getData().getData();
                     foodImg.setImageURI(uri);
+                    Log.e("image", uri.toString());
                 }
             }
         });
@@ -158,8 +163,9 @@ public class foodrecode extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 //TODO. 식단 저장
-                FoodListItem foodListItem = new FoodListItem(foodTxt.getText().toString());
-                mDatabaseRef.child(myNick).child(date).child(meal).setValue(foodListItem);
+                FoodListItem foodListItem = new FoodListItem(foodTxt.getText().toString(), imgUrl);
+                mDatabaseRef.child(myNick).child(date).child(foodMeal.getSelectedItem().toString()).setValue(foodListItem);
+                uploadImageToFirebaseStorage(uri);
                 foodSave.dismiss();
                 Toast.makeText(foodrecode.this, "식단 입력 완료!", Toast.LENGTH_SHORT).show();
             }
@@ -171,6 +177,27 @@ public class foodrecode extends AppCompatActivity {
                 foodSave.dismiss();
             }
         });
+    }
+
+    private void uploadImageToFirebaseStorage(Uri uri) {
+        if (uri != null) {
+            StorageReference fileReference = mStorageRef.child(System.currentTimeMillis() + "." + getFileExtension(uri));
+
+            fileReference.putFile(uri).addOnSuccessListener(taskSnapshot -> {
+                imgUrl = uri.toString();
+                Toast.makeText(foodrecode.this, "이미지 업로드 성공", Toast.LENGTH_SHORT).show();
+            }).addOnFailureListener(e -> {
+                Toast.makeText(foodrecode.this, "이미지 업로드 실패", Toast.LENGTH_SHORT).show();
+            });
+        } else {
+            Toast.makeText(foodrecode.this, "파일이 정해지지 않았습니다", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private String getFileExtension(Uri uri) {
+        ContentResolver contentResolver = getContentResolver();
+        MimeTypeMap mimeTypeMap = MimeTypeMap.getSingleton();
+        return mimeTypeMap.getExtensionFromMimeType(contentResolver.getType(uri));
     }
 }
 
@@ -217,6 +244,7 @@ class FoodListAdapter extends BaseAdapter {
 class FoodListItem {
     private String foodMeal; //식사 종류
     private String foodText; //식사 내용
+    private String foodImg; //식사 이미지
 
     public FoodListItem() {
     } //생성자 메소드
@@ -229,7 +257,16 @@ class FoodListItem {
         return foodText;
     }
 
-    FoodListItem(String foodText) {
+    public void setFoodImg(String foodImg) {
+        this.foodImg = foodImg;
+    }
+
+    public String getFoodImg() {
+        return foodImg;
+    }
+
+    FoodListItem(String foodText, String foodImg) {
         this.foodText = foodText;
+        this.foodImg = foodImg;
     }
 }
