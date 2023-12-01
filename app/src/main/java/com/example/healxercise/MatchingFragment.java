@@ -110,7 +110,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         //어댑터에 아이템 적용
           adapter =new MatchingListItemAdapter();
 
-        adapter.addItem(new MatchingListItem("2019-11-11", "03","13","축구","상","3","함께해요","우리집","이게나야","임의매칭아디이다"));
+        adapter.addItem(new MatchingListItem("2023-12-8", "11","19","축구","상","3","키퍼, 오른쪽풀백 구함","대한민국 서울특별시 마포구 성산동515","3대500파운드","-Nk_37Xq6xHbD9oREGZQ"));
 //        adapter.addItem(new MatchingListItem("같이 러닝할 사람", "서울틀별시 영등포구 양화동 1-43",
 //                "2023/10/20", "18:00", "20", "러닝", "중"));
 //        adapter.addItem(new MatchingListItem("축구 멤버 모집", "서울틀별시 영등포구 양화동 1-43",
@@ -157,13 +157,13 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             @Override
             //아이템 클릭 시 발생하는 이벤트
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
-                Intent intent1 = new Intent(getActivity(), MatchingDetail.class);
+                //Intent intent1 = new Intent(getActivity(), MatchingDetail.class);
                 Intent intent2 = new Intent(getActivity(), MatchingCreateDetail.class);;
 
                 if(adapter.getCount() > 1) {
                     startActivity(intent2);
                 } else {
-                    startActivity(intent1);
+                   // startActivity(intent1);
                 }
             }
         });

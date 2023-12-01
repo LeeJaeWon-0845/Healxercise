@@ -1,6 +1,8 @@
 package com.example.healxercise;
 
 import android.content.Context;
+import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,6 +55,22 @@ public class MatchingListItemAdapter extends BaseAdapter {
         lvlText.setText(listItem.getLevel());
         meetTime.setText(listItem.getTheHour() + ":" + listItem.getTheMinute());
         schdlText.setText("신청 중");
+
+        convertView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent1 = new Intent(context, MatchingDetail.class);
+                intent1.putExtra("matchingId", listItem.getMatchingId());
+                intent1.putExtra("nickname", listItem.getNickname());
+                intent1.putExtra("nop",listItem.getNop());
+                intent1.putExtra("location",listItem.getLocation());
+                Log.d("matchingId", listItem.getMatchingId());
+                Log.d("nickname", listItem.getNickname());
+                Log.d("nop", listItem.getNop());
+                Log.d("location", listItem.getLocation());
+                context.startActivity(intent1);
+            }
+        });
 
         return convertView; //convertView View 객체를 리턴합니다.
     }

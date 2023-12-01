@@ -82,7 +82,7 @@ public class MatchingCreate extends AppCompatActivity {
                             public void onDateSet(DatePicker view, int year, int month, int dayOfMonth) {
                                 String selectedDate = year + "년 " + (month + 1) + "월 " + dayOfMonth + "일";
                                 dateText.setText(selectedDate);
-                                theDate = year+"-"+month+"-"+dayOfMonth;
+                                theDate = year+"-"+(month+1)+"-"+dayOfMonth;
                             }
                         },
                         Calendar.getInstance().get(Calendar.YEAR),
@@ -167,6 +167,8 @@ public class MatchingCreate extends AppCompatActivity {
 
                 MatchingListItem matchingListItem = new MatchingListItem(theDate, theHour, theMinute, inputWork.getText().toString(), lvlVal.getText().toString(), String.valueOf(peopleNum), inputTitle.getText().toString(),inputLoc.getText().toString(),HomeFragment.nickname, matchingId);
                 ref1.child(matchingId).setValue(matchingListItem);
+
+                ref1.child(matchingId).child("HeadCount").child(HomeFragment.nickname).setValue(HomeFragment.nickname);
 
                 listView.setAdapter(adapter);
                 finish();
