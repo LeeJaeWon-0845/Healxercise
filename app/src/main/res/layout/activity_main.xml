@@ -25,6 +25,7 @@
         android:layout_marginTop="20dp"
         android:hint="아이디"
         android:minHeight="48dp"
+        android:singleLine="true"
         android:id="@+id/edID"/>
 
     <EditText
