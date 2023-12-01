@@ -88,7 +88,26 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
         addbtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent (ExerciseRecodeActivity.this,add_exercise.class);
+//                Intent intent = new Intent (ExerciseRecodeActivity.this,add_exercise.class);
+//                startActivity(intent);
+//                Dialog timerDialog = new timerset(ExerciseRecodeActivity.this);
+//                timerDialog.show();
+
+                // YourActivity.java 파일 내에서 실행
+
+
+//                View dialogView = View.inflate(ExerciseRecodeActivity.this, R.layout.dialog_add_exercise, null);
+//                AlertDialog.Builder dlg = new AlertDialog.Builder(ExerciseRecodeActivity.this);
+//                dlg.setView(dialogView);
+//                dlg.setPositiveButton("운동 추가", new DialogInterface.OnClickListener() {
+//                    @Override
+//                    public void onClick(DialogInterface dialog, int which) {
+//                        // 확인 버튼을 눌렀을 때의 동작을 여기에 추가
+//                    }
+//                });
+//                dlg.show();
+
+                Intent intent = new Intent(getApplicationContext(),Dialog_Add_Exercise.class);
                 startActivity(intent);
             }
         });
