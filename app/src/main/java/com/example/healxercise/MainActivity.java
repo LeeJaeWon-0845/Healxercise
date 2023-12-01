@@ -93,8 +93,8 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View v) {
 
-                String id = edID.getText().toString();
-                String pw = edPW.getText().toString();
+                String id = edID.getText().toString().trim();
+                String pw = edPW.getText().toString().trim();
                 email = id;
 
                 if (id.length() == 0 || pw.length() == 0) {
