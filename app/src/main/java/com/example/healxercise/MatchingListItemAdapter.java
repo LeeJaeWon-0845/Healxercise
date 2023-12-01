@@ -12,6 +12,7 @@ import android.widget.TextView;
 import org.w3c.dom.Text;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 
 public class MatchingListItemAdapter extends BaseAdapter {
     ArrayList<MatchingListItem> meetItems = new ArrayList<MatchingListItem>();
@@ -75,7 +76,15 @@ public class MatchingListItemAdapter extends BaseAdapter {
         return convertView; //convertView View 객체를 리턴합니다.
     }
 
+
     public void addItem(MatchingListItem item) {
         meetItems.add(item);
+
+        meetItems.sort(new Comparator<MatchingListItem>() {
+            @Override
+            public int compare(MatchingListItem matchingListItem, MatchingListItem t1) {
+                return matchingListItem.getDate().before(t1.getDate()) ? -1 : 0;
+            }
+        });
     }
 }

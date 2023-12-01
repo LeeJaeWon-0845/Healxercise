@@ -40,6 +40,8 @@ import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
+import org.checkerframework.checker.units.qual.C;
+
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
@@ -47,13 +49,90 @@ import java.util.Map;
 import devs.mulham.horizontalcalendar.HorizontalCalendar;
 import devs.mulham.horizontalcalendar.utils.HorizontalCalendarListener;
 
-public class MatchingFragment extends Fragment implements OnMapReadyCallback{
+public class MatchingFragment extends Fragment implements OnMapReadyCallback {
 
     public void onAttach(Context context) {
         super.onAttach(context);
     }
+
     public void onResume() {
         super.onResume();
+
+
+        DatabaseReference ref_1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount");
+        ref_1.addListenerForSingleValueEvent(new ValueEventListener() { //
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                checknow =0;
+                k = 0;
+                for (DataSnapshot userSnapshot : snapshot.getChildren()) {
+                    String matchNickname = userSnapshot.getKey();
+                    DatabaseReference userMatchRef = ref_1.child(matchNickname).child("Matching");
+                    matchArray = new String[100][10];
+                    userMatchRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            for (DataSnapshot postSnapshot : snapshot.getChildren()) {
+                                String matchId = postSnapshot.getKey();//매칭아이디 받아오기
+                                Log.d("매칭아이디는",matchId);
+                                DatabaseReference matchInfoRef = userMatchRef.child(matchId);
+                                matchInfoRef.addValueEventListener(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot matchSnapshot) {
+                                            if (matchSnapshot.exists()) {
+                                                matchArray[k][0] = matchSnapshot.child("theDate").getValue(String.class);
+                                                matchArray[k][1] = matchSnapshot.child("theHour").getValue(String.class);
+                                                matchArray[k][2] = matchSnapshot.child("theMinute").getValue(String.class);
+                                                matchArray[k][3] = matchSnapshot.child("workType").getValue(String.class);
+                                                matchArray[k][4] = matchSnapshot.child("level").getValue(String.class);
+                                                matchArray[k][5] = matchSnapshot.child("nop").getValue(String.class);
+                                                matchArray[k][6] = matchSnapshot.child("title").getValue(String.class);
+                                                matchArray[k][7] = matchSnapshot.child("location").getValue(String.class);
+                                                matchArray[k][8] = matchSnapshot.child("nickname").getValue(String.class);
+                                                matchArray[k][9] = matchSnapshot.child("matchingId").getValue(String.class);
+
+                                                k++;
+                                                Log.d("매칭아이디는", String.valueOf(k));
+                                            }
+
+                                            adapter = new MatchingListItemAdapter();
+                                            for (int i = 0; i < k; i++)
+                                            {
+                                                if (matchArray[i][0].equals(str_date))
+                                                {
+                                                    Log.d("","옴ㅋㅋㅋ");
+                                                    adapter.addItem(new MatchingListItem(matchArray[i][0], matchArray[i][1], matchArray[i][2], matchArray[i][3], matchArray[i][4], matchArray[i][5], matchArray[i][6], matchArray[i][7], matchArray[i][8], matchArray[i][9]));
+                                                }
+
+                                            }
+                                            listView.setAdapter(adapter);
+                                            checknow=1;
+                                    }
+
+                                    @Override
+                                    public void onCancelled(@NonNull DatabaseError error) {
+
+                                    }
+                                });
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+
+                        }
+                    });
+                }
+                // postArray정렬필요==========================================================================================================
+            }
+
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+
+        });
     }
 
     // TODO: Rename parameter arguments, choose names that match
@@ -64,7 +143,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
-
+    int k = 0;
+    int checknow=0;
     static View view;
 
     public static MatchingListItemAdapter adapter;
@@ -76,6 +156,11 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     ConstraintLayout matchingView, randomMatchingView;
     FloatingActionButton meetCreate, currLoc; //매치 생성 버튼, 현재 위치 버튼
     HorizontalCalendar horizontalCalendar;
+    String[][] matchArray;
+    String syear, smonth, sday,str_date;
+    //str_date =
+    Calendar cal = Calendar.getInstance();
+    int y,m,d;
     public static ListView listView; //매치 리스트
     public static MatchingFragment fragment;
     int year, month, day;
@@ -84,6 +169,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
     private FirebaseDatabase mFirebaseDB = FirebaseDatabase.getInstance(); //파이어베이스 DB
     private DatabaseReference mDatabaseRef = mFirebaseDB.getReference("Healxercise").child("Location");
     private StorageReference mStorageRef = FirebaseStorage.getInstance().getReference("Healxercise").child("Food");
+
     public MatchingFragment(MypageFragment mypageFragment) {
         // Required empty public constructor
         this.mypageFragment = mypageFragment;
@@ -108,24 +194,22 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         }
 
         //어댑터에 아이템 적용
-          adapter =new MatchingListItemAdapter();
+        adapter = new MatchingListItemAdapter();
+        y=cal.get(Calendar.YEAR);
+        m = cal.get(Calendar.MONTH)+1;
+        d = cal.get(Calendar.DAY_OF_MONTH);
+        str_date = String.valueOf(y)+"-"+String.valueOf(m)+"-"+String.valueOf(d);
 
-        adapter.addItem(new MatchingListItem("2023-12-8", "11","19","축구","상","3","키퍼, 오른쪽풀백 구함","대한민국 서울특별시 마포구 성산동515","3대500파운드","-Nk_37Xq6xHbD9oREGZQ"));
-//        adapter.addItem(new MatchingListItem("같이 러닝할 사람", "서울틀별시 영등포구 양화동 1-43",
-//                "2023/10/20", "18:00", "20", "러닝", "중"));
-//        adapter.addItem(new MatchingListItem("축구 멤버 모집", "서울틀별시 영등포구 양화동 1-43",
-//                "2023/10/25", "18:00", "20", "러닝", "하"));
-//        adapter.addItem(new MatchingListItem("동작대교 10KM 러닝", "서울틀별시 영등포구 양화동 1-43",
-//                "2023/10/25", "18:00", "20", "러닝", "상"));
-//        adapter.addItem(new MatchingListItem("양화대교 5KM 러닝", "서울틀별시 영등포구 양화동 1-43",
-//                "2023/10/25", "18:00", "20", "러닝", "하"));
+
+        //adapter.addItem(new MatchingListItem("2023-12-8", "11","19","축구","상","3","키퍼, 오른쪽풀백 구함","대한민국 서울특별시 마포구 성산동515","3대500파운드","-Nk_37Xq6xHbD9oREGZQ"));
+
     }
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         try {
             view = inflater.inflate(R.layout.fragment_matching, container, false);
-        }catch (InflateException e){
+        } catch (InflateException e) {
             // 구글맵 View가 이미 inflate되어 있는 상태이므로, 에러를 무시합니다.
         }
         myNick = HomeFragment.nickname.toString();
@@ -158,21 +242,22 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             //아이템 클릭 시 발생하는 이벤트
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long l) {
                 //Intent intent1 = new Intent(getActivity(), MatchingDetail.class);
-                Intent intent2 = new Intent(getActivity(), MatchingCreateDetail.class);;
+                Intent intent2 = new Intent(getActivity(), MatchingCreateDetail.class);
+                ;
 
-                if(adapter.getCount() > 1) {
+                if (adapter.getCount() > 1) {
                     startActivity(intent2);
                 } else {
-                   // startActivity(intent1);
+                    // startActivity(intent1);
                 }
             }
         });
 
         Calendar startDate = Calendar.getInstance();
-        startDate.add(Calendar.MONTH,-1);
+        startDate.add(Calendar.MONTH, -1);
 
         Calendar endDate = Calendar.getInstance();
-        endDate.add(Calendar.MONTH,1);
+        endDate.add(Calendar.MONTH, 1);
 
         // Check if horizontalCalendar is already initialized
         if (horizontalCalendar != null) {
@@ -187,9 +272,29 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
             horizontalCalendar.setCalendarListener(new HorizontalCalendarListener() {
                 @Override
                 public void onDateSelected(Calendar date, int position) {
+                    int year, month, day;
+
                     year = date.get(Calendar.YEAR);
-                    month = date.get(Calendar.MONTH) + 1;
+                    month = date.get(Calendar.MONTH)+1;
                     day = date.get(Calendar.DAY_OF_MONTH);
+
+                    syear = String.valueOf(year);
+                    smonth = String.valueOf(month);
+                    sday = String.valueOf(day);
+
+                    str_date = syear+"-"+smonth+"-"+sday;
+
+
+
+                    if (checknow==1){
+                        adapter = new MatchingListItemAdapter();
+                        for (int i = 0; i < k; i++)
+                        {
+                            if (matchArray[i][0].equals(str_date))
+                                adapter.addItem(new MatchingListItem(matchArray[i][0], matchArray[i][1], matchArray[i][2], matchArray[i][3], matchArray[i][4], matchArray[i][5], matchArray[i][6], matchArray[i][7], matchArray[i][8], matchArray[i][9]));
+                        }
+                        listView.setAdapter(adapter);
+                    }
                 }
             });
         }
@@ -201,6 +306,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                 startActivity(intent);
             }
         });
+
+
 
         currLoc.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -215,17 +322,17 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                         String oppoName = "";
                         boolean myDataCheck = false, oppoDataCheck = false;
 
-                        for(DataSnapshot userSnapshot : snapshot.getChildren()) {
+                        for (DataSnapshot userSnapshot : snapshot.getChildren()) {
                             String name = userSnapshot.getKey().toString();
                             //내 데이터 검색
-                            if(name.equals(myNick)) {
+                            if (name.equals(myNick)) {
                                 UserLocation mine = userSnapshot.getValue(UserLocation.class);
                                 myLoc.setLatitude(mine.getLatitude());
                                 myLoc.setLongitude(mine.getLongitude());
                                 myDataCheck = true;
                             }
                             //다른 사용자 데이터 검색
-                            else if(!name.equals(myNick)) {
+                            else if (!name.equals(myNick)) {
                                 //사용자의 위치를 받아오기
                                 UserLocation value = userSnapshot.getValue(UserLocation.class);
                                 oppoName = value.getName();
@@ -234,7 +341,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
                                 oppoDataCheck = true;
                             }
                             //내 데이터와 상대의 데이터가 모두 채워졌다면
-                            if(myDataCheck && oppoDataCheck)
+                            if (myDataCheck && oppoDataCheck)
                                 break;
                         }
 
@@ -271,8 +378,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         FusedLocationProviderClient mFusedLocationClient = LocationServices.getFusedLocationProviderClient(this.getContext());
 
         //현재위치 핸들링을 위한 동적 권한 수락 요청
-        if(ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED){
-            ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION},MODE_PRIVATE);
+        if (ActivityCompat.checkSelfPermission(getActivity(), Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(getActivity(), new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, MODE_PRIVATE);
         } else {
             mMap.setMyLocationEnabled(true);
             mMap.getUiSettings().setMyLocationButtonEnabled(true);
@@ -281,11 +388,10 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback{
         mFusedLocationClient.getLastLocation().addOnSuccessListener(this.getActivity(), new OnSuccessListener<Location>() {
             @Override
             public void onSuccess(Location location) {
-                if(location == null) {
+                if (location == null) {
                     location.setLatitude(37.584);
                     location.setLongitude(126.925);
-                }
-                else {
+                } else {
                     Double wayLatitude = location.getLatitude();
                     Double wayLongitude = location.getLongitude();
 
@@ -335,7 +441,8 @@ class UserLocation {
     Double latitude;
     Double longitude;
 
-    public UserLocation() {} //생성자 메소드
+    public UserLocation() {
+    } //생성자 메소드
 
     public String getName() {
         return name;

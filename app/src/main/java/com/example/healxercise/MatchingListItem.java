@@ -1,8 +1,26 @@
 package com.example.healxercise;
 
+import java.util.Date;
+
 public class MatchingListItem {
 
     private String theDate,theHour,theMinute, workType, level, nop, title, location, nickname, matchingId;
+
+    public Date getDate() {
+        String strDate = getTheDate();
+        String[] splittedDate = strDate.split("-");
+        int hour = Integer.parseInt(getTheHour());
+        int minute = Integer.parseInt(getTheMinute());
+        Date date = new Date(
+                Integer.parseInt(splittedDate[0]),
+                Integer.parseInt(splittedDate[1]),
+                Integer.parseInt(splittedDate[2]),
+                hour,
+                minute
+        );
+
+        return date;
+    }
     public String getTheDate() {
         return theDate;
     }
