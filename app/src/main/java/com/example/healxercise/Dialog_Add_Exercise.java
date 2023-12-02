@@ -5,6 +5,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
+import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -97,7 +98,7 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                     Toast.makeText(Dialog_Add_Exercise.this, "운동과 운동 내용을 입력해주세요.", Toast.LENGTH_SHORT).show();
                 } else {
 
-                    AlertDialog.Builder builder = new AlertDialog.Builder(Dialog_Add_Exercise.this);
+                    AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(Dialog_Add_Exercise.this, R.style.AlertDialogCustom));
                     builder.setMessage("운동을 기록하시겠습니까?"); // 다이얼로그 메시지 설정
                     builder.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                         @Override
@@ -125,7 +126,7 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
         resetExerciseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                AlertDialog.Builder builder = new AlertDialog.Builder(Dialog_Add_Exercise.this);
+                AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(Dialog_Add_Exercise.this, R.style.AlertDialogCustom));
                 builder.setMessage("운동 내용을 초기화 하시겠습니까?"); // 다이얼로그 메시지 설정
                 builder.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                     @Override
