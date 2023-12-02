@@ -60,6 +60,11 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        Calendar startDate = Calendar.getInstance();
+        SimpleDateFormat theDate = new SimpleDateFormat("yyyy-MM-dd");
+        String exerDate = theDate.format(startDate.getTime());
+        fullDate = exerDate;
+        readDataList();
     }
 
     protected void onCreate(Bundle savedInstanceState) {
@@ -117,60 +122,7 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
                 data.clear();
                 //data.add(new mydata("bi", "hi"));
 
-                DatabaseReference db = FirebaseDatabase.getInstance().getReference("Healxercise")
-                        .child("UserAccount")
-                        .child(HomeFragment.nickname)
-                        .child("UserExercise")
-                        .child(fullDate);
-
-                db.addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-                        for (DataSnapshot exerSnapshot : snapshot.getChildren()) {
-                            String exerId = exerSnapshot.getKey();
-
-                            // 특정 날짜의 모든 데이터를 가져오는 경로로 변경
-                            DatabaseReference db2 = db.child(exerId);
-                            db2.addListenerForSingleValueEvent(new ValueEventListener() {
-                                @Override
-                                public void onDataChange(@NonNull DataSnapshot snapshot) {
-                                    if (snapshot.exists()) {
-                                        String exerciseName = snapshot.child("name").getValue(String.class);
-                                        String detail = snapshot.child("detail").getValue(String.class);
-
-                                        if (exerciseName != null && detail != null) {
-                                            data.add(new mydata(exerciseName, detail));
-                                            visible.add(false);
-                                            //listCount++;
-                                            runOnUiThread(new Runnable() {
-                                                @Override
-                                                public void run() {
-                                                    // 어댑터 조작 코드
-                                                    adapter.notifyDataSetChanged();
-                                                }
-                                            });
-                                        }
-                                    }
-                                }
-
-                                @Override
-                                public void onCancelled(@NonNull DatabaseError error) {
-                                    // 취소 처리
-                                }
-                            });
-                        }
-
-                        // 어댑터 초기화 및 설정은 for 루프가 끝난 후에 한 번만 수행
-                        adapter = new CustomAdapter(ExerciseRecodeActivity.this, R.layout.exer_listview, data);
-                        listView.setAdapter(adapter);
-                        //setListViewHeightBasedOnChildren(listView);
-                    }
-
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError error) {
-                        // 취소 처리
-                    }
-                });
+                readDataList();
             }
         });
 
@@ -306,5 +258,61 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
         public void setDetail(String detail) {
             this.detail = detail;
         }
+    }
+    public void readDataList(){
+        DatabaseReference db = FirebaseDatabase.getInstance().getReference("Healxercise")
+                .child("UserAccount")
+                .child(HomeFragment.nickname)
+                .child("UserExercise")
+                .child(fullDate);
+
+        db.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot exerSnapshot : snapshot.getChildren()) {
+                    String exerId = exerSnapshot.getKey();
+
+                    // 특정 날짜의 모든 데이터를 가져오는 경로로 변경
+                    DatabaseReference db2 = db.child(exerId);
+                    db2.addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            if (snapshot.exists()) {
+                                String exerciseName = snapshot.child("name").getValue(String.class);
+                                String detail = snapshot.child("detail").getValue(String.class);
+
+                                if (exerciseName != null && detail != null) {
+                                    data.add(new mydata(exerciseName, detail));
+                                    visible.add(false);
+                                    //listCount++;
+                                    runOnUiThread(new Runnable() {
+                                        @Override
+                                        public void run() {
+                                            // 어댑터 조작 코드
+                                            adapter.notifyDataSetChanged();
+                                        }
+                                    });
+                                }
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+                            // 취소 처리
+                        }
+                    });
+                }
+
+                // 어댑터 초기화 및 설정은 for 루프가 끝난 후에 한 번만 수행
+                adapter = new CustomAdapter(ExerciseRecodeActivity.this, R.layout.exer_listview, data);
+                listView.setAdapter(adapter);
+                //setListViewHeightBasedOnChildren(listView);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                // 취소 처리
+            }
+        });
     }
 }
