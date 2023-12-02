@@ -19,6 +19,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DatabaseReference;
@@ -34,7 +35,7 @@ import devs.mulham.horizontalcalendar.utils.HorizontalCalendarListener;
 
 public class Dialog_Add_Exercise extends AppCompatActivity {
     EditText exerNameEdit, inputCount, inputKilogram;
-    TextView exerDetailTV;
+    EditText exerDetailTV;
     ImageButton addSetBtn, timer, closeDialog;
     ScrollView scroll;
 
@@ -97,7 +98,8 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                 }else{
                     UserExercise userExercise = new UserExercise();
                     userExercise.setName(exerNameEdit.getText().toString());
-                    userExercise.setDetail(exerTotalTxt);
+                    userExercise.setDetail(exerDetailTV.getText().toString());
+                    //userExercise.setDetail(exerTotalTxt);
 
                     mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("UserExercise").child(exerDate).child(exerNameEdit.getText().toString()).setValue(userExercise);
                     finish();
@@ -112,6 +114,15 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                 inputCount.setText("");
                 setCount = 0;
                 exerTotalTxt = "";
+            }
+        });
+        exerDetailTV.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View view, boolean b) {
+                if(b){
+                    //포커스가 활성화 된 상태
+                    exerDetailTV.setBackgroundTintList(ContextCompat.getColorStateList(getApplicationContext(),R.color.white));
+                }
             }
         });
         closeDialog.setOnClickListener(new View.OnClickListener() {

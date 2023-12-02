@@ -72,13 +72,14 @@
                         android:layout_height="match_parent"
                         android:orientation="vertical">
 
-                        <TextView
+                        <EditText
                             android:id="@+id/exer_detailTV"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:text=""
                             android:textColor="#444444"
                             android:textSize="20dp"
+                            android:background="@null"
                             android:textStyle="bold" />
 
                     </LinearLayout>
