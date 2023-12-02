@@ -52,6 +52,18 @@ import java.util.Date;
 public class CommunityFragment extends Fragment {
 
     private AppCompatActivity cm;
+    //커뮤니티 게시글 목록 어댑터
+    public PostingListAdapter adapter;
+
+    //광고 이미지 어댑터
+    ViewPager2 adView;
+    ItemAdapter itemAdapter;
+    int[] images = {R.drawable.communityad, R.drawable.communityad, R.drawable.communityad, R.drawable.communityad};
+    FloatingActionButton postingBtn;
+    ListView list;
+    int k;
+    String postArray[][];
+
 
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -123,18 +135,6 @@ public class CommunityFragment extends Fragment {
             }
         });
     }
-
-    //커뮤니티 게시글 목록 어댑터
-    public PostingListAdapter adapter;
-
-    //광고 이미지 어댑터
-    ViewPager2 adView;
-    ItemAdapter itemAdapter;
-    int[] images = {R.drawable.communityad, R.drawable.communityad, R.drawable.communityad, R.drawable.communityad};
-    FloatingActionButton postingBtn;
-    ListView list;
-    int k;
-    String postArray[][];
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
