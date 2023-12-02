@@ -8,6 +8,8 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.InflateException;
 import android.view.LayoutInflater;
@@ -59,80 +61,6 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
         super.onResume();
 
 
-        DatabaseReference ref_1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount");
-        ref_1.addListenerForSingleValueEvent(new ValueEventListener() { //
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                checknow =0;
-                k = 0;
-                for (DataSnapshot userSnapshot : snapshot.getChildren()) {
-                    String matchNickname = userSnapshot.getKey();
-                    DatabaseReference userMatchRef = ref_1.child(matchNickname).child("Matching");
-                    matchArray = new String[100][10];
-                    userMatchRef.addListenerForSingleValueEvent(new ValueEventListener() {
-                        @Override
-                        public void onDataChange(@NonNull DataSnapshot snapshot) {
-                            for (DataSnapshot postSnapshot : snapshot.getChildren()) {
-                                String matchId = postSnapshot.getKey();//매칭아이디 받아오기
-                                Log.d("매칭아이디는",matchId);
-                                DatabaseReference matchInfoRef = userMatchRef.child(matchId);
-                                matchInfoRef.addValueEventListener(new ValueEventListener() {
-                                    @Override
-                                    public void onDataChange(@NonNull DataSnapshot matchSnapshot) {
-                                            if (matchSnapshot.exists()) {
-                                                matchArray[k][0] = matchSnapshot.child("theDate").getValue(String.class);
-                                                matchArray[k][1] = matchSnapshot.child("theHour").getValue(String.class);
-                                                matchArray[k][2] = matchSnapshot.child("theMinute").getValue(String.class);
-                                                matchArray[k][3] = matchSnapshot.child("workType").getValue(String.class);
-                                                matchArray[k][4] = matchSnapshot.child("level").getValue(String.class);
-                                                matchArray[k][5] = matchSnapshot.child("nop").getValue(String.class);
-                                                matchArray[k][6] = matchSnapshot.child("title").getValue(String.class);
-                                                matchArray[k][7] = matchSnapshot.child("location").getValue(String.class);
-                                                matchArray[k][8] = matchSnapshot.child("nickname").getValue(String.class);
-                                                matchArray[k][9] = matchSnapshot.child("matchingId").getValue(String.class);
-
-                                                k++;
-                                                Log.d("매칭아이디는", String.valueOf(k));
-                                            }
-
-                                            adapter = new MatchingListItemAdapter();
-                                            for (int i = 0; i < k; i++)
-                                            {
-                                                if (matchArray[i][0].equals(str_date))
-                                                {
-                                                    Log.d("","옴ㅋㅋㅋ");
-                                                    adapter.addItem(new MatchingListItem(matchArray[i][0], matchArray[i][1], matchArray[i][2], matchArray[i][3], matchArray[i][4], matchArray[i][5], matchArray[i][6], matchArray[i][7], matchArray[i][8], matchArray[i][9]));
-                                                }
-
-                                            }
-                                            listView.setAdapter(adapter);
-                                            checknow=1;
-                                    }
-
-                                    @Override
-                                    public void onCancelled(@NonNull DatabaseError error) {
-
-                                    }
-                                });
-                            }
-                        }
-
-                        @Override
-                        public void onCancelled(@NonNull DatabaseError error) {
-
-                        }
-                    });
-                }
-                // postArray정렬필요==========================================================================================================
-            }
-
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
-
-            }
-
-        });
     }
 
     // TODO: Rename parameter arguments, choose names that match
@@ -144,23 +72,26 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
     private String mParam1;
     private String mParam2;
     int k = 0;
-    int checknow=0;
+    int checknow = 0;
     static View view;
 
     public static MatchingListItemAdapter adapter;
 
     public static MypageFragment mypageFragment;
     private GoogleMap mMap;
+    private static final int REFRESH_INTERVAL = 10000; // 새로고침 간격: 10초
+    private Handler handler;
+    private Runnable refreshRunnable;
 
     Button selectMatchButton, randomMatchButton; //매치 선택 버튼
     ConstraintLayout matchingView, randomMatchingView;
     FloatingActionButton meetCreate, currLoc; //매치 생성 버튼, 현재 위치 버튼
     HorizontalCalendar horizontalCalendar;
     String[][] matchArray;
-    String syear, smonth, sday,str_date;
+    String syear, smonth, sday, str_date;
     //str_date =
     Calendar cal = Calendar.getInstance();
-    int y,m,d;
+    int y, m, d;
     public static ListView listView; //매치 리스트
     public static MatchingFragment fragment;
     int year, month, day;
@@ -195,13 +126,15 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
 
         //어댑터에 아이템 적용
         adapter = new MatchingListItemAdapter();
-        y=cal.get(Calendar.YEAR);
-        m = cal.get(Calendar.MONTH)+1;
+        y = cal.get(Calendar.YEAR);
+        m = cal.get(Calendar.MONTH) + 1;
         d = cal.get(Calendar.DAY_OF_MONTH);
-        str_date = String.valueOf(y)+"-"+String.valueOf(m)+"-"+String.valueOf(d);
+        str_date = String.valueOf(y) + "-" + String.valueOf(m) + "-" + String.valueOf(d);
 
 
-        //adapter.addItem(new MatchingListItem("2023-12-8", "11","19","축구","상","3","키퍼, 오른쪽풀백 구함","대한민국 서울특별시 마포구 성산동515","3대500파운드","-Nk_37Xq6xHbD9oREGZQ"));
+        reMatch();
+
+        DatabaseReference ref_1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount");
 
     }
 
@@ -237,6 +170,20 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
 
         listView = view.findViewById(R.id.listview);
         listView.setAdapter(adapter);
+
+
+        handler = new Handler(Looper.getMainLooper());
+        refreshRunnable = new Runnable() {
+            @Override
+            public void run() {
+                reMatch();
+                Log.d("스레드", "");
+                // 다시 5초 후에 실행
+                handler.postDelayed(this, REFRESH_INTERVAL);
+            }
+        };
+        handler.post(refreshRunnable);
+
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             //아이템 클릭 시 발생하는 이벤트
@@ -275,26 +222,17 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
                     int year, month, day;
 
                     year = date.get(Calendar.YEAR);
-                    month = date.get(Calendar.MONTH)+1;
+                    month = date.get(Calendar.MONTH) + 1;
                     day = date.get(Calendar.DAY_OF_MONTH);
 
                     syear = String.valueOf(year);
                     smonth = String.valueOf(month);
                     sday = String.valueOf(day);
 
-                    str_date = syear+"-"+smonth+"-"+sday;
+                    str_date = syear + "-" + smonth + "-" + sday;
+                    reMatch();
+                    Log.d("달력바뀌는", "");
 
-
-
-                    if (checknow==1){
-                        adapter = new MatchingListItemAdapter();
-                        for (int i = 0; i < k; i++)
-                        {
-                            if (matchArray[i][0].equals(str_date))
-                                adapter.addItem(new MatchingListItem(matchArray[i][0], matchArray[i][1], matchArray[i][2], matchArray[i][3], matchArray[i][4], matchArray[i][5], matchArray[i][6], matchArray[i][7], matchArray[i][8], matchArray[i][9]));
-                        }
-                        listView.setAdapter(adapter);
-                    }
                 }
             });
         }
@@ -306,7 +244,6 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
                 startActivity(intent);
             }
         });
-
 
 
         currLoc.setOnClickListener(new View.OnClickListener() {
@@ -371,6 +308,81 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
         return view;
     }
 
+    public void reMatch() {
+        DatabaseReference ref_1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount");
+        ref_1.addListenerForSingleValueEvent(new ValueEventListener() { //
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                Log.d("몇번옴", "");
+                checknow = 0;
+                k = 0;
+                for (DataSnapshot userSnapshot : snapshot.getChildren()) {
+                    String matchNickname = userSnapshot.getKey();
+                    DatabaseReference userMatchRef = ref_1.child(matchNickname).child("Matching");
+                    matchArray = new String[100][10];
+                    userMatchRef.addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            for (DataSnapshot postSnapshot : snapshot.getChildren()) {
+                                String matchId = postSnapshot.getKey();//매칭아이디 받아오기
+                                DatabaseReference matchInfoRef = userMatchRef.child(matchId);
+                                adapter = new MatchingListItemAdapter();
+                                matchInfoRef.addValueEventListener(new ValueEventListener() {
+                                    @Override
+                                    public void onDataChange(@NonNull DataSnapshot matchSnapshot) {
+                                        if (matchSnapshot.exists()) {
+                                            matchArray[k][0] = matchSnapshot.child("theDate").getValue(String.class);
+                                            matchArray[k][1] = matchSnapshot.child("theHour").getValue(String.class);
+                                            matchArray[k][2] = matchSnapshot.child("theMinute").getValue(String.class);
+                                            matchArray[k][3] = matchSnapshot.child("workType").getValue(String.class);
+                                            matchArray[k][4] = matchSnapshot.child("level").getValue(String.class);
+                                            matchArray[k][5] = matchSnapshot.child("nop").getValue(String.class);
+                                            matchArray[k][6] = matchSnapshot.child("title").getValue(String.class);
+                                            matchArray[k][7] = matchSnapshot.child("location").getValue(String.class);
+                                            matchArray[k][8] = matchSnapshot.child("nickname").getValue(String.class);
+                                            matchArray[k][9] = matchSnapshot.child("matchingId").getValue(String.class);
+
+                                            k++;
+                                        }
+
+                                        adapter = new MatchingListItemAdapter();
+                                        for (int i = 0; i < k; i++) {
+                                            if (matchArray[i][0].equals(str_date)) {
+                                                adapter.addItem(new MatchingListItem(matchArray[i][0], matchArray[i][1], matchArray[i][2], matchArray[i][3], matchArray[i][4], matchArray[i][5], matchArray[i][6], matchArray[i][7], matchArray[i][8], matchArray[i][9]));
+                                            }
+
+                                        }
+                                        listView.setAdapter(adapter);
+                                        checknow = 1;
+                                    }
+
+                                    @Override
+                                    public void onCancelled(@NonNull DatabaseError error) {
+
+                                    }
+                                });
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+
+                        }
+                    });
+                }
+                // postArray정렬필요==========================================================================================================
+            }
+
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+
+            }
+
+        });
+    }
+
+
     @Override
     public void onMapReady(@NonNull GoogleMap googleMap) {
         mMap = googleMap;
@@ -418,6 +430,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
                 parent.removeView(view);
             }
         }
+        handler.removeCallbacks(refreshRunnable);
     }
 
     private double haversine(double lat1, double lon1, double lat2, double lon2) {

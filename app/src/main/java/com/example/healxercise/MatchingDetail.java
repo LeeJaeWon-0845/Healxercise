@@ -32,6 +32,9 @@ import com.google.protobuf.StringValue;
 import com.google.android.gms.maps.model.LatLng;
 
 import java.io.IOException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 
@@ -46,6 +49,7 @@ public class MatchingDetail extends AppCompatActivity implements OnMapReadyCallb
     MapFragment matching_map;
     String loca;
     String[] headCount;
+    boolean isPass=false;
 
     private GoogleMap googleMap;
 
@@ -61,21 +65,12 @@ public class MatchingDetail extends AppCompatActivity implements OnMapReadyCallb
         nop = intent1.getStringExtra("nop");
         loca = intent1.getStringExtra("location");
 
-
-        Log.d(matchingId, "인것");
-        Log.d(nickname, "이고");
-        Log.d("사람은", nop);
-        Log.d("장ㅅ는", loca);
-
         //nop="3";
         matching_map = (MapFragment) getFragmentManager().findFragmentById(R.id.meetMap);
         matching_map.getMapAsync(this);
 
         nopi = Integer.parseInt(nop);
 
-//        matchingId = "-Nk_37Xq6xHbD9oREGZQ";
-//        nickname = "3대500파운드";
-//        loca="대한민국 서울특별시 마포구 성산동 515";
 
         meetDetTitle = findViewById(R.id.meetDetTitle);
         meetDetLocation = findViewById(R.id.meetDetLocation);
@@ -96,38 +91,60 @@ public class MatchingDetail extends AppCompatActivity implements OnMapReadyCallb
                 meetDetLocation.setText(snapshot.child("location").getValue(String.class));
                 String time = snapshot.child("theDate").getValue(String.class) + " " + snapshot.child("theHour").getValue(String.class) + " : " + snapshot.child("theMinute").getValue(String.class);
                 meetDetTime.setText(time);
+                SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd HH : mm");
+                Date curDate = new Date();
+                String formatDate = dateFormat.format(curDate);
+                Date matchTime=null;
+                Date nowTime=null;
+                try {
+                    matchTime = dateFormat.parse(time);
+                    nowTime = dateFormat.parse(formatDate);
+                }catch (ParseException e){
+                    e.printStackTrace();
+                }
+                int result = nowTime.compareTo(matchTime);
+
+                if (result > 0)
+                {
+                    joinBtn.setText("돌아가기");
+                    isPass =true;
+                }
+
+
                 workType.setText(snapshot.child("workType").getValue(String.class));
-            }
 
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {
+                ref.child("HeadCount").addValueEventListener(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        headCount = new String[(int) snapshot.getChildrenCount()];
+                        int i = 0;
+                        for (DataSnapshot userSnapshot : snapshot.getChildren()) {
+                            headCount[i] = userSnapshot.getKey();
+                            if (HomeFragment.nickname.equals(headCount[i]) && isPass ==false) {
+                                joinBtn.setText("참가취소");
+                            }
+                            i++;
+                        }
+                        nowPeople = i;
 
-            }
-        });
-
-        ref.child("HeadCount").addValueEventListener(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                headCount = new String[(int) snapshot.getChildrenCount()];
-                int i = 0;
-                for (DataSnapshot userSnapshot : snapshot.getChildren()) {
-                    headCount[i] = userSnapshot.getKey();
-                    if (HomeFragment.nickname.equals(headCount[i])) {
-                        joinBtn.setText("참가취소");
+                        if (nickname.equals(HomeFragment.nickname) && isPass == false) {
+                            joinBtn.setText("삭제하기");
+                        }
+                        peopleCount.setText("참가인원 " + String.valueOf(nowPeople) + "/" + String.valueOf(nopi));
+                        String list = "";
+                        for (int l = 0; l < headCount.length; l++) {
+                            list += headCount[l] + "\n";
+                        }
+                        peopleList.setText(list);
                     }
-                    i++;
-                }
-                nowPeople = i;
 
-                if (nickname.equals(HomeFragment.nickname)) {
-                    joinBtn.setText("삭제하기");
-                }
-                peopleCount.setText("참가인원 " + String.valueOf(nowPeople) + "/" + String.valueOf(nopi));
-                String list = "";
-                for (int l = 0; l < headCount.length; l++) {
-                    list += headCount[l] + "\n";
-                }
-                peopleList.setText(list);
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+
+                    }
+                });
+
+
             }
 
             @Override
@@ -135,6 +152,8 @@ public class MatchingDetail extends AppCompatActivity implements OnMapReadyCallb
 
             }
         });
+
+
 
 
         DatabaseReference ref2 = ref;
@@ -143,7 +162,6 @@ public class MatchingDetail extends AppCompatActivity implements OnMapReadyCallb
             public void onClick(View view) {
 
                 if (joinBtn.getText().toString().equals("신청하기")) {
-
                     boolean check = false;
                     for (int k = 0; k < headCount.length; k++) {
                         if (headCount[k].equals(HomeFragment.nickname)) {
