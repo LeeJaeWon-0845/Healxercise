@@ -48,6 +48,9 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
     private ArrayList<mydata> data;
     private ArrayList<Boolean> visible;
 
+    static Calendar ddate = Calendar.getInstance();
+    static SimpleDateFormat theDate = new SimpleDateFormat("yyyy-MM-dd");
+
     int listCount = 0;
 
     TextView calendarTextView;
@@ -55,15 +58,13 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
     //boolean visible = false;
 
     int year, month, day;
-    static String fullDate;
+    static String fullDate= theDate.format(ddate.getTime());;
 
     @Override
     protected void onResume() {
         super.onResume();
-        Calendar startDate = Calendar.getInstance();
-        SimpleDateFormat theDate = new SimpleDateFormat("yyyy-MM-dd");
-        String exerDate = theDate.format(startDate.getTime());
-        fullDate = exerDate;
+
+        data.clear();
         readDataList();
     }
 
