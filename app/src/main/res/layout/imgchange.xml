@@ -24,26 +24,95 @@
         android:textSize="20dp"
         android:textAlignment="center" />
 
-
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/Imguser"
         android:layout_width="130dp"
         android:layout_height="110dp"
         android:layout_marginTop="50dp"
-        android:layout_gravity="center"
-        android:src="@drawable/penguin"
+        android:src="@drawable/profile_image"
         app:civ_border_color="#000000"
         app:civ_border_overlay="true"
-        app:civ_border_width="1dp" />
+        app:civ_border_width="1dp"
+        android:layout_gravity="center"/>
 
-    <GridView
-        android:id="@+id/gView"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:numColumns="3"
-        android:layout_marginTop="20dp" />
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/con"
+            android:layout_marginTop="30dp"
+            >
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                app:layout_constraintTop_toTopOf="@id/con"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toLeftOf="@id/pp2"
+                android:src="@drawable/profile_image1"
+                app:civ_border_color="#000000"
+                app:civ_border_overlay="true"
+                app:civ_border_width="1dp"
+                android:id="@+id/pp1"/>
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                app:layout_constraintTop_toTopOf="@id/con"
+                app:layout_constraintLeft_toRightOf="@id/pp1"
+                app:layout_constraintRight_toLeftOf="@id/pp3"
+                android:src="@drawable/profile_image2"
+                app:civ_border_color="#000000"
+                app:civ_border_overlay="true"
+                app:civ_border_width="1dp"
+                android:id="@+id/pp2"/>
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                app:layout_constraintTop_toTopOf="@id/con"
+                app:layout_constraintLeft_toRightOf="@id/pp2"
+                app:layout_constraintRight_toRightOf="parent"
+                app:civ_border_color="#000000"
+                app:civ_border_overlay="true"
+                app:civ_border_width="1dp"
+                android:src="@drawable/profile_image3"
+                android:id="@+id/pp3"/>
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                app:layout_constraintTop_toBottomOf="@id/pp1"
+                app:layout_constraintLeft_toLeftOf="parent"
+                app:layout_constraintRight_toLeftOf="@+id/pp2"
+                app:civ_border_color="#000000"
+                app:civ_border_overlay="true"
+                app:civ_border_width="1dp"
+                android:src="@drawable/profile_image4"
+                android:id="@+id/pp4"/>
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                app:layout_constraintTop_toBottomOf="@id/pp1"
+                app:layout_constraintLeft_toRightOf="@+id/pp2"
+                app:layout_constraintRight_toLeftOf="@+id/pp2"
+                app:civ_border_color="#000000"
+                app:civ_border_overlay="true"
+                app:civ_border_width="1dp"
+                android:src="@drawable/profile_image5"
+                android:id="@+id/pp5"/>
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:layout_width="100dp"
+                android:layout_height="100dp"
+                app:layout_constraintTop_toBottomOf="@id/pp1"
+                app:layout_constraintLeft_toRightOf="@id/pp2"
+                app:layout_constraintRight_toRightOf="parent"
+                app:civ_border_color="#000000"
+                app:civ_border_overlay="true"
+                app:civ_border_width="1dp"
+                android:src="@drawable/puls"
+                android:id="@+id/plus"/>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
     <android.widget.Button
         android:id="@+id/pimgchange"
@@ -51,7 +120,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:text="변경"
-        android:layout_marginTop="15dp"
+        android:layout_marginTop="30dp"
         android:background="#9AE0FF" />
     </LinearLayout>
 </LinearLayout>
