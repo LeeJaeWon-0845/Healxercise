@@ -117,6 +117,7 @@ public class HomeFragment extends Fragment {
                                     nickname = snapshot.child("nickname").getValue(String.class);
                                     nickTxtView.setText(nickname + " 님");
                                     //uid = snapshot.child("idToken").getValue(String.class);
+                                    loadChallData();
                                     Log.d("test", "현재 회원의 nickname은" + nickname + "이고 uid는" + uid);
                                     //Toast.makeText(getContext(), "현재 회원의 nickname은"+nickname+"이고 uid는" + uid, Toast.LENGTH_SHORT).show();
                                 }
