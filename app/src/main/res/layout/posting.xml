@@ -60,7 +60,6 @@
                         android:layout_marginLeft="5dp"
                         android:layout_marginTop="10dp"
                         android:gravity="center_vertical"
-                        android:text="0845님"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 
@@ -70,7 +69,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginLeft="5dp"
                         android:gravity="center_vertical"
-                        android:text="10/11 20:38"
                         android:textSize="16sp" />
                 </LinearLayout>
 
@@ -107,7 +105,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
-                android:text="헬스고수님들 인사박습니다."
                 android:textColor="#555555"
                 android:textSize="20sp"
                 android:textStyle="bold" />
@@ -118,7 +115,6 @@
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="20dp"
                 android:layout_marginTop="10dp"
-                android:text="헬스 시작한지 3개월 조금 넘었고 주 6일 운동합니다 3개월 동안 몸무게 2kg정도 찌고 근육량 1kg 정도 늘었는데 괜찮은 편인가요?"
                 android:textSize="17sp" />
 
 
@@ -134,8 +130,7 @@
                     android:id="@+id/postImage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:scaleType = "center"
-                    android:src="@drawable/muscle" />
+                    android:scaleType = "center"/>
 
             </androidx.cardview.widget.CardView>
 
