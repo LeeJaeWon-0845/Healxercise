@@ -16,6 +16,7 @@ import android.widget.ImageView;
 import android.widget.ListAdapter;
 import android.widget.ListView;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -58,6 +59,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     ListView listView;
     CustomAdapter adapter;
     ArrayList<mydata> data;
+    ScrollView scrollChall;
 
     Button giveUpChall;
 
@@ -70,7 +72,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 //        challDate = 7;
 //        challType = 1;
         chal = (AppCompatActivity) context;
-        //updateChallData();
+        updateChallData();
     }
 
     @Override
@@ -136,6 +138,10 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         listView.setAdapter(adapter);
         setListViewHeightBasedOnChildren(listView);
 
+        if(progressDate>7){
+            scrollChall.fullScroll(ScrollView.FOCUS_DOWN);
+        }
+
 
         //        data.add(new mydata(1,10));
 //        data.add(new mydata(2,40));
@@ -157,6 +163,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         currentProgressPer = view.findViewById(R.id.currentProgressPer);
         currentProgressbar = view.findViewById(R.id.currentProgressbar);
         challImg = view.findViewById(R.id.challImg);
+        scrollChall = view.findViewById(R.id.scrollChall);
 
         giveUpChall = view.findViewById(R.id.giveUpChall);
 
@@ -191,7 +198,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         adapter = new CustomAdapter(requireActivity(), R.layout.chal_listview, data);
         listView.setAdapter(adapter);
         setListViewHeightBasedOnChildren(listView);
-
+        scrollChall.fullScroll(ScrollView.FOCUS_DOWN);
 
 //        if (challType == 1) {
 //            challImg.setImageResource(R.drawable.situps);
@@ -208,7 +215,12 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 //        listView.setAdapter(adapter);
 //        setListViewHeightBasedOnChildren(listView);
 
-
+        currentDateTV.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                scrollChall.fullScroll(ScrollView.FOCUS_DOWN);
+            }
+        });
         giveUpChall.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {

@@ -39,6 +39,7 @@
         app:layout_constraintLeft_toLeftOf="parent"
         app:layout_constraintRight_toRightOf="parent"
         android:layout_marginBottom="15dp"
+        app:borderWidth="0dp"
         android:layout_marginStart="280dp"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

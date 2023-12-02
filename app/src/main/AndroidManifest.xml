@@ -145,6 +145,9 @@
         <activity android:name=".ChallengeDialog"
             android:theme="@style/Transparent"
             />
+        <activity android:name=".Dialog_Add_Exercise"
+            android:theme="@style/Transparent"
+            />
         <activity android:name=".welcome"
             android:label="가입 후 정보 입력 페이지" />
         <activity android:name=".mychallenge"
