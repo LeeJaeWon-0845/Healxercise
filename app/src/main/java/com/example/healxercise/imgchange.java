@@ -115,6 +115,7 @@ public class imgchange extends AppCompatActivity {
                         }
                     }
                 });
+
                 dlg.setNegativeButton("취소",null);
                 dlg.show();
             }
