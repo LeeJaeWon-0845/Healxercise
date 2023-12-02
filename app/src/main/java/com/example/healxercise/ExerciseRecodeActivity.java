@@ -154,12 +154,12 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
                     if (!visible.get(position)) {
                         nameTxt.setVisibility(View.VISIBLE);
                         nameTxt.setFocusable(false);
-                        nameTxt.setTextColor(getResources().getColor(android.R.color.darker_gray));
+                        //nameTxt.setTextColor(getResources().getColor(android.R.color.darker_gray));
                         visible.set(position,true);
                     }else{
                         nameTxt.setVisibility(View.GONE);
                         nameTxt.setFocusable(true);
-                        nameTxt.setTextColor(getResources().getColor(android.R.color.darker_gray));
+                        //nameTxt.setTextColor(getResources().getColor(android.R.color.darker_gray));
                         visible.set(position,false);
                     }
                     // TextView를 비활성화

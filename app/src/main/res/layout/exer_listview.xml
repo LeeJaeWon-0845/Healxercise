@@ -31,8 +31,10 @@
             android:paddingHorizontal="25dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/black"
+            android:textStyle="bold"
             android:text="1세트 30Kg 15회\n1세트 30Kg 15회\n1세트 30Kg 15회\n1세트 30Kg 15회\n1세트 30Kg 15회\n"
-            android:textSize="20dp"
+            android:textSize="18dp"
             android:visibility="gone"
             />
 
