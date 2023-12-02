@@ -89,7 +89,8 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
         addExerciseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                String exerDate = theDate.format(date);
+                //String exerDate = theDate.format(date);
+                String exerDate = ExerciseRecodeActivity.fullDate;
 
                 if(exerNameEdit.getText().toString().equals("")||exerDetailTV.getText().toString().equals("")){
                     Toast.makeText(Dialog_Add_Exercise.this, "운동과 운동 내용을 입력해주세요.", Toast.LENGTH_SHORT).show();
