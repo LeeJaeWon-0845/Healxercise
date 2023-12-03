@@ -279,8 +279,8 @@ public class ExerciseRecodeActivity extends AppCompatActivity {
                         @Override
                         public void onDataChange(@NonNull DataSnapshot snapshot) {
                             if (snapshot.exists()) {
-                                String exerciseName = snapshot.child("name").getValue(String.class);
-                                String detail = snapshot.child("detail").getValue(String.class);
+                                String exerciseName = snapshot.child("name").getValue(String.class).trim();
+                                String detail = snapshot.child("detail").getValue(String.class).trim();
 
                                 if (exerciseName != null && detail != null) {
                                     data.add(new mydata(exerciseName, detail));
