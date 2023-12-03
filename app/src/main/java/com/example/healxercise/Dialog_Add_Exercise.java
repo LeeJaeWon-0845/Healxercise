@@ -83,6 +83,7 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                 } else {
                     exerTotalTxt += (++setCount + " 세트 " + userInput_Count + " 회 " + userInput_Kilogram + " Kg\n");
                     exerDetailTV.setText(exerTotalTxt);
+                    exerDetailTV.setSelection(exerDetailTV.getText().length());
                     scroll.fullScroll(ScrollView.FOCUS_DOWN);
                 }
 

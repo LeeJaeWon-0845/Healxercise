@@ -89,29 +89,61 @@
             android:textColor="@color/black" />
     </LinearLayout>
 
-    <EditText
-        android:id="@+id/signpasswd"
-        android:layout_width="300dp"
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="10dp"
-        android:autofillHints="no"
-        android:hint="비밀번호입력"
-        android:maxLines="1"
-        android:minHeight="48dp"
-        android:singleLine="true" />
+        android:orientation="horizontal">
 
-    <EditText
-        android:id="@+id/signpasswdcheck"
-        android:layout_width="300dp"
+        <EditText
+            android:id="@+id/signpasswd"
+            android:layout_width="265dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:autofillHints="no"
+            android:hint="비밀번호입력"
+            android:inputType="textPassword"
+            android:maxLines="1"
+            android:minHeight="48dp"
+            android:singleLine="true" />
+
+        <CheckBox
+            android:id="@+id/check1"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:button="@null"
+            android:background="@drawable/checkbox_custom"
+            />
+    </LinearLayout>
+
+    <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:layout_marginTop="10dp"
-        android:autofillHints="no"
-        android:hint="비밀번호확인"
-        android:maxLines="1"
-        android:minHeight="48dp"
-        android:singleLine="true" />
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/signpasswdcheck"
+            android:layout_width="265dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:autofillHints="no"
+            android:hint="비밀번호확인"
+            android:inputType="textPassword"
+            android:maxLines="1"
+            android:minHeight="48dp"
+            android:singleLine="true" />
+
+        <CheckBox
+            android:id="@+id/check2"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:button="@null"
+            android:background="@drawable/checkbox_custom"
+            />
+    </LinearLayout>
 
     <Button
         android:id="@+id/signup"

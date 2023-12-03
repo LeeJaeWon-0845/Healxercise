@@ -17,4 +17,18 @@
         <item name="colorPrimaryDark">#FAF9F9</item>
         <item name="colorAccent">#979797</item>
     </style>
+
+    <!-- Base application theme. -->
+    <style name="AppTheme1" parent="Theme.MaterialComponents.Light">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">#000000</item>
+        <item name="colorPrimaryDark">#000000</item>
+        <item name="colorAccent">#000000</item>
+    </style>
+
+
+    <style name="NumberPickerTheme" parent="AppTheme1">
+        <!-- NumberPicker divider color -->
+        <item name="colorControlNormal">#545454</item>
+    </style>
 </resources>
