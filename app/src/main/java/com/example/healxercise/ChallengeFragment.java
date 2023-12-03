@@ -74,7 +74,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 //        challDate = 7;
 //        challType = 1;
         chal = (AppCompatActivity) context;
-        updateChallData();
+        //updateChallData();
     }
 
     @Override
@@ -290,6 +290,26 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
 
                         // setValue : db에 insert
                         mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("CompleteChallenge").child(exerDate).setValue(account);
+                        mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("Challenge").removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
+                            @Override
+                            public void onSuccess(Void aVoid) {
+                                Toast.makeText(getContext(), "챌린지 완료", Toast.LENGTH_SHORT).show();
+                                proximityCount = 0;
+                                progressDate = 0;
+                                percentage = 0;
+                                challDate = 7;
+                                challType = 1;
+
+                                Intent intent = new Intent(getActivity(), MainPage.class);
+                                startActivity(intent);
+                            }
+                        }).addOnFailureListener(new OnFailureListener() {
+                            @Override
+                            public void onFailure(@NonNull Exception e) {
+                                System.out.println("error: " + e.getMessage());
+                                Toast.makeText(getContext(), "다시 시도해주세요", Toast.LENGTH_SHORT).show();
+                            }
+                        });
                     }
                 });
 
