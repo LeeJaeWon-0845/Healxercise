@@ -51,6 +51,10 @@ public class welcome extends AppCompatActivity {
     Button inputBtn;
     int touched = 0; //터치횟수
 
+    public String u_email;
+    public String u_passwd;
+    public String u_nickname;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -109,10 +113,17 @@ public class welcome extends AppCompatActivity {
         inputBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                if (MainActivity.kakaoState) {
+                    u_email = MainActivity.email;
+                    u_passwd = MainActivity.pw;
+                    u_nickname = MainActivity.nickname+"_K";
+                } else {
+                    u_email = SignUp.userEmail;
+                    u_passwd = SignUp.userPW;
+                    u_nickname = SignUp.userNickname;
+                }
 
-                String u_email = SignUp.userEmail;
-                String u_passwd = SignUp.userPW;
-                String u_nickname = SignUp.userNickname;
+
                 String u_gender = inGender.getText().toString();
                 String u_heightStr = inHeight.getText().toString();
                 Float u_height = Float.parseFloat(u_heightStr);
@@ -162,10 +173,10 @@ public class welcome extends AppCompatActivity {
                             Bitmap bitmap = bitmapDrawable.getBitmap();
 
                             ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                            bitmap.compress(Bitmap.CompressFormat.PNG, 100,baos);
+                            bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
                             byte[] data = baos.toByteArray();
 
-                            UploadTask uploadTask= ppRef.putBytes(data);
+                            UploadTask uploadTask = ppRef.putBytes(data);
 
                             uploadTask.addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
                                 @Override
@@ -186,7 +197,6 @@ public class welcome extends AppCompatActivity {
 
                                 }
                             });
-
 
 
 //                            AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
