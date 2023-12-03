@@ -189,7 +189,7 @@ public class MainActivity extends AppCompatActivity {
                     Log.d(null, "invoke: age" + user.getKakaoAccount().getAgeRange());
                     email = user.getKakaoAccount().getEmail();
                     nickname = user.getKakaoAccount().getProfile().getNickname();
-                    kakaoState = true;
+                    //kakaoState = true;
                     existEmailState = false;
 
                     System.out.println(email);

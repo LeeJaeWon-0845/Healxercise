@@ -47,6 +47,8 @@ public class SignUp extends AppCompatActivity {
     private FirebaseAuth mFirebaseAuth; //파이어베이스 인증
     private DatabaseReference mDatabaseRef; //실시간
     public static EditText mEmail, signpasswd, signnickname;
+
+    public static boolean signupCheck = false;
     private EditText mCode, signpasswdcheck;
 
     public static String userEmail, userPW, userNickname;
@@ -155,9 +157,9 @@ public class SignUp extends AppCompatActivity {
         @Override
         public void onClick (View view){
 
-        userEmail = mEmail.getText().toString();
-        userPW = signpasswd.getText().toString();
-        userNickname = signnickname.getText().toString();
+        userEmail = mEmail.getText().toString().trim();
+        userPW = signpasswd.getText().toString().trim();
+        userNickname = signnickname.getText().toString().trim();
 
         if (mEmail.getText().toString() == null || mEmail.getText().toString().equals("")) {
             Toast toast = Toast.makeText(SignUp.this, "이메일을 입력해주세요", Toast.LENGTH_SHORT);
@@ -172,6 +174,7 @@ public class SignUp extends AppCompatActivity {
         } else if (check_nick == 1 || check_nick == 3) {
             Toast.makeText(SignUp.this, "닉네임 중복 검사를 해주세요", Toast.LENGTH_SHORT).show();
         } else {
+            signupCheck = true;
             Intent intent = new Intent(getApplicationContext(), welcome.class);
             startActivity(intent);
         }

@@ -8,6 +8,7 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -113,16 +114,17 @@ public class welcome extends AppCompatActivity {
         inputBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (MainActivity.kakaoState) {
-                    u_email = MainActivity.email;
-                    u_passwd = MainActivity.pw;
-                    u_nickname = MainActivity.nickname+"_K";
-                } else {
+                if (SignUp.signupCheck) {
                     u_email = SignUp.userEmail;
                     u_passwd = SignUp.userPW;
                     u_nickname = SignUp.userNickname;
-                }
 
+                } else {
+                    u_email = MainActivity.email;
+                    u_passwd = MainActivity.pw;
+                    u_nickname = MainActivity.nickname+"_K";
+                }
+                Log.e("check", "왜안돼:  " + u_email+" "+ u_passwd + " " + u_nickname+" ");
 
                 String u_gender = inGender.getText().toString();
                 String u_heightStr = inHeight.getText().toString();
