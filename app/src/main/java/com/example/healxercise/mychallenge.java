@@ -30,7 +30,6 @@ public class mychallenge extends AppCompatActivity {
 
     private CustomAdapter adapter;
     private ArrayList<mydata> data;
-
     ListView mychallList;
 
     @Override
@@ -97,7 +96,7 @@ public class mychallenge extends AppCompatActivity {
             mydata item = data.get(position);
 
 
-            holder.dateTxt.setText("도전 "+item.getTotalDate().toString()+"일");
+            holder.dateTxt.setText("도전 " + item.getTotalDate().toString() + "일");
             holder.completeDate.setText(item.getCompleteDate());
 
             if (item.getName() == 1) {
@@ -181,7 +180,8 @@ public class mychallenge extends AppCompatActivity {
 
 
                                 if (exerciseName != null && completeDate != null && totalDate != null) {
-                                    data.add(new mydata(exerciseName,totalDate, completeDate));
+                                    data.add(new mydata(exerciseName, totalDate, completeDate));
+                                    //sucess_chall_count++;
                                     //listCount++;
                                     runOnUiThread(new Runnable() {
                                         @Override

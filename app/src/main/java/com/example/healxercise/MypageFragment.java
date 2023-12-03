@@ -24,6 +24,11 @@ import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.google.android.gms.tasks.OnFailureListener;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
@@ -66,9 +71,11 @@ public class MypageFragment extends Fragment {
         LinearLayout password = view.findViewById(R.id.password);
         TextView btnlogout = view.findViewById(R.id.btnlogout);
         TextView nickname = view.findViewById(R.id.nickname);
+        TextView sucess_count = view.findViewById(R.id.sucess_chall_count_TV);
         mFirebaseAuth = FirebaseAuth.getInstance();
 
         nickname.setText(HomeFragment.nickname+" 님");
+        sucess_count.setText(HomeFragment.sucess_chall_count+"");
 
 
 

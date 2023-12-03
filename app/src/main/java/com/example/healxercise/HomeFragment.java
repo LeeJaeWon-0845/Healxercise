@@ -62,12 +62,13 @@ public class HomeFragment extends Fragment {
     DatabaseReference physicalRef;
 
     private DatabaseReference databaseReference;
-    int i=0;
+    int i = 0;
 
     TextView nickTxtView;
 
-    public static String nickname="";   // ""로 초기화 안하면 null child 에러남
+    public static String nickname = "";   // ""로 초기화 안하면 null child 에러남
     public String email;
+    public static int sucess_chall_count = 0;
     //public static String uid;
     String date;
 
@@ -184,6 +185,7 @@ public class HomeFragment extends Fragment {
         }
 
         loadChallData();
+        readDataList();
 
         lineChart = (LineChart) view.findViewById(R.id.chart);
 
@@ -249,7 +251,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 changeBackground(weigthCircle);
-                i=0;
+                i = 0;
 
                 List<Entry> weight = new ArrayList<>();
 
@@ -269,7 +271,6 @@ public class HomeFragment extends Fragment {
 //                dates.add("2023-01-04");
 //                dates.add("2023-01-05");
 //                dates.add("2023-01-06");      날짜값을 따로저장
-
 
 
                 LineDataSet lineDataSet = new LineDataSet(weight, "체중");
@@ -319,7 +320,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 changeBackground(muscleCircle);
-                i=1;
+                i = 1;
 
                 List<Entry> muscle = new ArrayList<>();
                 muscle.add(new Entry(1, 28.4f));
@@ -375,7 +376,7 @@ public class HomeFragment extends Fragment {
             @Override
             public void onClick(View v) {
                 changeBackground(fatCircle);
-                i=2;
+                i = 2;
 
                 List<Entry> fat = new ArrayList<>();
                 fat.add(new Entry(1, 22.4f));
@@ -435,11 +436,9 @@ public class HomeFragment extends Fragment {
                 piText.setFilters(new InputFilter[]{new InputFilter() {
                     @Override
                     public CharSequence filter(CharSequence source, int start, int end, Spanned dest, int dstart, int dend) {
-                        for (int i=start; i<end; i++)
-                        {
+                        for (int i = start; i < end; i++) {
                             char inputChar = source.charAt(i);
-                            if (!Character.isDigit(inputChar) && !(inputChar == '.' && dest.toString().indexOf('.') == -1))
-                            {
+                            if (!Character.isDigit(inputChar) && !(inputChar == '.' && dest.toString().indexOf('.') == -1)) {
                                 return "";
                             }
                         }
@@ -449,17 +448,14 @@ public class HomeFragment extends Fragment {
                 physicalDialog.setView(piText);
 
 
-                if(i==0)
-                {
+                if (i == 0) {
                     physicalDialog.setTitle("체중 입력");
                     physicalDialog.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            try
-                            {
+                            try {
                                 String weight_str = piText.getText().toString();
-                                if(weight_str.length()==0)
-                                {
+                                if (weight_str.length() == 0) {
                                     Toast.makeText(getContext(), "값을 입력해주세요", Toast.LENGTH_SHORT).show();
                                     return;
                                 }
@@ -467,24 +463,19 @@ public class HomeFragment extends Fragment {
 
                                 physicalRef.child("weight").setValue(weight);
                                 //Toast.makeText(getContext(), Float.toString(weight), Toast.LENGTH_SHORT).show();
-                            }
-                            catch(NumberFormatException e)
-                            {
+                            } catch (NumberFormatException e) {
                                 return;
                             }
                         }
                     });
-                }
-                else if(i==1)
-                {
+                } else if (i == 1) {
                     physicalDialog.setTitle("골격근량 입력");
                     physicalDialog.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
 
                             String muscle_str = piText.getText().toString();
-                            if(muscle_str.length()==0)
-                            {
+                            if (muscle_str.length() == 0) {
                                 Toast.makeText(getContext(), "값을 입력해주세요", Toast.LENGTH_SHORT).show();
                                 return;
                             }
@@ -494,27 +485,21 @@ public class HomeFragment extends Fragment {
                         }
                     });
 
-                }
-                else if(i==2)
-                {
+                } else if (i == 2) {
                     physicalDialog.setTitle("체지뱡률 입력");
                     physicalDialog.setPositiveButton("확인", new DialogInterface.OnClickListener() {
                         @Override
                         public void onClick(DialogInterface dialog, int which) {
-                            try
-                            {
+                            try {
                                 String fat_str = piText.getText().toString();
-                                if(fat_str.length()==0)
-                                {
+                                if (fat_str.length() == 0) {
                                     Toast.makeText(getContext(), "값을 입력해주세요", Toast.LENGTH_SHORT).show();
                                     return;
                                 }
                                 float fat = Float.parseFloat(fat_str);
                                 physicalRef.child("fat").setValue(fat);
-                               // Toast.makeText(getContext(), Float.toString(fat), Toast.LENGTH_SHORT).show();
-                            }
-                            catch(NumberFormatException e)
-                            {
+                                // Toast.makeText(getContext(), Float.toString(fat), Toast.LENGTH_SHORT).show();
+                            } catch (NumberFormatException e) {
                                 return;
                             }
                         }
@@ -569,6 +554,41 @@ public class HomeFragment extends Fragment {
             public void onCancelled(@NonNull DatabaseError databaseError) {
                 // 디비를 가져오던중 에러 발생 시
                 Log.e("ChallengeFragment", String.valueOf(databaseError.toException())); // 에러문 출력
+            }
+        });
+    }
+
+    public void readDataList() {
+        sucess_chall_count =0;
+        DatabaseReference db = FirebaseDatabase.getInstance().getReference("Healxercise")
+                .child("UserAccount")
+                .child(HomeFragment.nickname)
+                .child("CompleteChallenge");
+        db.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                for (DataSnapshot exerSnapshot : snapshot.getChildren()) {
+                    String exerId = exerSnapshot.getKey();
+                    DatabaseReference db2 = db.child(exerId);
+                    db2.addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snapshot) {
+                            if (snapshot.exists()) {
+                                sucess_chall_count++;
+                            }
+                        }
+
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+                            // 취소 처리
+                        }
+                    });
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                // 취소 처리
             }
         });
     }
