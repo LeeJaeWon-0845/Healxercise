@@ -39,6 +39,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.Locale;
 
 public class welcome extends AppCompatActivity {
 
@@ -137,10 +138,10 @@ public class welcome extends AppCompatActivity {
 
                             UserPhysicalInfo physicalInfo = new UserPhysicalInfo();
                             physicalInfo.setWeight(u_weight);
-                            physicalInfo.setFatMass(Float.valueOf(0));
-                            physicalInfo.setMuscleMass(Float.valueOf(0));
-                            physicalInfo.setTheDate(LocalDate.now());
-                            physicalInfo.setEmail(user.getEmail());
+                            //physicalInfo.setFatMass(Float.valueOf(0));
+                            //physicalInfo.setMuscleMass(Float.valueOf(0));
+                            //physicalInfo.setTheDate(LocalDate.now());
+                            //physicalInfo.setEmail(user.getEmail());
 
                             UserNicknameList nickList = new UserNicknameList();
                             nickList.setNickname(u_nickname);
@@ -148,7 +149,7 @@ public class welcome extends AppCompatActivity {
                             // setValue : db에 insert
                             mDatabaseRef.child("UserAccount").child(u_nickname).setValue(account);
                             mDatabaseRef.child("UserNicknameList").child(u_nickname).setValue(nickList);
-                            mDatabaseRef.child("UserAccount").child(u_nickname).child("UserPhysicalInfo").setValue(physicalInfo);
+                            mDatabaseRef.child("UserAccount").child(u_nickname).child("UserPhysicalInfo").child(LocalDate.now().toString()).setValue(physicalInfo);
 
                             StorageReference ppRef = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child("ProfileImage").child(u_nickname);
 

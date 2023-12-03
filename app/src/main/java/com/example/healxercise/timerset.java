@@ -10,6 +10,7 @@ import android.view.Display;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
@@ -21,6 +22,8 @@ public class timerset extends Dialog {
 
     private TextView time;
     private CountDownTimer timer;
+    ImageButton start;
+    ImageButton stop;
     private SeekBar seekBar;
     private MediaPlayer mediaPlayer;
 
@@ -48,8 +51,8 @@ public class timerset extends Dialog {
 
         time = (TextView) findViewById(R.id.time);
         seekBar = (SeekBar) findViewById(R.id.seekbar);
-        Button start = (Button) findViewById(R.id.start);
-        Button stop = (Button) findViewById(R.id.stop);
+        start = (ImageButton) findViewById(R.id.start);
+        stop = (ImageButton) findViewById(R.id.stop);
         TextView close = (TextView) findViewById(R.id.close);
         mediaPlayer = MediaPlayer.create(getContext(), R.raw.sound);
 
@@ -77,6 +80,8 @@ public class timerset extends Dialog {
             @Override
             public void onClick(View v) {
                 startTimer();
+                start.setVisibility(View.GONE);
+                stop.setVisibility(View.VISIBLE);
             }
         });
 
@@ -84,6 +89,8 @@ public class timerset extends Dialog {
             @Override
             public void onClick(View v) {
                 stopTimer();
+                start.setVisibility(View.VISIBLE);
+                stop.setVisibility(View.GONE);
             }
         });
         close.setOnClickListener(new View.OnClickListener() {
@@ -111,6 +118,8 @@ public class timerset extends Dialog {
             public void onFinish() {
                 updateTimeText(0);
                 seekBar.setProgress(0);
+                start.setVisibility(View.VISIBLE);
+                stop.setVisibility(View.GONE);
                 playSound();
             }
         };

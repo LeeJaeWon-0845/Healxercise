@@ -5,6 +5,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
+import android.view.ContextThemeWrapper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,6 +20,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.google.firebase.database.DatabaseReference;
@@ -34,7 +36,7 @@ import devs.mulham.horizontalcalendar.utils.HorizontalCalendarListener;
 
 public class Dialog_Add_Exercise extends AppCompatActivity {
     EditText exerNameEdit, inputCount, inputKilogram;
-    TextView exerDetailTV;
+    EditText exerDetailTV;
     ImageButton addSetBtn, timer, closeDialog;
     ScrollView scroll;
 
@@ -92,26 +94,67 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                 //String exerDate = theDate.format(date);
                 String exerDate = ExerciseRecodeActivity.fullDate;
 
-                if(exerNameEdit.getText().toString().equals("")||exerDetailTV.getText().toString().equals("")){
+                if (exerNameEdit.getText().toString().equals("") || exerDetailTV.getText().toString().equals("")) {
                     Toast.makeText(Dialog_Add_Exercise.this, "운동과 운동 내용을 입력해주세요.", Toast.LENGTH_SHORT).show();
-                }else{
-                    UserExercise userExercise = new UserExercise();
-                    userExercise.setName(exerNameEdit.getText().toString());
-                    userExercise.setDetail(exerTotalTxt);
+                } else {
 
-                    mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("UserExercise").child(exerDate).child(exerNameEdit.getText().toString()).setValue(userExercise);
-                    finish();
+                    AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(Dialog_Add_Exercise.this, R.style.AlertDialogCustom));
+                    builder.setMessage("운동을 기록하시겠습니까?"); // 다이얼로그 메시지 설정
+                    builder.setPositiveButton("확인", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            UserExercise userExercise = new UserExercise();
+                            userExercise.setName(exerNameEdit.getText().toString());
+                            userExercise.setDetail(exerDetailTV.getText().toString());
+                            //userExercise.setDetail(exerTotalTxt);
+
+                            mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("UserExercise").child(exerDate).child(exerNameEdit.getText().toString()).setValue(userExercise);
+                            finish();
+                        }
+                    });
+
+                    builder.setNegativeButton("취소", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+                            dialog.dismiss();
+                        }
+                    });
+                    builder.show();
                 }
             }
         });
         resetExerciseBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                exerDetailTV.setText("");
-                inputKilogram.setText("");
-                inputCount.setText("");
-                setCount = 0;
-                exerTotalTxt = "";
+                AlertDialog.Builder builder = new AlertDialog.Builder(new ContextThemeWrapper(Dialog_Add_Exercise.this, R.style.AlertDialogCustom));
+                builder.setMessage("운동 내용을 초기화 하시겠습니까?"); // 다이얼로그 메시지 설정
+                builder.setPositiveButton("확인", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        exerDetailTV.setText("");
+                        inputKilogram.setText("");
+                        inputCount.setText("");
+                        setCount = 0;
+                        exerTotalTxt = "";
+                    }
+                });
+
+                builder.setNegativeButton("취소", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                });
+                builder.show();
+            }
+        });
+        exerDetailTV.setOnFocusChangeListener(new View.OnFocusChangeListener() {
+            @Override
+            public void onFocusChange(View view, boolean b) {
+                if (b) {
+                    //포커스가 활성화 된 상태
+                    exerDetailTV.setBackgroundTintList(ContextCompat.getColorStateList(getApplicationContext(), R.color.white));
+                }
             }
         });
         closeDialog.setOnClickListener(new View.OnClickListener() {
