@@ -262,6 +262,16 @@ public class HomeFragment extends Fragment {
                 weight.add(new Entry(6, 76.6f));
                 //값
 
+//                List<String> dates = new ArrayList<>();
+//                dates.add("2023-01-01");
+//                dates.add("2023-01-02");
+//                dates.add("2023-01-03");
+//                dates.add("2023-01-04");
+//                dates.add("2023-01-05");
+//                dates.add("2023-01-06");
+
+
+
                 LineDataSet lineDataSet = new LineDataSet(weight, "체중");
                 lineDataSet.setLineWidth(3);
                 lineDataSet.setCircleRadius(6);
@@ -280,10 +290,12 @@ public class HomeFragment extends Fragment {
                 XAxis xAxis = lineChart.getXAxis();
                 xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
                 xAxis.setTextColor(Color.BLACK);
-                xAxis.mAxisRange = 6F;
+                xAxis.mAxisRange = 3F;
                 xAxis.enableGridDashedLine(8, 24, 0);
                 xAxis.setGranularityEnabled(true);
                 xAxis.setGranularity(1F);
+
+                //                xAxis.setValueFormatter(new IndexAxisValueFormatter(dates));
 
                 YAxis yLAxis = lineChart.getAxisLeft();
                 yLAxis.setTextColor(Color.BLACK);
@@ -317,13 +329,6 @@ public class HomeFragment extends Fragment {
                 muscle.add(new Entry(5, 35.6f));
                 muscle.add(new Entry(6, 36.1f));
 
-//                List<String> dates = new ArrayList<>();
-//                dates.add("2023-01-01");
-//                dates.add("2023-01-02");
-//                dates.add("2023-01-03");
-//                dates.add("2023-01-04");
-
-
 
                 LineDataSet lineDataSet = new LineDataSet(muscle, "골격근량");
                 lineDataSet.setLineWidth(3);
@@ -343,11 +348,10 @@ public class HomeFragment extends Fragment {
                 XAxis xAxis = lineChart.getXAxis();
                 xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
                 xAxis.setTextColor(Color.BLACK);
-                xAxis.mAxisRange = 6F;
+                xAxis.mAxisRange = 3F;
                 xAxis.enableGridDashedLine(8, 24, 0);
                 xAxis.setGranularityEnabled(true);
                 xAxis.setGranularity(1F);
-                //xAxis.setValueFormatter(new IndexAxisValueFormatter(dates));
 
                 YAxis yLAxis = lineChart.getAxisLeft();
                 yLAxis.setTextColor(Color.BLACK);
@@ -399,7 +403,7 @@ public class HomeFragment extends Fragment {
                 XAxis xAxis = lineChart.getXAxis();
                 xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
                 xAxis.setTextColor(Color.BLACK);
-                xAxis.mAxisRange = 6F;
+                xAxis.mAxisRange = 3F;
                 xAxis.enableGridDashedLine(8, 24, 0);
                 xAxis.setGranularityEnabled(true);
                 xAxis.setGranularity(1F);

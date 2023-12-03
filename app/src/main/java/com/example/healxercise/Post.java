@@ -460,11 +460,22 @@ public class Post extends AppCompatActivity {
 //                        ref4.removeValue();
 
                         DatabaseReference ref1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Post").child(postId);
-                        ref1.removeValue();
+                        ref1.removeValue().addOnSuccessListener(new OnSuccessListener<Void>() {
+                            @Override
+                            public void onSuccess(Void unused) {
+                                StorageReference ref2 = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Post").child(postId);
+                                ref2.delete().addOnSuccessListener(new OnSuccessListener<Void>() {
+                                    @Override
+                                    public void onSuccess(Void unused) {
+                                        finish();
+                                    }
+                                });
+                            }
+                        });
 
-                        StorageReference ref2 = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Post").child(postId);
-                        ref2.delete();
-                        finish();
+//                        StorageReference ref2 = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child(HomeFragment.nickname).child("Post").child(postId);
+//                        ref2.delete();
+//                        //finish();
                     }
                 });
                 alertDialogBuilder.show();
