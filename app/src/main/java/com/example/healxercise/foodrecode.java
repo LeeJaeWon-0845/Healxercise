@@ -74,6 +74,7 @@ public class foodrecode extends AppCompatActivity {
     FloatingActionButton foodBtn;
     Uri uri;
     String link;
+    int count = 0;
 
     public String foodArray[] = new String[3];
     public FoodListAdapter adapter;
@@ -118,7 +119,6 @@ public class foodrecode extends AppCompatActivity {
 
                 calendarTextView.setText(year + "년" + month + "월" + day + "일");
 
-
                 adapter = new FoodListAdapter();
 
                 DatabaseReference foodRef = mDatabaseRef.child(myNick).child(year + "-" + month + "-" + day);
@@ -129,23 +129,20 @@ public class foodrecode extends AppCompatActivity {
                         for (DataSnapshot foodSnap : snapshot.getChildren()) {
                             String meal = foodSnap.getKey();
                             DatabaseReference mealRef = foodRef.child(meal);
-
                             mealRef.addListenerForSingleValueEvent(new ValueEventListener() {
                                 @Override
                                 public void onDataChange(@NonNull DataSnapshot snapshot) {
                                     if (snapshot.exists()) {
-                                        foodArray[0] = snapshot.child("foodText").getValue(String.class);
+                                        String foodText = snapshot.child("foodText").getValue(String.class);
                                         StorageReference foodImgRef = mStorageRef.child(myNick).child(snapshot.child("foodImg").getValue().toString());
                                         Log.e("d", foodImgRef.toString());
                                         foodImgRef.getDownloadUrl().addOnSuccessListener(new OnSuccessListener<Uri>() {
                                             @Override
                                             public void onSuccess(Uri uri) {
-                                                adapter.addItem(new FoodListItem(meal, foodArray[0], uri));
+                                                adapter.addItem(new FoodListItem(meal, foodText, uri));
                                                 listView.setAdapter(adapter);
                                             }
                                         });
-
-                                        Log.e("adapter", foodArray[0]);
                                     }
                                 }
 
