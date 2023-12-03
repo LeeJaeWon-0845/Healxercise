@@ -4,22 +4,6 @@
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <TextView
-        android:id="@+id/welcomeTextFirst"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:text="안녕하세요!"
-        android:textColor="#505050"
-        android:textSize="50dp"
-        android:alpha="1.0"
-        android:gravity="center_vertical|center"
-        android:enabled="true"
-        android:background="@color/white"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/dataInputLayout"
         android:layout_width="match_parent"
@@ -124,5 +108,21 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <TextView
+        android:id="@+id/welcomeTextFirst"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:text="안녕하세요!"
+        android:textColor="#505050"
+        android:textSize="50dp"
+        android:alpha="1.0"
+        android:gravity="center_vertical|center"
+        android:enabled="true"
+        android:background="@color/white"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
