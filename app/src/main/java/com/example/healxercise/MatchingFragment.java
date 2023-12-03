@@ -277,9 +277,11 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
                                 oppoLoc.setLongitude(value.getLongitude());
                                 oppoDataCheck = true;
                             }
-                            //내 데이터와 상대의 데이터가 모두 채워졌다면
-                            if (myDataCheck && oppoDataCheck)
+                            if (myDataCheck && oppoDataCheck && Math.abs(myLoc.getLatitude() - oppoLoc.getLatitude()) <= 0.1 && Math.abs(myLoc.getLongitude() - oppoLoc.getLongitude())<= 0.1) {
                                 break;
+                            } else {
+                                continue;
+                            }
                         }
 
                         //마커 띄우기
@@ -289,13 +291,12 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
                         mMap.addMarker(myMarker);
 
                         MarkerOptions oppoMarker = new MarkerOptions();
-                        Log.e("yyj", String.valueOf(oppoLoc.getLatitude()));
+                        Log.e("ee", String.valueOf(myMarker.getPosition()));
                         oppoMarker.position(new LatLng(oppoLoc.getLatitude(), oppoLoc.getLongitude()));
                         oppoMarker.title(oppoName);
                         Log.e("ww", String.valueOf(oppoMarker.getPosition()));
                         mMap.addMarker(oppoMarker);
-
-                        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(myLoc.getLatitude(), myLoc.getLongitude()), 15));
+                        mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng((myLoc.getLatitude() + oppoLoc.getLatitude()) / 2, (myLoc.getLongitude() + oppoLoc.getLongitude()) / 2), 14));
                     }
 
                     @Override
@@ -404,12 +405,13 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
                     location.setLatitude(37.584);
                     location.setLongitude(126.925);
                 } else {
-                    Double wayLatitude = location.getLatitude();
-                    Double wayLongitude = location.getLongitude();
+                    //Double wayLatitude = location.getLatitude();
+                    //Double wayLongitude = location.getLongitude();
+                    Double wayLatitude = 37.584;
+                    Double wayLongitude = 126.925;
 
                     //(37.584, 126.925);
-                    //(location.getLatitude(), location.getLongitude());
-                    mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(location.getLatitude(), location.getLongitude()), 15));
+                    mMap.moveCamera(CameraUpdateFactory.newLatLngZoom(new LatLng(location.getLatitude(), location.getLongitude()), 20));
                     saveLocation(myNick, wayLatitude, wayLongitude);
                 }
             }
