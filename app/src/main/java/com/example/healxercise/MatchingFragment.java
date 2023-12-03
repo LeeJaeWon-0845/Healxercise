@@ -79,7 +79,7 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
 
     public static MypageFragment mypageFragment;
     private GoogleMap mMap;
-    private static final int REFRESH_INTERVAL = 10000; // 새로고침 간격: 10초
+    private static final int REFRESH_INTERVAL = 4000; // 새로고침 간격: 4초
     private Handler handler;
     private Runnable refreshRunnable;
 

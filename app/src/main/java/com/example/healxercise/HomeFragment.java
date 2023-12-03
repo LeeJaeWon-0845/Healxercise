@@ -268,7 +268,7 @@ public class HomeFragment extends Fragment {
 //                dates.add("2023-01-03");
 //                dates.add("2023-01-04");
 //                dates.add("2023-01-05");
-//                dates.add("2023-01-06");
+//                dates.add("2023-01-06");      날짜값을 따로저장
 
 
 
@@ -295,7 +295,7 @@ public class HomeFragment extends Fragment {
                 xAxis.setGranularityEnabled(true);
                 xAxis.setGranularity(1F);
 
-                //                xAxis.setValueFormatter(new IndexAxisValueFormatter(dates));
+                //                xAxis.setValueFormatter(new IndexAxisValueFormatter(dates)); x축에 dates로 value지정
 
                 YAxis yLAxis = lineChart.getAxisLeft();
                 yLAxis.setTextColor(Color.BLACK);
