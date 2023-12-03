@@ -35,7 +35,9 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 
 public class ChallengeFragment extends Fragment implements CircleProgressBar.ProgressFormatter {
 
@@ -61,7 +63,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
     ArrayList<mydata> data;
     ScrollView scrollChall;
 
-    Button giveUpChall;
+    Button giveUpChall, completeChall;
 
     View dialogView;
 
@@ -138,10 +140,14 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         listView.setAdapter(adapter);
         setListViewHeightBasedOnChildren(listView);
 
-        if(progressDate>7){
+        if (progressDate > 7) {
             scrollChall.fullScroll(ScrollView.FOCUS_DOWN);
         }
-
+        if (progressDate == challDate) {
+            completeChall.setVisibility(View.VISIBLE);
+        }else{
+            completeChall.setVisibility(View.INVISIBLE);
+        }
 
         //        data.add(new mydata(1,10));
 //        data.add(new mydata(2,40));
@@ -166,6 +172,7 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
         scrollChall = view.findViewById(R.id.scrollChall);
 
         giveUpChall = view.findViewById(R.id.giveUpChall);
+        completeChall = view.findViewById(R.id.completeChall);
 
         title.setText("챌린지");
         //currentDateTV.setText((progressDate + 1) + "일차");
@@ -256,6 +263,40 @@ public class ChallengeFragment extends Fragment implements CircleProgressBar.Pro
                 dlg.setNegativeButton("취소", new DialogInterface.OnClickListener() {
                     @Override
                     public void onClick(DialogInterface dialog, int which) {
+                    }
+                });
+                AlertDialog dialog = dlg.create();
+                dialog.show();
+            }
+        });
+        completeChall.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialogView = (View) View.inflate(requireActivity(), R.layout.challeng_dalog, null);
+                AlertDialog.Builder dlg = new AlertDialog.Builder(requireActivity());
+                dlg.setMessage("챌린지를 완료하시겠습니까?");
+                dlg.setPositiveButton("확인", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        Calendar date = Calendar.getInstance();
+                        SimpleDateFormat theDate = new SimpleDateFormat("yyyy-MM-dd");
+                        String exerDate = theDate.format(date.getTime());
+
+                        UserChallengeList account = new UserChallengeList();
+                        //account.setNickname(u_nickname);
+                        account.setTotalDate(challDate);
+                        account.setCompleteDate(exerDate);
+                        account.setChallType(challType);
+
+                        // setValue : db에 insert
+                        mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("CompleteChallenge").child(exerDate).setValue(account);
+                    }
+                });
+
+                dlg.setNegativeButton("취소", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
                     }
                 });
                 AlertDialog dialog = dlg.create();

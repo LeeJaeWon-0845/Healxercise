@@ -5,9 +5,11 @@
     android:layout_height="match_parent"
     android:background="@drawable/backwhite"
     android:orientation="vertical">
+
     <include
         android:id="@+id/toolbar"
         layout="@layout/toolbar_mypage" />
+
     <ImageView
         android:id="@+id/challImg"
         android:layout_width="match_parent"
@@ -25,31 +27,34 @@
         android:orientation="vertical">
 
         <ProgressBar
-            style="?android:attr/progressBarStyleHorizontal"
             android:id="@+id/currentProgressbar"
+            style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="10dp"
             android:layout_marginTop="-8dp"
-            android:scaleY="5"
-            android:progressTint="?colorPrimary"
             android:max="100"
-            android:progress="100"/>
+            android:progress="100"
+            android:progressTint="?colorPrimary"
+            android:scaleY="5" />
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingBottom="10dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingBottom="10dp">
+
             <TextView
                 android:id="@+id/currentDateTV"
                 android:layout_width="140dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="30dp"
                 android:layout_marginTop="15dp"
-                android:textSize="17dp"
                 android:text="100일차 / 100일차"
-                android:textStyle="bold"
-                android:textColor="@color/black" />
+                android:textColor="@color/black"
+                android:textSize="17dp"
+                android:textStyle="bold" />
+
             <TextView
                 android:id="@+id/currentProgressPer"
                 android:layout_width="110dp"
@@ -57,11 +62,12 @@
                 android:layout_marginStart="70dp"
                 android:layout_marginTop="15dp"
                 android:gravity="right"
-                android:textSize="17dp"
                 android:text="Total  100.0%"
-                android:textStyle="bold"
-                android:textColor="@color/black" />
+                android:textColor="@color/black"
+                android:textSize="17dp"
+                android:textStyle="bold" />
         </LinearLayout>
+
         <ScrollView
             android:id="@+id/scrollChall"
             android:layout_width="match_parent"
@@ -77,16 +83,35 @@
                     android:layout_width="match_parent"
                     android:layout_height="400dp"
                     android:divider="@null"
-                    android:dividerHeight="0dp"/>
+                    android:dividerHeight="0dp" />
 
-                <Button
-                    android:id="@+id/giveUpChall"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="end"
-                    android:textStyle="bold"
-                    android:text="챌린지 포기하기"
-                    android:textColor="#FF5F5F"/>
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:paddingHorizontal="15dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/completeChall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:text="챌린지 완료하기"
+                        android:visibility="invisible"
+                        android:textColor="#1111ff"
+                        android:layout_marginRight="58dp"
+                        android:textStyle="bold" />
+
+                    <Button
+                        android:id="@+id/giveUpChall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="right"
+                        android:text="챌린지 포기하기"
+                        android:textColor="#FF5F5F"
+                        android:layout_marginLeft="58dp"
+                        android:textStyle="bold" />
+                </LinearLayout>
             </LinearLayout>
         </ScrollView>
     </LinearLayout>
