@@ -181,6 +181,10 @@ public class Sensorchall extends AppCompatActivity {
                 if (distance < proximityMaximumRange) {
                     if (!isNear) {
                         ChallengeFragment.proximityCount++;
+                        if (ChallengeFragment.proximityCount > 100) {
+                            ChallengeFragment.proximityCount = 100;
+                        }
+
 
                         //sitUpConuntTV.setBackgroundColor(
                         //         ResourcesCompat.getColor(getResources(),
