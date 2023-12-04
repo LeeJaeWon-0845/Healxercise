@@ -107,7 +107,7 @@ public class foodrecode extends AppCompatActivity {
         month = startDate.get(Calendar.MONTH) + 2;
         day = startDate.get(Calendar.DAY_OF_MONTH);
 
-        calendarTextView.setText(year + "년" + month + "월" + day + "일");
+        calendarTextView.setText(year + "년 " + month + "월 " + day + "일");
 
         //달력을 켜는 기능
         horizontalCalendar.setCalendarListener(new HorizontalCalendarListener() {
