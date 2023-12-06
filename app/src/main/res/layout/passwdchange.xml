@@ -38,14 +38,15 @@
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="291dp"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="5dp"
         android:layout_gravity="center"
         android:orientation="horizontal">
 
         <EditText
             android:id="@+id/verifycode"
-            android:layout_width="240dp"
+            android:layout_width="250dp"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:hint="인증번호"
@@ -86,7 +87,7 @@
     <Button
         android:id="@+id/passwdchange"
         android:layout_width="300dp"
-        android:layout_height="40dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="50dp"
         android:enabled="false"
@@ -95,7 +96,6 @@
         android:textColor="@color/black"/>
     <Button
         android:layout_width="300dp"
-        android:minHeight="40dp"
         android:layout_marginTop="5dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
