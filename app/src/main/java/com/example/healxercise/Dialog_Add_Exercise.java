@@ -43,7 +43,7 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
     private DatabaseReference mDatabaseRef; //실시간
 
     Button addExerciseBtn, resetExerciseBtn;
-    static String exerTotalTxt = "";
+    String exerTotalTxt = "";
 
     int setCount = 0;
 
