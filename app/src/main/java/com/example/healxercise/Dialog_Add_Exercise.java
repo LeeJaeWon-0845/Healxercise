@@ -80,6 +80,18 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                     Toast.makeText(Dialog_Add_Exercise.this, "횟수를 입력해주세요.", Toast.LENGTH_SHORT).show();
                 } else if (!isNumeric(userInput_Count) || !isNumeric(userInput_Kilogram)) {
                     Toast.makeText(Dialog_Add_Exercise.this, "숫자를 입력해주세요.", Toast.LENGTH_SHORT).show();
+                } else if (Integer.parseInt(userInput_Kilogram) == 0 && Integer.parseInt(userInput_Count) != 0) {
+                    exerTotalTxt += (++setCount + " 세트 " + userInput_Count + " 회\n");
+                    exerDetailTV.setText(exerTotalTxt);
+                    exerDetailTV.setSelection(exerDetailTV.getText().length());
+                    scroll.fullScroll(ScrollView.FOCUS_DOWN);
+                } else if (Integer.parseInt(userInput_Kilogram) == 0 && Integer.parseInt(userInput_Count) == 0) {
+                    exerTotalTxt += (++setCount + " 세트  분\n");
+                    exerDetailTV.setText(exerTotalTxt);
+                    exerDetailTV.setSelection(exerDetailTV.getText().length());
+                    scroll.fullScroll(ScrollView.FOCUS_DOWN);
+                } else if (Integer.parseInt(userInput_Kilogram) != 0 && Integer.parseInt(userInput_Count) == 0) {
+                    Toast.makeText(Dialog_Add_Exercise.this, "횟수를 입력해주세요.", Toast.LENGTH_SHORT).show();
                 } else {
                     exerTotalTxt += (++setCount + " 세트 " + userInput_Count + " 회 " + userInput_Kilogram + " Kg\n");
                     exerDetailTV.setText(exerTotalTxt);
