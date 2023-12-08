@@ -160,10 +160,10 @@ public class SignUp extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if (check1.isChecked()) {
-                    signpasswd.setInputType( InputType.TYPE_CLASS_TEXT);
+                    signpasswd.setInputType(InputType.TYPE_CLASS_TEXT);
                     //EditText_Pass.setTransformationMethod(null);
                 } else {
-                    signpasswd.setInputType( InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD );
+                    signpasswd.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
                     // EditText_Pass.setTransformationMethod(PasswordTransformationMethod.getInstance());
                 }
             }
@@ -172,10 +172,10 @@ public class SignUp extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 if (check2.isChecked()) {
-                    signpasswdcheck.setInputType( InputType.TYPE_CLASS_TEXT);
+                    signpasswdcheck.setInputType(InputType.TYPE_CLASS_TEXT);
                     //EditText_Pass.setTransformationMethod(null);
                 } else {
-                    signpasswdcheck.setInputType( InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD );
+                    signpasswdcheck.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
                     // EditText_Pass.setTransformationMethod(PasswordTransformationMethod.getInstance());
                 }
             }
@@ -200,6 +200,10 @@ public class SignUp extends AppCompatActivity {
                     Toast.makeText(SignUp.this, "비밀번호를 입력해주세요", Toast.LENGTH_SHORT).show();
                 } else if (check_nick == 1 || check_nick == 3) {
                     Toast.makeText(SignUp.this, "닉네임 중복 검사를 해주세요", Toast.LENGTH_SHORT).show();
+                } else if (!signpasswd.getText().toString().equals(signpasswdcheck.getText().toString())) {
+                    Toast.makeText(SignUp.this, "비밀번호가 일치하지 않습니다", Toast.LENGTH_SHORT).show();
+                } else if (signpasswd.getText().toString().length()<6) {
+                    Toast.makeText(SignUp.this, "비밀번호를  6자리 이상 입력해주세요", Toast.LENGTH_SHORT).show();
                 } else {
                     signupCheck = true;
                     Intent intent = new Intent(getApplicationContext(), welcome.class);
