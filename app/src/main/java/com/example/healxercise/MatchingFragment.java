@@ -18,6 +18,7 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -118,6 +119,9 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        TextView title = view.findViewById(R.id.toolbar_title);
+        title.setText("매칭");
 
         if (getArguments() != null) {
             mParam1 = getArguments().getString(ARG_PARAM1);

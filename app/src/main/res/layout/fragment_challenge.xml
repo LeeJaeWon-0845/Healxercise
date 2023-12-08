@@ -8,7 +8,7 @@
 
     <include
         android:id="@+id/toolbar"
-        layout="@layout/toolbar_mypage" />
+        layout="@layout/toolbar_frag_main" />
 
     <ImageView
         android:id="@+id/challImg"

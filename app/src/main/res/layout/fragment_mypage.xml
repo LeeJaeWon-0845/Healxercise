@@ -7,7 +7,7 @@
 
     <include
         android:id="@+id/toolbar_mypage_frag"
-        layout="@layout/toolbar_mypage_frag" />
+        layout="@layout/toolbar_frag_main" />
 
 
     <ScrollView

@@ -7,7 +7,7 @@
 
     <include
         android:id="@+id/toolbar_commu_frag"
-        layout="@layout/toolbar_commu_frag"
+        layout="@layout/toolbar_frag_main"
         />
 
     <androidx.viewpager2.widget.ViewPager2

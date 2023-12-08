@@ -144,6 +144,8 @@ public class CommunityFragment extends Fragment {
         itemAdapter = new ItemAdapter(images);
 
         adView.setAdapter(itemAdapter);
+        TextView title = view.findViewById(R.id.toolbar_title);
+        title.setText("게시판");
 
         list = view.findViewById(R.id.listView);
 

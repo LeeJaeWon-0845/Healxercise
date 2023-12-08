@@ -77,6 +77,9 @@ public class MypageFragment extends Fragment {
         nickname.setText(HomeFragment.nickname+" 님");
         sucess_count.setText(HomeFragment.sucess_chall_count+"");
 
+        TextView title = view.findViewById(R.id.toolbar_title);
+        title.setText("마이페이지");
+
 
 
         mychall.setOnClickListener(new View.OnClickListener() {
