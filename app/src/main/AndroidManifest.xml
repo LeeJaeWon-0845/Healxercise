@@ -140,6 +140,8 @@
             android:label="매칭 장소 선택" />
         <activity android:name=".ChallengeFragment"
             android:label="진행중인 챌린지" />
+        <activity android:name=".RankUser"
+            android:label="유저 랭킹" />
         <activity android:name=".Sensorchall"
             android:label="진행중인 챌린지" />
         <activity android:name=".ChallengeDialog"

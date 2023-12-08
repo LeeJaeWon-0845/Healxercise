@@ -524,6 +524,15 @@ public class HomeFragment extends Fragment {
                 startActivity(intent);
             }
         });
+
+        nickTxtView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), RankUser.class);
+                startActivity(intent);
+            }
+        });
+
         return view;
     }
 
