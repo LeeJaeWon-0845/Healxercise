@@ -22,7 +22,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 
 public class passwdchange extends AppCompatActivity {
-    public EditText email,mCode;
+    public EditText email, mCode;
     int random;
 
     private DatabaseReference mDatabaseRef; //실시간
@@ -30,6 +30,7 @@ public class passwdchange extends AppCompatActivity {
     private FirebaseAuth mFirebaseAuth;
     FirebaseAuth auth = FirebaseAuth.getInstance();
     FirebaseUser user = auth.getCurrentUser();
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -39,13 +40,13 @@ public class passwdchange extends AppCompatActivity {
         Button verify = (Button) findViewById(R.id.verify);
         Button passwdchange = (Button) findViewById(R.id.passwdchange);
         Button btnReturn = (Button) findViewById(R.id.btnReturn);
-        EditText passwd = (EditText)findViewById(R.id.passwd);
-        EditText passwdcheck = (EditText)findViewById(R.id.passwdcheck);
+        EditText passwd = (EditText) findViewById(R.id.passwd);
+        EditText passwdcheck = (EditText) findViewById(R.id.passwdcheck);
         TextView title = findViewById(R.id.toolbar_title);
         ImageButton back = findViewById(R.id.toolbar_exit);
 
-        email = (EditText)findViewById(R.id.email);
-        mCode = (EditText)findViewById(R.id.verifycode);
+        email = (EditText) findViewById(R.id.email);
+        mCode = (EditText) findViewById(R.id.verifycode);
 
         mDatabaseRef = FirebaseDatabase.getInstance().getReference("Healxercise");
         DatabaseReference valueRef = mDatabaseRef.child("UserAccount").child(HomeFragment.nickname).child("password");
@@ -59,12 +60,11 @@ public class passwdchange extends AppCompatActivity {
                     Toast toast = Toast.makeText(passwdchange.this, "이메일을 입력해주세요", Toast.LENGTH_SHORT);
                     toast.show();
                 } else {
-                    if(user.getEmail().equals(email.getText().toString().trim())){
-                    sendMail();
-                    Toast toast = Toast.makeText(passwdchange.this, "인증번호를 발송하였습니다", Toast.LENGTH_SHORT);
-                    toast.show();
-                    }
-                    else{
+                    if (user.getEmail().equals(email.getText().toString().trim())) {
+                        sendMail();
+                        Toast toast = Toast.makeText(passwdchange.this, "인증번호를 발송하였습니다", Toast.LENGTH_SHORT);
+                        toast.show();
+                    } else {
                         Toast toast = Toast.makeText(passwdchange.this, "현재 로그인된 이메일 계정이 아닙니다.", Toast.LENGTH_SHORT);
                         toast.show();
                     }
@@ -101,13 +101,12 @@ public class passwdchange extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 if (passwd.getText().toString() == null || passwd.getText().toString().equals("") ||
-                        passwdcheck.getText().toString() == null || passwdcheck.getText().toString().equals(""))
-                {
+                        passwdcheck.getText().toString() == null || passwdcheck.getText().toString().equals("")) {
                     Toast.makeText(passwdchange.this, "비밀번호를 입력해주세요", Toast.LENGTH_SHORT).show();
-                }
-                else {
-                    if(passwd.getText().toString().equals(passwdcheck.getText().toString()))
-                    {
+                } else if (passwd.getText().toString().length()<6 || passwdcheck.getText().toString().length()<6) {
+                    Toast.makeText(passwdchange.this, "비밀번호를 6자리 이상 입력해주세요.", Toast.LENGTH_SHORT).show();
+                } else {
+                    if (passwd.getText().toString().equals(passwdcheck.getText().toString())) {
                         AlertDialog.Builder dlg = new AlertDialog.Builder(passwdchange.this);
                         dlg.setTitle("비밀번호 변겅");
                         dlg.setMessage("비밀번호를 수정하시겠습니까?");
@@ -121,9 +120,7 @@ public class passwdchange extends AppCompatActivity {
                         });
                         dlg.setNegativeButton("취소", null);
                         dlg.show();
-                    }
-                    else
-                    {
+                    } else {
                         Toast.makeText(passwdchange.this, "비밀번호가 일치하지 않습니다", Toast.LENGTH_SHORT).show();
                     }
 
@@ -137,6 +134,7 @@ public class passwdchange extends AppCompatActivity {
             }
         });
     }
+
     private void sendMail() {
 
         String mail = email.getText().toString().trim();
@@ -154,6 +152,7 @@ public class passwdchange extends AppCompatActivity {
 
         javaMailAPI.execute();
     }
+
     private void updatePassword(String newPassword) {
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
