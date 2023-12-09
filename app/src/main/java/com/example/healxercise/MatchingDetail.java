@@ -84,7 +84,7 @@ public class MatchingDetail extends AppCompatActivity implements OnMapReadyCallb
 
         DatabaseReference ref = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(nickname).child("Matching").child(matchingId);
 
-        ref.addValueEventListener(new ValueEventListener() {
+        ref.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 meetDetTitle.setText(snapshot.child("title").getValue(String.class));

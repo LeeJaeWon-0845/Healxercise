@@ -130,7 +130,8 @@
                     android:id="@+id/postImage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:scaleType = "center"/>
+                    android:scaleType = "fitCenter"
+                    />
 
             </androidx.cardview.widget.CardView>
 

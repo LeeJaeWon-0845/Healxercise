@@ -13,13 +13,6 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-    <Spinner
-        android:id="@+id/spinner1"
-        android:layout_width="200dp"
-        android:layout_height="80dp"
-        android:layout_marginStart="200dp"
-        android:textAlignment="center" />
-
     <ListView
         android:id="@+id/matchinglist"
         android:layout_width="match_parent"

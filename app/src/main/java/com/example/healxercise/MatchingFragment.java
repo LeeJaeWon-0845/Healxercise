@@ -120,9 +120,6 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        TextView title = view.findViewById(R.id.toolbar_title);
-        title.setText("매칭");
-
         if (getArguments() != null) {
             mParam1 = getArguments().getString(ARG_PARAM1);
             mParam2 = getArguments().getString(ARG_PARAM2);
@@ -146,6 +143,8 @@ public class MatchingFragment extends Fragment implements OnMapReadyCallback {
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         try {
             view = inflater.inflate(R.layout.fragment_matching, container, false);
+            TextView title = view.findViewById(R.id.toolbar_title);
+            title.setText("매칭");
         } catch (InflateException e) {
             // 구글맵 View가 이미 inflate되어 있는 상태이므로, 에러를 무시합니다.
         }
