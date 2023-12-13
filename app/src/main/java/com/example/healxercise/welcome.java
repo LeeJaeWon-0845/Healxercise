@@ -14,6 +14,8 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -47,10 +49,12 @@ public class welcome extends AppCompatActivity {
     private FirebaseAuth mFirebaseAuth; //파이어베이스 인증
     private DatabaseReference mDatabaseRef; //실시간
     TextView welcomeText;
-    EditText inHeight, inWeight, inGender; //키, 몸무게, 성별을 입력받는다
+    EditText inHeight, inWeight; //키, 몸무게를 입력받는다
+    RadioGroup inGender; // 성별 선택
     ConstraintLayout dataLayer;
     Button inputBtn;
     int touched = 0; //터치횟수
+    int gender = 3;
 
     public String u_email;
     public String u_passwd;
@@ -92,7 +96,7 @@ public class welcome extends AppCompatActivity {
                     handler.postDelayed(new Runnable() {
                         @Override
                         public void run() {
-                            welcomeText.setText("데이터를\n입력받겠습니다");
+                            welcomeText.setText("데이터를\n입력받겠습니다.");
                             welcomeText.animate().alpha(1.0f).setDuration(1000);
                         }
                     }, 1000);
@@ -108,97 +112,120 @@ public class welcome extends AppCompatActivity {
                     inHeight.setEnabled(true);
                     inWeight.setEnabled(true);
                     inGender.setEnabled(true);
+                    inputBtn.setEnabled(true);
+                }
+            }
+        });
+        inGender.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                if (checkedId == R.id.male) {
+                    gender = 0;
+                    Toast.makeText(getApplicationContext(), "남성", Toast.LENGTH_SHORT).show();
+                } else if (checkedId == R.id.female) {
+                    gender = 1;
+                    Toast.makeText(getApplicationContext(), "여성", Toast.LENGTH_SHORT).show();
                 }
             }
         });
         inputBtn.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                if (SignUp.signupCheck) {
-                    u_email = SignUp.userEmail;
-                    u_passwd = SignUp.userPW;
-                    u_nickname = SignUp.userNickname;
-
-                } else {
-                    u_email = MainActivity.email;
-                    u_passwd = MainActivity.pw;
-                    u_nickname = MainActivity.nickname+"_K";
+                if (gender==3) {
+                    Toast.makeText(getApplicationContext(), "성별을 선택하세요", Toast.LENGTH_SHORT).show();
                 }
-                Log.e("check", "왜안돼:  " + u_email+" "+ u_passwd + " " + u_nickname+" ");
+                else {
+                    if (SignUp.signupCheck) {
+                        u_email = SignUp.userEmail;
+                        u_passwd = SignUp.userPW;
+                        u_nickname = SignUp.userNickname;
 
-                String u_gender = inGender.getText().toString();
-                String u_heightStr = inHeight.getText().toString();
-                Float u_height = Float.parseFloat(u_heightStr);
+                    } else {
+                        u_email = MainActivity.email;
+                        u_passwd = MainActivity.pw;
+                        u_nickname = MainActivity.nickname + "_K";
+                    }
+                    Log.e("check", "왜안돼:  " + u_email + " " + u_passwd + " " + u_nickname + " ");
 
-                String u_weightStr = inHeight.getText().toString();
-                Float u_weight = Float.parseFloat(u_weightStr);
+                    String u_gender="?";
+                    if(gender==1) {
+                        u_gender = "남성";
+                    }else {
+                       u_gender = "여성";
+                    }
+                    String u_heightStr = inHeight.getText().toString();
+                    Float u_height = Float.parseFloat(u_heightStr);
 
-                mFirebaseAuth.createUserWithEmailAndPassword(u_email, u_passwd).addOnCompleteListener(welcome.this, new OnCompleteListener<AuthResult>() {
+                    String u_weightStr = inHeight.getText().toString();
+                    Float u_weight = Float.parseFloat(u_weightStr);
 
-                    @Override
-                    public void onComplete(@NonNull Task<AuthResult> task) {
-                        if (task.isSuccessful()) {
-                            FirebaseUser user = mFirebaseAuth.getCurrentUser();
+                    String finalU_gender = u_gender;
+                    mFirebaseAuth.createUserWithEmailAndPassword(u_email, u_passwd).addOnCompleteListener(welcome.this, new OnCompleteListener<AuthResult>() {
 
-                            UserAccount account = new UserAccount();
-                            account.setIdToken(user.getUid());
-                            account.setEmail(user.getEmail());
-                            account.setPassword(u_passwd);
-                            account.setNickname(u_nickname);
-                            account.setProfileImage(null);
-                            account.setGender(Boolean.valueOf(u_gender));
-                            account.setHeight(u_height);
+                        @Override
+                        public void onComplete(@NonNull Task<AuthResult> task) {
+                            if (task.isSuccessful()) {
+                                FirebaseUser user = mFirebaseAuth.getCurrentUser();
 
-                            UserPhysicalInfo physicalInfo = new UserPhysicalInfo();
-                            physicalInfo.setWeight(u_weight);
-                            //physicalInfo.setFatMass(Float.valueOf(0));
-                            //physicalInfo.setMuscleMass(Float.valueOf(0));
-                            //physicalInfo.setTheDate(LocalDate.now());
-                            //physicalInfo.setEmail(user.getEmail());
+                                UserAccount account = new UserAccount();
+                                account.setIdToken(user.getUid());
+                                account.setEmail(user.getEmail());
+                                account.setPassword(u_passwd);
+                                account.setNickname(u_nickname);
+                                account.setProfileImage(null);
+                                account.setGender(finalU_gender);
+                                account.setHeight(u_height);
 
-                            UserNicknameList nickList = new UserNicknameList();
-                            nickList.setNickname(u_nickname);
+                                UserPhysicalInfo physicalInfo = new UserPhysicalInfo();
+                                physicalInfo.setWeight(u_weight);
+                                //physicalInfo.setFatMass(Float.valueOf(0));
+                                //physicalInfo.setMuscleMass(Float.valueOf(0));
+                                //physicalInfo.setTheDate(LocalDate.now());
+                                //physicalInfo.setEmail(user.getEmail());
 
-                            // setValue : db에 insert
-                            mDatabaseRef.child("UserAccount").child(u_nickname).setValue(account);
-                            mDatabaseRef.child("UserNicknameList").child(u_nickname).setValue(nickList);
-                            mDatabaseRef.child("UserAccount").child(u_nickname).child("UserPhysicalInfo").child(LocalDate.now().toString()).setValue(physicalInfo);
+                                UserNicknameList nickList = new UserNicknameList();
+                                nickList.setNickname(u_nickname);
 
-                            StorageReference ppRef = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child("ProfileImage").child(u_nickname);
+                                // setValue : db에 insert
+                                mDatabaseRef.child("UserAccount").child(u_nickname).setValue(account);
+                                mDatabaseRef.child("UserNicknameList").child(u_nickname).setValue(nickList);
+                                mDatabaseRef.child("UserAccount").child(u_nickname).child("UserPhysicalInfo").child(LocalDate.now().toString()).setValue(physicalInfo);
+
+                                StorageReference ppRef = FirebaseStorage.getInstance().getReference("Healxercise").child("UserAccount").child("ProfileImage").child(u_nickname);
 
 
-                            LinearLayout linearLayout = new LinearLayout(welcome.this);
-                            linearLayout.setOrientation(LinearLayout.VERTICAL);
-                            ImageView imageView = new ImageView(welcome.this);
-                            imageView.setImageResource(R.drawable.profile_image);
-                            BitmapDrawable bitmapDrawable = (BitmapDrawable) imageView.getDrawable();
-                            Bitmap bitmap = bitmapDrawable.getBitmap();
+                                LinearLayout linearLayout = new LinearLayout(welcome.this);
+                                linearLayout.setOrientation(LinearLayout.VERTICAL);
+                                ImageView imageView = new ImageView(welcome.this);
+                                imageView.setImageResource(R.drawable.profile_image);
+                                BitmapDrawable bitmapDrawable = (BitmapDrawable) imageView.getDrawable();
+                                Bitmap bitmap = bitmapDrawable.getBitmap();
 
-                            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                            bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
-                            byte[] data = baos.toByteArray();
+                                ByteArrayOutputStream baos = new ByteArrayOutputStream();
+                                bitmap.compress(Bitmap.CompressFormat.PNG, 100, baos);
+                                byte[] data = baos.toByteArray();
 
-                            UploadTask uploadTask = ppRef.putBytes(data);
+                                UploadTask uploadTask = ppRef.putBytes(data);
 
-                            uploadTask.addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
-                                @Override
-                                public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
-                                    AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
-                                    AlertDialog dialog1 = bulider.setMessage("회원가입 되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
-                                        @Override
-                                        public void onClick(DialogInterface dialog1, int which) {
-                                            Intent intent = new Intent(welcome.this, MainActivity.class);
-                                            startActivity(intent);
-                                        }
-                                    }).create();
-                                    dialog1.show();
-                                }
-                            }).addOnFailureListener(new OnFailureListener() {
-                                @Override
-                                public void onFailure(@NonNull Exception e) {
+                                uploadTask.addOnSuccessListener(new OnSuccessListener<UploadTask.TaskSnapshot>() {
+                                    @Override
+                                    public void onSuccess(UploadTask.TaskSnapshot taskSnapshot) {
+                                        AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
+                                        AlertDialog dialog1 = bulider.setMessage("회원가입 되었습니다.").setNegativeButton("확인", new DialogInterface.OnClickListener() {
+                                            @Override
+                                            public void onClick(DialogInterface dialog1, int which) {
+                                                Intent intent = new Intent(welcome.this, MainActivity.class);
+                                                startActivity(intent);
+                                            }
+                                        }).create();
+                                        dialog1.show();
+                                    }
+                                }).addOnFailureListener(new OnFailureListener() {
+                                    @Override
+                                    public void onFailure(@NonNull Exception e) {
 
-                                }
-                            });
+                                    }
+                                });
 
 
 //                            AlertDialog.Builder bulider = new AlertDialog.Builder(welcome.this);
@@ -210,11 +237,12 @@ public class welcome extends AppCompatActivity {
 //                                }
 //                            }).create();
 //                            dialog1.show();
-                        } else {
-                            Toast.makeText(welcome.this, "회원가입에 실패했습니다.", Toast.LENGTH_LONG).show();
+                            } else {
+                                Toast.makeText(welcome.this, "회원가입에 실패했습니다.", Toast.LENGTH_LONG).show();
+                            }
                         }
-                    }
-                });
+                    });
+                }
             }
         });
     }

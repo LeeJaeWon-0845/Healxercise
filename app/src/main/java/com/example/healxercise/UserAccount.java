@@ -8,7 +8,7 @@ public class UserAccount {
     private String password;
     private String nickname;
     private Bitmap profileImage;
-    private Boolean gender;
+    private String gender;
     private Float height;
 
     public UserAccount() {
@@ -54,11 +54,11 @@ public class UserAccount {
         this.profileImage = profileImage;
     }
 
-    public Boolean isGender() {
+    public String isGender() {
         return gender;
     }
 
-    public void setGender(Boolean gender) {
+    public void setGender(String gender) {
         this.gender = gender;
     }
 

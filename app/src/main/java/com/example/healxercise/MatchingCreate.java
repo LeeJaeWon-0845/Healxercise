@@ -73,7 +73,7 @@ public class MatchingCreate extends AppCompatActivity {
             @Override
             public void onClick(View v) {
                 Calendar calendar = Calendar.getInstance();
-                calendar.add(Calendar.DATE, 7);
+                calendar.add(Calendar.DATE, 0);
                 long minDate = calendar.getTimeInMillis();
 
                 DatePickerDialog datePickerDialog = new DatePickerDialog(MatchingCreate.this,
