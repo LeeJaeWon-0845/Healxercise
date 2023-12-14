@@ -33,6 +33,8 @@ public class RankUser extends AppCompatActivity {
     private MylistAdapter ladapter;
     static String[][] array;
     Bitmap[] image;
+    int profileImage[] ;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +45,7 @@ public class RankUser extends AppCompatActivity {
         TextView title = findViewById(R.id.toolbar_title);
         ImageButton exitBtn = findViewById(R.id.toolbar_exit);
         title.setText("유저랭킹");
+        profileImage = new int[10];
 
 //
 //        array = new String[3][10];
@@ -51,16 +54,28 @@ public class RankUser extends AppCompatActivity {
 
         ArrayList<String> dataList = new ArrayList<>();
 
-        dataList.add("1등,King,3000p");
-        dataList.add("2등,soy,2323p");
-        dataList.add("3등,Jaewon,1123p");
-        dataList.add("4등,이재원_K,923p");
-        dataList.add("5등,super,911p");
-        dataList.add("6등,치치치,813p");
-        dataList.add("7등,3대500파운드,723p");
-        dataList.add("8등,kkk,663p");
-        dataList.add("9등,hyuna,523p");
-        dataList.add("10등,asdasd,123p");
+        dataList.add("1등,King,3000 p");
+        dataList.add("2등,soy,2323 p");
+        dataList.add("3등,Jaewon,1123 p");
+        dataList.add("4등,이재원_K,923 p");
+        dataList.add("5등,super,911 p");
+        dataList.add("6등,치치치,813 p");
+        dataList.add("7등,3대500파운드,723 p");
+        dataList.add("8등,kkk,663 p");
+        dataList.add("9등,hyuna,523 p");
+        dataList.add("10등,asdasd,123 p");
+
+        profileImage[0] = R.drawable.profile_image;
+        profileImage[1] = R.drawable.profile_image1;
+        profileImage[2] = R.drawable.profile_image2;
+        profileImage[3] = R.drawable.profile_image3;
+        profileImage[4] = R.drawable.profile_image4;
+        profileImage[5] = R.drawable.profile_image5;
+        profileImage[6] = R.drawable.profile_image1;
+        profileImage[7] = R.drawable.penguin;
+        profileImage[8] = R.drawable.profile_image4;
+        profileImage[9] = R.drawable.profile_image1;
+
 
 
         ladapter = new MylistAdapter(dataList);
@@ -122,6 +137,7 @@ public class RankUser extends AppCompatActivity {
             rank.setText(items[0]);
             rankname.setText(items[1]);
             rankpoint.setText(items[2]);
+            rankimage.setImageResource(profileImage[position]);
 
             //rankimage.setImageBitmap(image[position]);
 
