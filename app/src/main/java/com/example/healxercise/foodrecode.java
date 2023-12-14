@@ -95,6 +95,8 @@ public class foodrecode extends AppCompatActivity {
 
         calendarTextView = findViewById(R.id.cal_textview);
 
+        adapter = new FoodListAdapter();
+
         Calendar startDate = Calendar.getInstance();
         startDate.add(Calendar.MONTH, -1);
 
@@ -118,10 +120,8 @@ public class foodrecode extends AppCompatActivity {
                 day = date.get(Calendar.DAY_OF_MONTH);
 
                 calendarTextView.setText(year + "년 " + month + "월 " + day + "일 ");
-
-
-                adapter = new FoodListAdapter();
                 adapter.clearData();
+
                 DatabaseReference foodRef = mDatabaseRef.child(myNick).child(year + "-" + month + "-" + day);
 
                 foodRef.addListenerForSingleValueEvent(new ValueEventListener() {
