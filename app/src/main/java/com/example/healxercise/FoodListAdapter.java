@@ -65,4 +65,8 @@ public class FoodListAdapter extends BaseAdapter {
     public void addItem(FoodListItem item) {
         foodItemList.add(item);
     }
+    public void clearData() {
+        foodItemList.clear();
+        notifyDataSetChanged();
+    }
 }
