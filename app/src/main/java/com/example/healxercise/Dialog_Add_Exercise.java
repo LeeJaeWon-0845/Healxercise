@@ -86,7 +86,7 @@ public class Dialog_Add_Exercise extends AppCompatActivity {
                     exerDetailTV.setSelection(exerDetailTV.getText().length());
                     scroll.fullScroll(ScrollView.FOCUS_DOWN);
                 } else if (Integer.parseInt(userInput_Kilogram) == 0 && Integer.parseInt(userInput_Count) == 0) {
-                    exerTotalTxt += (++setCount + " 세트  분\n");
+                    exerTotalTxt += (++setCount + " 세트  분  km/h\n");
                     exerDetailTV.setText(exerTotalTxt);
                     exerDetailTV.setSelection(exerDetailTV.getText().length());
                     scroll.fullScroll(ScrollView.FOCUS_DOWN);
