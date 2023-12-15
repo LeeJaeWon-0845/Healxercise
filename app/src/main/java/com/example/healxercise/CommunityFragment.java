@@ -214,7 +214,7 @@ class PostingListAdapter extends BaseAdapter {
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
-                Toast.makeText(context, "이미지로드실패", Toast.LENGTH_SHORT).show();
+                //Toast.makeText(context, "이미지로드실패", Toast.LENGTH_SHORT).show();
             }
         });
 
