@@ -109,7 +109,7 @@ public class PostEditScreen extends AppCompatActivity {
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
-                Toast.makeText(getApplicationContext(), "이미지로드실패", Toast.LENGTH_SHORT).show();
+               // Toast.makeText(getApplicationContext(), "이미지로드실패", Toast.LENGTH_SHORT).show();
             }
         });
 

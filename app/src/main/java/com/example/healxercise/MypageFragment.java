@@ -53,7 +53,7 @@ public class MypageFragment extends Fragment {
         }).addOnFailureListener(new OnFailureListener() {
             @Override
             public void onFailure(@NonNull Exception e) {
-                Toast.makeText(getContext(), "이미지로드실패", Toast.LENGTH_SHORT).show();
+              //  Toast.makeText(getContext(), "이미지로드실패", Toast.LENGTH_SHORT).show();
             }
         });
     }

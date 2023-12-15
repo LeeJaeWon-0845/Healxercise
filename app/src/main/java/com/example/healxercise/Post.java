@@ -154,7 +154,7 @@ public class Post extends AppCompatActivity {
                                         }).addOnFailureListener(new OnFailureListener() {
                                             @Override
                                             public void onFailure(@NonNull Exception e) {
-                                                Toast.makeText(getApplicationContext(), "이미지로드실패", Toast.LENGTH_SHORT).show();
+                                              //  Toast.makeText(getApplicationContext(), "이미지로드실패", Toast.LENGTH_SHORT).show();
                                             }
                                         });
                                     }
@@ -172,7 +172,7 @@ public class Post extends AppCompatActivity {
                                 }).addOnFailureListener(new OnFailureListener() {
                                     @Override
                                     public void onFailure(@NonNull Exception e) {
-                                        Toast.makeText(Post.this, "이미지로드실패", Toast.LENGTH_SHORT).show();
+                                       // Toast.makeText(Post.this, "이미지로드실패", Toast.LENGTH_SHORT).show();
                                     }
                                 });
                             }
@@ -292,7 +292,7 @@ public class Post extends AppCompatActivity {
                                 }).addOnFailureListener(new OnFailureListener() {
                                     @Override
                                     public void onFailure(@NonNull Exception e) {
-                                        Toast.makeText(Post.this, "이미지로드실패", Toast.LENGTH_SHORT).show();
+                                      //  Toast.makeText(Post.this, "이미지로드실패", Toast.LENGTH_SHORT).show();
                                     }
                                 });
                                 ref1 = FirebaseDatabase.getInstance().getReference("Healxercise").child("UserAccount").child(post_nickname).child("Post").child(postId).child("Comment");
